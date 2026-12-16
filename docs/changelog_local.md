@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev3\] - 2026-12-16 - Test Fixture \& Devcontainer Tooling: Weather Template Keys, Config Cleanup, and Ruff Skip Stubs](#143-dev3---2026-12-16---test-fixture--devcontainer-tooling-weather-template-keys-config-cleanup-and-ruff-skip-stubs)
   - [\[1.4.3-dev2\] - 2026-12-16 - Compatibility, Docs \& Tooling: HA 2026.12 Audit, README Updates, and Shared Validation Sync](#143-dev2---2026-12-16---compatibility-docs--tooling-ha-202612-audit-readme-updates-and-shared-validation-sync)
   - [\[1.4.3-dev1\] - 2026-11-14 - Docs \& Changelogs: Line Citations, Orange Override Note, and Screenshot Scope Aligned](#143-dev1---2026-11-14---docs--changelogs-line-citations-orange-override-note-and-screenshot-scope-aligned)
   - [\[1.4.2\] - 2026-11-14 - Release: Unknown Picker Contrast Fix and Marketplace Docs](#142---2026-11-14---release-unknown-picker-contrast-fix-and-marketplace-docs)
@@ -92,6 +93,25 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.3-dev3] - 2026-12-16 - Test Fixture & Devcontainer Tooling: Weather Template Keys, Config Cleanup, and Ruff Skip Stubs
+
+### Summary
+
+Running the VDBT devcontainer and `Fix and Validate All` on Home Assistant `2026.12.2` surfaced a `lovelace: mode: storage` config error, a `deprecated_weather_template_options` repair in `.ha/mock_package.yaml`, and a `Suite Integrity` failure because `.vscode/tasks.json` did not write skip-stub reports for `Ruff Format Fix` and `Ruff Lint Fix` on theme repositories. Updating the test fixture, devcontainer config, and synced `.vscode/tasks.json` clears all startup repairs and brings `Fix and Validate All` to a clean pass.
+
+### Fixed
+
+- **Mock weather template keys (`.ha/mock_package.yaml`)**: Renamed the eight deprecated `*_template` options on `Mock Weather` (`condition_template` → `condition`, `temperature_template` → `temperature`, `humidity_template` → `humidity`, `pressure_template` → `pressure`, `wind_speed_template` → `wind_speed`, `wind_bearing_template` → `wind_bearing`, `visibility_template` → `visibility`, `dew_point_template` → `dew_point`), clearing the `2027.6.0` deprecation repair.
+- **Devcontainer Lovelace config (`.devcontainer/.devconfig/configuration.yaml`, untracked)**: Removed the removed `mode: storage` key under `lovelace:` so `hab system config-check` passes cleanly on Home Assistant `2026.12.2+`.
+
+### Changed
+
+- **Theme skip stubs in synced tasks (`.vscode/tasks.json`)**: Synced updated `dev-workbench` task definitions so `Ruff: Format Fix (Auto-Repair)`, `Ruff: Check Fix (Auto-Repair Lint)`, and `Pre-commit: Fix + Check All` write `.reports/` skip-stub files on theme repositories.
+
+### Verified
+
+- **Devcontainer HA and full validation suite**: `hab system config-check` (`valid=True`), `hab repairs list` (`0` repairs), `home-assistant.log` (`0` errors, `0` warnings after restart), and `Fix and Validate All` (`Suite Integrity: PASSED`, `HA Check Config: PASSED`) all passed.
 
 ## [1.4.3-dev2] - 2026-12-16 - Compatibility, Docs & Tooling: HA 2026.12 Audit, README Updates, and Shared Validation Sync
 

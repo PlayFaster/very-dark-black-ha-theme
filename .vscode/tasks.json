@@ -197,7 +197,7 @@
       "type": "shell"
     },
     {
-      "command": "[ \"${config:project.category}\" = \"theme\" ] && echo -e \"\\033[1;36m–  Skipped: integration only\\033[0m\" || { mkdir -p .reports && ruff format . > .reports/format_ruff.txt 2>&1; ec=$?; cat .reports/format_ruff.txt; echo \"\"; if [ $ec -eq 0 ]; then printf '✔  Ruff Format Fix: PASSED\\n' >> .reports/format_ruff.txt; echo -e \"\\033[1;32m✔  Ruff Format Fix: PASSED\\033[0m\"; else printf '✖  Ruff Format Fix: FAILED\\n' >> .reports/format_ruff.txt; echo -e \"\\033[1;31m✖  Ruff Format Fix: FAILED\\033[0m\"; fi; exit 0; }",
+      "command": "[ \"${config:project.category}\" = \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: integration only\\n' > .reports/format_ruff.txt; echo -e \"\\033[1;36m–  Skipped: integration only\\033[0m\"; } || { mkdir -p .reports && ruff format . > .reports/format_ruff.txt 2>&1; ec=$?; cat .reports/format_ruff.txt; echo \"\"; if [ $ec -eq 0 ]; then printf '✔  Ruff Format Fix: PASSED\\n' >> .reports/format_ruff.txt; echo -e \"\\033[1;32m✔  Ruff Format Fix: PASSED\\033[0m\"; else printf '✖  Ruff Format Fix: FAILED\\n' >> .reports/format_ruff.txt; echo -e \"\\033[1;31m✖  Ruff Format Fix: FAILED\\033[0m\"; fi; exit 0; }",
       "label": "Ruff: Format Fix (Auto-Repair)",
       "presentation": {
         "close": false,
@@ -209,7 +209,7 @@
       "type": "shell"
     },
     {
-      "command": "[ \"${config:project.category}\" = \"theme\" ] && echo -e \"\\033[1;36m–  Skipped: integration only\\033[0m\" || { mkdir -p .reports && ruff check --fix . > .reports/format_ruff_lint.txt 2>&1; ec=$?; cat .reports/format_ruff_lint.txt; echo \"\"; if [ $ec -eq 0 ]; then printf '✔  Ruff Lint Fix: PASSED\\n' >> .reports/format_ruff_lint.txt; echo -e \"\\033[1;32m✔  Ruff Lint Fix: PASSED\\033[0m\"; else printf '✖  Ruff Lint Fix: FAILED\\n' >> .reports/format_ruff_lint.txt; echo -e \"\\033[1;31m✖  Ruff Lint Fix: FAILED\\033[0m\"; fi; exit 0; }",
+      "command": "[ \"${config:project.category}\" = \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: integration only\\n' > .reports/format_ruff_lint.txt; echo -e \"\\033[1;36m–  Skipped: integration only\\033[0m\"; } || { mkdir -p .reports && ruff check --fix . > .reports/format_ruff_lint.txt 2>&1; ec=$?; cat .reports/format_ruff_lint.txt; echo \"\"; if [ $ec -eq 0 ]; then printf '✔  Ruff Lint Fix: PASSED\\n' >> .reports/format_ruff_lint.txt; echo -e \"\\033[1;32m✔  Ruff Lint Fix: PASSED\\033[0m\"; else printf '✖  Ruff Lint Fix: FAILED\\n' >> .reports/format_ruff_lint.txt; echo -e \"\\033[1;31m✖  Ruff Lint Fix: FAILED\\033[0m\"; fi; exit 0; }",
       "label": "Ruff: Check Fix (Auto-Repair Lint)",
       "presentation": {
         "close": false,
@@ -484,7 +484,7 @@
       "type": "shell"
     },
     {
-      "command": "[ \"${config:project.category}\" = \"theme\" ] && echo -e \"\\033[1;36m–  Skipped: integration only\\033[0m\" || { mkdir -p .reports && FORCE_COLOR=1 pre-commit run --all-files | tee >(sed -e 's/.*\\r//g' -e 's/\\x1b\\[[0-9;]*[a-zA-Z]//g' -e 's/\\x1b\\][^\\x1b]*\\x1b\\\\//g' -e 's/\\x1b\\][^\\x07]*\\x07//g' -e 's/\\x1b(B//g' > .reports/precommit_all.txt); echo \"\"; if ! grep -q \"Failed\" .reports/precommit_all.txt 2>/dev/null; then printf '✔  Pre-commit: PASSED\\n' >> .reports/precommit_all.txt; echo -e \"\\033[1;32m✔  Pre-commit: PASSED\\033[0m\"; else printf '✖  Pre-commit: FAILED\\n' >> .reports/precommit_all.txt; echo -e \"\\033[1;31m✖  Pre-commit: FAILED\\033[0m\"; fi; exit 0; }",
+      "command": "[ \"${config:project.category}\" = \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: integration only\\n' > .reports/precommit_all.txt; echo -e \"\\033[1;36m–  Skipped: integration only\\033[0m\"; } || { mkdir -p .reports && FORCE_COLOR=1 pre-commit run --all-files | tee >(sed -e 's/.*\\r//g' -e 's/\\x1b\\[[0-9;]*[a-zA-Z]//g' -e 's/\\x1b\\][^\\x1b]*\\x1b\\\\//g' -e 's/\\x1b\\][^\\x07]*\\x07//g' -e 's/\\x1b(B//g' > .reports/precommit_all.txt); echo \"\"; if ! grep -q \"Failed\" .reports/precommit_all.txt 2>/dev/null; then printf '✔  Pre-commit: PASSED\\n' >> .reports/precommit_all.txt; echo -e \"\\033[1;32m✔  Pre-commit: PASSED\\033[0m\"; else printf '✖  Pre-commit: FAILED\\n' >> .reports/precommit_all.txt; echo -e \"\\033[1;31m✖  Pre-commit: FAILED\\033[0m\"; fi; exit 0; }",
       "label": "Pre-commit: Fix + Check All",
       "presentation": {
         "clear": true,

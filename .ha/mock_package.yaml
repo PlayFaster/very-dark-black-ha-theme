@@ -499,18 +499,18 @@ template:
   - weather:
       - name: "Mock Weather"
         unique_id: mock_weather
-        condition_template: "{{ states('input_select.mock_weather_condition') }}"
-        temperature_template: "{{ states('sensor.outdoor_temperature') }}"
+        condition: "{{ states('input_select.mock_weather_condition') }}"
+        temperature: "{{ states('sensor.outdoor_temperature') }}"
         temperature_unit: "°C"
-        humidity_template: "{{ states('sensor.outdoor_station_humidity') }}"
-        pressure_template: "1013"
+        humidity: "{{ states('sensor.outdoor_station_humidity') }}"
+        pressure: "1013"
         pressure_unit: "hPa"
-        wind_speed_template: "22"
+        wind_speed: "22"
         wind_speed_unit: "km/h"
-        wind_bearing_template: "225"
-        visibility_template: "10"
+        wind_bearing: "225"
+        visibility: "10"
         visibility_unit: "km"
-        dew_point_template: "9"
+        dew_point: "9"
 
   # --- Disabled form controls (for testing ha-color-form-background-disabled) ---
   - number:
