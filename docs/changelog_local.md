@@ -13,10 +13,12 @@ All changes to this project will be documented in this file. This is the detaile
 > 3. **Voice & Register**: Direct, objective systems engineering prose (US spelling).
 > 4. **Granular Bumps Invariance**: Dependency updates must use individual bullets (`- **Validate Bump**: Update <pkg> from <v1> to <v2>`). Never collapse or summarize multiple bumps into one prose sentence.
 > 5. **Standard Headings Only (`CF-201`)**: Open with `### Summary`, then use only: Added, Changed, Fixed, Removed, Security, Deprecated, Bumps, Tests, Verified, Notes, Documentation, Deferred, Declined, Known, Records. Never invent synonyms.
+> 6. **Problem-First Summary (`CF-203`)**: The `### Summary` opens with what was wrong or missing and why the change was made, then what changed. A bump-only entry or a release entry (`Release:` or `Release -` in its title) is excepted.
 
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev2\] - 2026-12-16 - Compatibility, Docs \& Tooling: HA 2026.12 Audit, README Updates, and Shared Validation Sync](#143-dev2---2026-12-16---compatibility-docs--tooling-ha-202612-audit-readme-updates-and-shared-validation-sync)
   - [\[1.4.3-dev1\] - 2026-11-14 - Docs \& Changelogs: Line Citations, Orange Override Note, and Screenshot Scope Aligned](#143-dev1---2026-11-14---docs--changelogs-line-citations-orange-override-note-and-screenshot-scope-aligned)
   - [\[1.4.2\] - 2026-11-14 - Release: Unknown Picker Contrast Fix and Marketplace Docs](#142---2026-11-14---release-unknown-picker-contrast-fix-and-marketplace-docs)
   - [\[1.4.2-dev12\] - 2026-11-14 - Docs, Screenshots \& Test Fixture: README Fixes, Profile Picker Screenshots, and Broken-State Checker](#142-dev12---2026-11-14---docs-screenshots--test-fixture-readme-fixes-profile-picker-screenshots-and-broken-state-checker)
@@ -90,6 +92,30 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.3-dev2] - 2026-12-16 - Compatibility, Docs & Tooling: HA 2026.12 Audit, README Updates, and Shared Validation Sync
+
+### Summary
+
+Since `[1.4.3-dev1]`, the repository accumulated an unrecorded Home Assistant `2026.12` frontend compatibility audit, `README.md` and social preview updates, and synced `dev-workbench` CI and validation changes. This entry reconciles all nine uncommitted working-tree files into `docs/changelog_local.md`.
+
+### Documentation
+
+- **HA `2026.12` compatibility audit (`docs/ha_compatibility.md`)**: Updated review date to `2026-12-02` and added `1.1.1` noting that frontend `2026.12` removes `mwc-list` components, `mdc-list-item-*` tokens remain for older HA versions, and new list items read `ha-color-fill-primary-quiet-resting` (already defined); no ledger change.
+- **README and social preview (`README.md`, `.github/images/vdbt_social_preview.png`)**: Split Marketplace (`2026.11+`) vs HACS (`< 2026.11`) uninstall steps, added the GitHub star prompt, added the `Other Home Assistant Projects by PlayFaster` table and TOC entry, and added the `vdbt_social_preview.png` image asset.
+
+### Changed
+
+- **Synced validation suite and schemas (`.vscode/tasks.json`, `.validate/ha_manifest_schema.json`, `.validate/schema_timestamp.txt`, `.validate/version_matrix.json`)**: Synced shared `dev-workbench` task updates (cyan skip formatting and Pylint HA check tasks), updated `connectivity` notes in `ha_manifest_schema.json` (`hacs/integration #5705`), updated `schema_timestamp.txt` from `2026-11-13` to `2026-12-08`, and added `pylint` (`4.1.5`), `asteroid` (`4.3.4`), `pylint-per-file-ignores` (`4.0.0`), and `pylint-home-assistant` (`derived`) entries to `version_matrix.json`.
+
+### Bumps
+
+- **CI Bump**: Update shared `.github/workflows/validate.yaml` from `v2.0.18` (`3fa39cf5`) to `v2.0.21` (`377ce919`).
+- **Validate Bump**: Update `ruff` from `0.17.4` to `0.17.6` (`.validate/version_matrix.json`, `.validate/pyproject_common.toml` `required-version`).
+- **Validate Bump**: Update `zizmor` from `1.32.0` to `1.33.1` (`.validate/version_matrix.json`).
+- **Validate Bump**: Update `check-jsonschema` from `0.39.0` to `0.40.0` (`.validate/version_matrix.json`).
+- **Validate Bump**: Update `hypothesis` from `6.170.15` to `6.175.0` (`.validate/version_matrix.json`).
+- **Validate Bump**: Update `mutmut` from `3.8.1` to `3.10.0` (`.validate/version_matrix.json`).
 
 ## [1.4.3-dev1] - 2026-11-14 - Docs & Changelogs: Line Citations, Orange Override Note, and Screenshot Scope Aligned
 

@@ -2,7 +2,7 @@
 
 What Home Assistant versions this theme supports and the status of frontend CSS theme variables.
 
-**Reviewed 2026-11-02.**
+**Reviewed 2026-12-02.**
 
 > [!IMPORTANT]
 >
@@ -44,5 +44,6 @@ What Home Assistant versions this theme supports and the status of frontend CSS 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.1.1 | 2026-12-02 | Compatibility audit: frontend 2026.12 removes the `mwc-list` components; the `mdc-list-item-*` tokens are kept for older Home Assistant versions, and the new list items take their selected background from `ha-color-fill-primary-quiet-resting`, which the theme defines. No ledger change. |
 | 1.1.0 | 2026-11-02 | Ledger rebuilt from the 2026-11-02 13:42 compatibility review: legacy active-color tokens, HSL scales, 2026.5 surface watch, 2026.8 and 2026.11 tokens. |
 | 1.0.0 | 2026-11-02 | Initial compatibility dossier created. |

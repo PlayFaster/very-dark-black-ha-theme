@@ -39,6 +39,7 @@ A Home Assistant dark mode theme that provides black or very dark backgrounds wh
   - [📝 Maintenance Status](#-maintenance-status)
   - [🤝 Contributors \& Acknowledgements](#-contributors--acknowledgements)
   - [📄 License](#-license)
+  - [🧩 Other Home Assistant Projects by PlayFaster](#-other-home-assistant-projects-by-playfaster)
 
 ## ✅ Features
 
@@ -136,11 +137,12 @@ frontend:
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=PlayFaster&repository=very-dark-black-ha-theme&category=theme)
 
-Use the **shortcut badge** above, then click **Download** — or just …
-
-1. Open **Settings > Marketplace** in Home Assistant (or **HACS** on HA < 2026.11) and search for **Very Dark Black HA Theme**
-2. Click into _Very Dark Black HA Theme_ and then click **Download** (bottom right)
-3. Run the `frontend.reload_themes` action (Restart Home Assistant if `configuration.yaml` changes were made).
+- **Marketplace (Home Assistant 2026.11+):**
+  1. Open **Settings > Marketplace** (or use the **shortcut badge** above), search for **Very Dark Black HA Theme**, and click **Install** (then **Install** in the version dialog).
+  2. Themes reload automatically (restart Home Assistant only if `configuration.yaml` changes were made).
+- **HACS (Home Assistant < 2026.11):**
+  1. Open **HACS** (or use the **shortcut badge** above), search for **Very Dark Black HA Theme**, and click **Download**.
+  2. Run the `frontend.reload_themes` action (restart Home Assistant if `configuration.yaml` changes were made).
 
 ### 💾 Manual Installation
 
@@ -169,7 +171,8 @@ Standard Marketplace / HACS Theme update behavior:
 &nbsp; &nbsp; ➕ &nbsp; &nbsp; Click to Expand for Details:
 </summary><br>
 
-- New releases show up in **Settings > Updates** / **Marketplace** (or **HACS** on HA < 2026.11) as normal. Update there, then run the `frontend.reload_themes` action.
+- **Marketplace (Home Assistant 2026.11+):** New releases appear under **Settings > Updates**; update there (themes reload automatically).
+- **HACS (Home Assistant < 2026.11):** New releases appear in **HACS**; update there, then run the `frontend.reload_themes` action.
 - For manual updates, follow the procedure from [Manual Installation](#-manual-installation) above, overwrite the existing theme file with the new one, then run the `frontend.reload_themes` action.
 
 ---
@@ -385,7 +388,7 @@ For technical details on the YAML standards, logic, and various display element 
 &nbsp; &nbsp; ➕ &nbsp; &nbsp; Click to Expand for Details:
 </summary><br>
 
-- Confirm that the `frontend.reload_themes` action has been run (or Home Assistant restarted) after installation.
+- If you installed manually or via HACS (HA < 2026.11), confirm that the `frontend.reload_themes` action has been run (or Home Assistant restarted) after installation.
 - If using manual installation, check that the YAML file is directly inside the `config/themes/` folder — not in a sub-folder.
 - If you had to add the `themes:` block to `configuration.yaml`, a full Home Assistant restart is required; `frontend.reload_themes` alone is not enough in that case.
 
@@ -468,12 +471,11 @@ If you installed manually:
 - Under the Home Assistant `config/themes` folder, delete the `very_dark_black_ha_theme.yaml` file.
 - Run the `frontend.reload_themes` action (or restart Home Assistant) to clear the theme from the picker
 
-If you installed via Marketplace or HACS:
-
-1. Go to **Settings > Marketplace** (or **HACS** on HA < 2026.11).
-2. Find **Very Dark Black HA Theme** and click into it.
-3. Click the **three dots** (⋮) at the top right and select **Remove**.
-4. Run the `frontend.reload_themes` action (or restart Home Assistant) to clear the theme from the picker.
+- **Marketplace (Home Assistant 2026.11+):**
+  1. Go to **Settings > Marketplace**, open **Very Dark Black HA Theme**, click the **three dots** (⋮) at the top right, and select **Uninstall**.
+- **HACS (Home Assistant < 2026.11):**
+  1. Go to **HACS**, open **Very Dark Black HA Theme**, click the **three dots** (⋮) at the top right, and select **Remove**.
+  2. Run the `frontend.reload_themes` action (or restart Home Assistant) to clear the theme from the picker.
 
 ---
 
@@ -508,4 +510,16 @@ This project is licensed under the terms of the MIT License. For more details, s
 
 ---
 
+⭐ **Find this useful?** Please consider starring the repository on GitHub — it helps other Home Assistant users discover it.
+
 💬 **Questions or Issues?** Visit the [GitHub repository](https://github.com/PlayFaster/very-dark-black-ha-theme).
+
+## 🧩 Other Home Assistant Projects by PlayFaster
+
+| Project | Description |
+| :--- | :--- |
+| [UniFi Network Monitor](https://github.com/PlayFaster/ha-unifi-network-monitor) | WAN data usage, speedtests, latency, load balancing, and rogue AP alerts for UniFi Gateways |
+| [Huawei Router 5G Monitor](https://github.com/PlayFaster/ha-huawei-router-5g-monitor) | 5G/LTE signal stats, data projections, connected clients, and SMS management |
+| [ZTE Router 5G Monitor](https://github.com/PlayFaster/ha-zte-router-5g-monitor) | 5G/LTE signal stats (RSRP, SINR, SNR), data projections, and SMS management for ZTE CPEs |
+| [WiFi SSID Monitor](https://github.com/PlayFaster/ha-wifi-ssid-monitor) | Nearby WiFi SSID scanner, rogue AP alerts, and smart-device setup AP detection |
+| [Very Dark Black HA Theme](https://github.com/PlayFaster/very-dark-black-ha-theme) | **[THIS REPO]** Pure-black / AMOLED dark mode theme with bold accent color variants |
