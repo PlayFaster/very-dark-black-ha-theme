@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev4\] - 2026-12-18 - Test Dashboard \& Devcontainer Validation: View 6 Custom Cards, Synced Theme Checks, and Follow-Up Task](#143-dev4---2026-12-18---test-dashboard--devcontainer-validation-view-6-custom-cards-synced-theme-checks-and-follow-up-task)
   - [\[1.4.3-dev3\] - 2026-12-16 - Test Fixture \& Devcontainer Tooling: Weather Template Keys, Config Cleanup, and Ruff Skip Stubs](#143-dev3---2026-12-16---test-fixture--devcontainer-tooling-weather-template-keys-config-cleanup-and-ruff-skip-stubs)
   - [\[1.4.3-dev2\] - 2026-12-16 - Compatibility, Docs \& Tooling: HA 2026.12 Audit, README Updates, and Shared Validation Sync](#143-dev2---2026-12-16---compatibility-docs--tooling-ha-202612-audit-readme-updates-and-shared-validation-sync)
   - [\[1.4.3-dev1\] - 2026-11-14 - Docs \& Changelogs: Line Citations, Orange Override Note, and Screenshot Scope Aligned](#143-dev1---2026-11-14---docs--changelogs-line-citations-orange-override-note-and-screenshot-scope-aligned)
@@ -93,6 +94,22 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.3-dev4] - 2026-12-18 - Test Dashboard & Devcontainer Validation: View 6 Custom Cards, Synced Theme Checks, and Follow-Up Task
+
+### Summary
+
+Since `[1.4.3-dev3]`, `ui-theme-test.yaml` covered only core Home Assistant cards (Views 1–5) while Marketplace custom cards targeted by Section 20 `card-mod` rules and live weather/camera feeds remained untested, and VDBT's devcontainer skipped all theme-specific static and UI validation tasks. This entry records the View 6 (`Custom Cards & Media`) dashboard and media additions, the synced `Theme: Static Check` and `Theme: UI Check` devcontainer tasks, and the queued `new_validation_options.md` task for completing in-devcontainer verification and fixing the `button-card` selector.
+
+### Added
+
+- **View 6 custom-card & media test coverage (`.ha/ui-theme-test.yaml`, `.ha/mock_camera.png`, `.ha/mock_package.yaml`)**: Added View 6 (`Custom Cards & Media`) with a prerequisites guide card and test cards for `card-mod`, `mushroom`, `bubble-card`, `button-card`, `weather.met_no` (`met`), and `camera.mock_camera` (`local_file` backed by `.ha/mock_camera.png`); updated `mock_package.yaml` header notes.
+- **Synced VDBT validation tasks (`.vscode/tasks.json`, `.workbench/check_theme_static.py`, `.workbench/check_report_staleness.py`, `.workbench/check_theme_ui.py`)**: Synced `Theme: Static Check` (validates `themes/*.yaml` variants, required tokens, `card-mod-theme` names, balanced CSS braces, and `.ha/` YAML into `.reports/theme_static.txt`) and `Theme: UI Check` (evaluates `.reports/theme_ui_check.txt` for verdict and 30d/45d staleness) into `Validate All` and `Fix and Validate All`.
+- **Follow-up task (`.notes/tasks/new_validation_options.md`)**: Queued the VDBT-side verification and fix steps: install View 6 Marketplace cards and core integrations (`met`, `local_todo`, `local_file`) in VDBT's devcontainer, confirm `Theme: Static Check` and `Theme: UI Check` in `Validate All`, run host-side `workbench.check_theme_ui` directly against VDBT's HA, re-verify `.reports/theme_ui_check.txt` timestamp/target updates, and fix `:host(custom-button-card) ha-card` (`very_dark_black_ha_theme.yaml:482`) for `<button-card>`.
+
+### Verified
+
+- **Static theme check & preview UI run**: `python -m workbench.check_theme_static --root themes/very-dark-black-ha-theme` passed (`✔  Theme Static: PASSED`), and host-side `workbench.check_theme_ui` against `ha-beta-dev` (`13` views, `544` cards, `0` console errors) wrote `.reports/theme_ui_check.txt` isolating `opaque_custom_card` on `theme-test/5:button-card` (`rgb(0, 0, 0)`).
 
 ## [1.4.3-dev3] - 2026-12-16 - Test Fixture & Devcontainer Tooling: Weather Template Keys, Config Cleanup, and Ruff Skip Stubs
 

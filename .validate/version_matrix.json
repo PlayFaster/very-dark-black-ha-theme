@@ -18,7 +18,7 @@
     },
     "hypothesis": {
       "pins": ["dockerfile", "requirements_test"],
-      "version": "6.175.0"
+      "version": "6.177.1"
     },
     "mutmut": {
       "pins": ["dockerfile", "requirements_test"],
@@ -26,7 +26,7 @@
     },
     "mypy": {
       "pins": ["dockerfile"],
-      "version": "2.4.1"
+      "version": "2.5.0"
     },
     "prettier": {
       "pins": ["pre-commit", "dockerfile"],
@@ -58,7 +58,7 @@
     },
     "ruff": {
       "pins": ["pre-commit", "dockerfile", "requirements_test"],
-      "version": "0.17.6"
+      "version": "0.17.7"
     },
     "yamllint": {
       "pins": ["pre-commit", "dockerfile", "requirements_test"],

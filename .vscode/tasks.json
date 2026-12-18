@@ -164,6 +164,28 @@
       "type": "shell"
     },
     {
+      "command": "[ \"${config:project.category}\" != \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: theme only\\n' > .reports/theme_static.txt; echo -e \"\\033[1;36m–  Skipped: theme only\\033[0m\"; } || { mkdir -p .reports && python3 .workbench/check_theme_static.py >/dev/null 2>&1; ec=$?; cat .reports/theme_static.txt; echo \"\"; if [ $ec -eq 0 ]; then echo -e \"\\033[1;32m✔  Theme Static: PASSED\\033[0m\"; else echo -e \"\\033[1;31m✖  Theme Static: FAILED\\033[0m\"; fi; exit 0; }",
+      "label": "Theme: Static Check",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "echo": false
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "[ \"${config:project.category}\" != \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: theme only\\n' > .reports/theme_ui_check.txt; echo -e \"\\033[1;36m–  Skipped: theme only\\033[0m\"; } || { mkdir -p .reports && python3 .workbench/check_report_staleness.py --mode theme-ui; exit 0; }",
+      "label": "Theme: UI Check",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "echo": false
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
       "command": "[ \"${config:project.category}\" = \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: integration only\\n' > .reports/ruff_lint.txt; echo -e \"\\033[1;36m–  Skipped: integration only\\033[0m\"; } || { mkdir -p .reports && ruff check . | tee .reports/ruff_lint.txt; echo \"\"; if grep -q \"All checks passed\" .reports/ruff_lint.txt 2>/dev/null; then echo -e \"\\033[1;32m✔  Ruff Lint: PASSED\\033[0m\"; else echo -e \"\\033[1;31m✖  Ruff Lint: FAILED\\033[0m\"; fi; }",
       "label": "Ruff: Check (Lint Only)",
       "presentation": {
@@ -602,6 +624,8 @@
         "Markdown: Check Links",
         "Markdown: Check Repo Links",
         "HA: Check Config",
+        "Theme: Static Check",
+        "Theme: UI Check",
         "HA: Hassfest Validation",
         "Zizmor: GitHub Actions Audit",
         "Mypy: Strict Check",
@@ -843,6 +867,8 @@
         "Markdown: Check Links",
         "Markdown: Check Repo Links",
         "HA: Check Config",
+        "Theme: Static Check",
+        "Theme: UI Check",
         "HA: Hassfest Validation",
         "Zizmor: GitHub Actions Audit",
         "Mypy: Strict Check",

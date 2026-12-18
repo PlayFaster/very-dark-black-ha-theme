@@ -174,6 +174,29 @@ views:
                 entity: light.star_projector
                 name: Light — off
 
+          - type: heading
+            heading: Tile Features (sliders & buttons)
+            heading_style: subtitle
+
+          - type: tile
+            entity: light.led_strip
+            name: Light + Brightness
+            features:
+              - type: light-brightness
+
+          - type: tile
+            entity: cover.garage_door
+            name: Cover + Position
+            features:
+              - type: cover-open-close
+              - type: cover-position
+
+          - type: tile
+            entity: climate.kitchen_climate_control
+            name: Climate + Target Temp
+            features:
+              - type: target-temperature
+
       # ──────────────────────────────────────────────────────────────────────
       - title: Danger & Warning Fills
         cards:
@@ -2425,6 +2448,29 @@ views:
                 name: Light — off
 
           - type: heading
+            heading: Tile Features (sliders & buttons)
+            heading_style: subtitle
+
+          - type: tile
+            entity: light.led_strip
+            name: Light + Brightness
+            features:
+              - type: light-brightness
+
+          - type: tile
+            entity: cover.garage_door
+            name: Cover + Position
+            features:
+              - type: cover-open-close
+              - type: cover-position
+
+          - type: tile
+            entity: climate.kitchen_climate_control
+            name: Climate + Target Temp
+            features:
+              - type: target-temperature
+
+          - type: heading
             heading: Danger / Warning State Fills
             heading_style: title
             icon: mdi:alert
@@ -3477,6 +3523,29 @@ views:
               - type: tile
                 entity: light.star_projector
                 name: Light — off
+
+          - type: heading
+            heading: Tile Features (sliders & buttons)
+            heading_style: subtitle
+
+          - type: tile
+            entity: light.led_strip
+            name: Light + Brightness
+            features:
+              - type: light-brightness
+
+          - type: tile
+            entity: cover.garage_door
+            name: Cover + Position
+            features:
+              - type: cover-open-close
+              - type: cover-position
+
+          - type: tile
+            entity: climate.kitchen_climate_control
+            name: Climate + Target Temp
+            features:
+              - type: target-temperature
 
           - type: heading
             heading: Danger / Warning State Fills
@@ -4602,3 +4671,141 @@ views:
                 General or card editor mode selectors (including disabled options).
               - **Form validation errors**: Enter an invalid value in a helper
                 or config-flow dialog to verify `--error-color` and helper text.
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # VIEW 6: Custom Cards & Media — Marketplace custom cards, live Met.no
+  #         weather, and local_file camera (kept isolated from Views 1-5).
+  # ═══════════════════════════════════════════════════════════════════════════
+  - title: Custom Cards & Media
+    path: custom-cards
+    type: sections
+    max_columns: 3
+    sections:
+      - title: Prerequisites & Setup
+        cards:
+          - type: markdown
+            title: "View 6 Requirements (Marketplace & Core Setup)"
+            content: |
+              Views 1–5 use core Home Assistant cards and `mock_package.yaml` only.
+              This view tests optional Marketplace custom cards and integrations
+              explicitly targeted by Very Dark Black Theme:
+
+              **Install via Marketplace (Settings → Marketplace):**
+              - `card-mod` (`thomasloven/lovelace-card-mod`) — Section 20 global CSS & `card-mod-more-info`
+              - `mushroom` (`piitaya/lovelace-mushroom`) — Mushroom title, chips, media, entity, template & light cards
+              - `bubble-card` (`Clooos/Bubble-Card`) — Bubble card transparent background overrides
+              - `button-card` (`custom-cards/button-card`) — Custom button card styling
+              - `mini-graph-card` (`kalkih/mini-graph-card`) — Compact sensor graph card
+              - `apexcharts-card` (`RomRider/apexcharts-card`) — ApexCharts time-series graph card
+
+              **Core Integrations to Configure (Settings → Devices & services):**
+              - **Met.no (`met`)** — Provides `weather.met_no` (no API key required)
+              - **Local File (`local_file`)** — Point `file_path` at `/vdbt_ha/mock_camera.png` to provide `camera.mock_camera`
+
+      - title: Mushroom & Bubble Cards
+        cards:
+          - type: custom:mushroom-title-card
+            title: Mushroom Title Card
+            subtitle: Transparent background check
+
+          - type: custom:mushroom-chips-card
+            chips:
+              - type: entity
+                entity: input_boolean.auto_light_kitchen
+              - type: weather
+                entity: weather.met_no
+                show_conditions: true
+                show_temperature: true
+              - type: entity
+                entity: binary_sensor.mock_problem_alert
+
+          - type: custom:mushroom-media-player-card
+            entity: media_player.living_room_speaker
+            use_media_info: true
+            show_volume_level: true
+
+          - type: custom:bubble-card
+            card_type: separator
+            name: Bubble Separator
+
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: input_boolean.auto_light_kitchen
+            name: Bubble Switch
+
+          - type: custom:button-card
+            entity: input_boolean.auto_light_kitchen
+            name: Custom Button Card
+            show_state: true
+
+          - type: custom:mushroom-entity-card
+            entity: sensor.kitchen_temperature
+            name: Mushroom Entity
+
+          - type: custom:mushroom-template-card
+            primary: Mushroom Template
+            secondary: "Kitchen: {{ states('sensor.kitchen_temperature') }} °C"
+            icon: mdi:thermometer
+            entity: sensor.kitchen_temperature
+
+          - type: custom:mushroom-light-card
+            entity: light.led_strip
+            name: Mushroom Light
+            show_brightness_control: true
+            show_color_temp_control: true
+
+      - title: Custom Charts & Graphs
+        cards:
+          - type: custom:mini-graph-card
+            name: Kitchen Temp & Humidity
+            entities:
+              - entity: sensor.kitchen_temperature
+                name: Temperature
+              - entity: sensor.kitchen_humidity
+                name: Humidity
+                y_axis: secondary
+            hours_to_show: 24
+            points_per_hour: 2
+            show:
+              labels: true
+              legend: true
+              points: true
+
+          - type: custom:apexcharts-card
+            header:
+              show: true
+              title: Kitchen Temperature (ApexCharts)
+              show_states: true
+            graph_span: 24h
+            series:
+              - entity: sensor.kitchen_temperature
+                name: Temperature
+                stroke_width: 2
+
+      - title: Weather & Camera Media
+        cards:
+          - type: weather-forecast
+            entity: weather.met_no
+            forecast_type: daily
+            show_forecast: true
+
+          - type: picture-entity
+            entity: camera.mock_camera
+            name: Mock Local File Camera
+            camera_view: auto
+            show_state: true
+
+          - type: picture-glance
+            title: Mock Camera Glance
+            camera_image: camera.mock_camera
+            entities:
+              - entity: light.led_strip
+              - entity: switch.smart_plug_tv
+              - entity: lock.front_door_lock
+
+          - type: map
+            title: Home Zone Map
+            entities:
+              - zone.home
+            hours_to_show: 12

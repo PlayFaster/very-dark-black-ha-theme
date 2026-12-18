@@ -14,10 +14,11 @@
 # ==============================================================================
 # Mock entities for debug dashboard
 # ==============================================================================
-# Skipped (not mockable or system-provided):
-#   - camera.* (10 entities) — need actual image feeds
-#   - media_player.kitchen — needs mushroom custom card
-#   - weather.* — needs forecast data for custom card
+# Optional View 6 integrations (configured in HA UI, not mocked in YAML):
+#   - camera.mock_camera — Local File (`local_file`) pointing to /vdbt_ha/mock_camera.png
+#   - weather.met_no — Met.no (`met`) for live forecast data
+#   - media_player.living_room_speaker — mocked below; View 6 adds Mushroom card
+# System-provided:
 #   - update.home_assistant_* — system-provided
 #   - sun.sun — default integration
 # ==============================================================================
@@ -154,6 +155,38 @@ input_number:
     max: 1
     step: 0.01
     initial: 0.35
+  mock_electricity_import_price:
+    name: Mock Electricity Import Price
+    min: 0
+    max: 2
+    step: 0.01
+    initial: 0.28
+    unit_of_measurement: "EUR/kWh"
+    mode: box
+  mock_electricity_export_price:
+    name: Mock Electricity Export Price
+    min: 0
+    max: 2
+    step: 0.01
+    initial: 0.08
+    unit_of_measurement: "EUR/kWh"
+    mode: box
+  mock_gas_price:
+    name: Mock Gas Price
+    min: 0
+    max: 5
+    step: 0.01
+    initial: 1.15
+    unit_of_measurement: "EUR/m³"
+    mode: box
+  mock_water_price:
+    name: Mock Water Price
+    min: 0
+    max: 10
+    step: 0.01
+    initial: 2.50
+    unit_of_measurement: "EUR/m³"
+    mode: box
 
 # --- Input Selects (backing for template select entities) ---------------------
 input_select:
@@ -797,6 +830,149 @@ template:
               entity_id: input_select.mock_alarm_state
             data:
               option: disarmed
+
+  # --- Energy Dashboard Mock Sensors (total_increasing, 5-min ticks) ---
+  - trigger:
+      - trigger: time_pattern
+        minutes: "/5"
+        id: tick
+      - trigger: homeassistant
+        event: start
+        id: start
+      - trigger: event
+        event_type: event_template_reloaded
+        id: reload
+    sensor:
+      - name: "Mock Energy Grid Consumption"
+        unique_id: mock_energy_grid_consumption
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        state: >
+          {% set prev = this.state | float(0) %}
+          {% if trigger.id != 'tick' %}
+            {{ prev | round(3) }}
+          {% else %}
+            {% set h = now().hour %}
+            {% set base = 0.14 if (7 <= h <= 9 or 17 <= h <= 22) else (0.03 if 10 <= h <= 16 else 0.06) %}
+            {% set jitter = ((now().minute % 15) * 0.003) %}
+            {{ (prev + base + jitter) | round(3) }}
+          {% endif %}
+      - name: "Mock Energy Grid Return"
+        unique_id: mock_energy_grid_return
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        state: >
+          {% set prev = this.state | float(0) %}
+          {% if trigger.id != 'tick' %}
+            {{ prev | round(3) }}
+          {% else %}
+            {% set h = now().hour %}
+            {% set base = 0.18 if 11 <= h <= 15 else (0.06 if (h == 10 or h == 16) else 0.0) %}
+            {% set jitter = ((now().minute % 10) * 0.002) if base > 0 else 0.0 %}
+            {{ (prev + base + jitter) | round(3) }}
+          {% endif %}
+      - name: "Mock Energy Solar Production"
+        unique_id: mock_energy_solar_production
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        state: >
+          {% set prev = this.state | float(0) %}
+          {% if trigger.id != 'tick' %}
+            {{ prev | round(3) }}
+          {% else %}
+            {% set h = now().hour %}
+            {% set base = 0.32 if 11 <= h <= 14 else (0.20 if (9 <= h <= 10 or 15 <= h <= 16) else (0.07 if (7 <= h <= 8 or 17 <= h <= 18) else 0.0)) %}
+            {% set jitter = ((now().minute % 15) * 0.004) if base > 0 else 0.0 %}
+            {{ (prev + base + jitter) | round(3) }}
+          {% endif %}
+      - name: "Mock Energy Battery Charged"
+        unique_id: mock_energy_battery_charged
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        state: >
+          {% set prev = this.state | float(0) %}
+          {% if trigger.id != 'tick' %}
+            {{ prev | round(3) }}
+          {% else %}
+            {% set h = now().hour %}
+            {% set base = 0.12 if 9 <= h <= 14 else (0.04 if h == 8 or h == 15 else 0.0) %}
+            {{ (prev + base) | round(3) }}
+          {% endif %}
+      - name: "Mock Energy Battery Discharged"
+        unique_id: mock_energy_battery_discharged
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        state: >
+          {% set prev = this.state | float(0) %}
+          {% if trigger.id != 'tick' %}
+            {{ prev | round(3) }}
+          {% else %}
+            {% set h = now().hour %}
+            {% set base = 0.11 if 17 <= h <= 22 else (0.05 if (h >= 23 or h <= 5) else 0.0) %}
+            {{ (prev + base) | round(3) }}
+          {% endif %}
+      - name: "Mock Gas Consumption"
+        unique_id: mock_gas_consumption
+        unit_of_measurement: "m³"
+        device_class: gas
+        state_class: total_increasing
+        state: >
+          {% set prev = this.state | float(0) %}
+          {% if trigger.id != 'tick' %}
+            {{ prev | round(3) }}
+          {% else %}
+            {% set h = now().hour %}
+            {% set base = 0.06 if (6 <= h <= 9 or 17 <= h <= 22) else 0.01 %}
+            {% set jitter = ((now().minute % 10) * 0.001) %}
+            {{ (prev + base + jitter) | round(3) }}
+          {% endif %}
+      - name: "Mock Water Consumption"
+        unique_id: mock_water_consumption
+        unit_of_measurement: "m³"
+        device_class: water
+        state_class: total_increasing
+        state: >
+          {% set prev = this.state | float(0) %}
+          {% if trigger.id != 'tick' %}
+            {{ prev | round(3) }}
+          {% else %}
+            {% set h = now().hour %}
+            {% set base = 0.012 if (6 <= h <= 9 or 18 <= h <= 21) else 0.002 %}
+            {{ (prev + base) | round(3) }}
+          {% endif %}
+      - name: "Mock Energy Office AC"
+        unique_id: mock_energy_office_ac
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        state: >
+          {% set prev = this.state | float(0) %}
+          {% if trigger.id != 'tick' %}
+            {{ prev | round(3) }}
+          {% else %}
+            {% set h = now().hour %}
+            {% set base = 0.08 if 9 <= h <= 17 else 0.005 %}
+            {{ (prev + base) | round(3) }}
+          {% endif %}
+      - name: "Mock Energy EV Charger"
+        unique_id: mock_energy_ev_charger
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        state: >
+          {% set prev = this.state | float(0) %}
+          {% if trigger.id != 'tick' %}
+            {{ prev | round(3) }}
+          {% else %}
+            {% set h = now().hour %}
+            {% set base = 0.35 if 0 <= h <= 5 else (0.04 if 12 <= h <= 14 else 0.0) %}
+            {{ (prev + base) | round(3) }}
+          {% endif %}
 
 # --- Media Player (Universal) -------------------------------------------------
 media_player:
