@@ -4809,3 +4809,12 @@ views:
             entities:
               - zone.home
             hours_to_show: 12
+
+          - type: area
+            area: environment
+
+          - type: calendar
+            title: Mock Calendar
+            entities:
+              - calendar.mock_calendar
+            initial_view: dayGridMonth

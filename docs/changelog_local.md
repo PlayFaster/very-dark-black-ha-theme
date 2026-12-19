@@ -18,6 +18,10 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev8\] - 2026-12-19 - Test Dashboard \& Devcontainer Setup: Area/Calendar Cards, Marketplace Parity, and Resource Cleanup](#143-dev8---2026-12-19---test-dashboard--devcontainer-setup-areacalendar-cards-marketplace-parity-and-resource-cleanup)
+  - [\[1.4.3-dev7\] - 2026-12-18 - Review and Triage Process: Maintenance Session Reference Document](#143-dev7---2026-12-18---review-and-triage-process-maintenance-session-reference-document)
+  - [\[1.4.3-dev6\] - 2026-12-18 - Reference Sources \& Docs: HA LCARS Added to Theme Review Tracker and DEVELOPMENT.md Synced](#143-dev6---2026-12-18---reference-sources--docs-ha-lcars-added-to-theme-review-tracker-and-developmentmd-synced)
+  - [\[1.4.3-dev5\] - 2026-12-18 - Test Fixtures \& Dashboard: Energy Sensors, Price Helpers, and Expanded Card Coverage](#143-dev5---2026-12-18---test-fixtures--dashboard-energy-sensors-price-helpers-and-expanded-card-coverage)
   - [\[1.4.3-dev4\] - 2026-12-18 - Test Dashboard \& Devcontainer Validation: View 6 Custom Cards, Synced Theme Checks, and Follow-Up Task](#143-dev4---2026-12-18---test-dashboard--devcontainer-validation-view-6-custom-cards-synced-theme-checks-and-follow-up-task)
   - [\[1.4.3-dev3\] - 2026-12-16 - Test Fixture \& Devcontainer Tooling: Weather Template Keys, Config Cleanup, and Ruff Skip Stubs](#143-dev3---2026-12-16---test-fixture--devcontainer-tooling-weather-template-keys-config-cleanup-and-ruff-skip-stubs)
   - [\[1.4.3-dev2\] - 2026-12-16 - Compatibility, Docs \& Tooling: HA 2026.12 Audit, README Updates, and Shared Validation Sync](#143-dev2---2026-12-16---compatibility-docs--tooling-ha-202612-audit-readme-updates-and-shared-validation-sync)
@@ -94,6 +98,79 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.3-dev8] - 2026-12-19 - Test Dashboard & Devcontainer Setup: Area/Calendar Cards, Marketplace Parity, and Resource Cleanup
+
+### Summary
+
+VDBT's local devcontainer HA instance (`2026.12.2`, untracked `.devcontainer/.devconfig/`) lacked the six View 5 Marketplace cards, `local_file` (`camera.mock_camera`), `local_calendar` (`Mock Calendar`), the `Environment` area, Energy Dashboard preferences, and the `bubble-modules.yaml` placeholder, and carried 18 stale Lovelace resources from deleted live-system dashboards that caused 36 console 404/load errors. In addition, `.ha/ui-theme-test.yaml` did not yet include `area` or `calendar` cards. This entry records the local devcontainer setup/cleanup and adds both cards to View 5.
+
+### Added
+
+- **View 5 `area` and `calendar` cards (`.ha/ui-theme-test.yaml`)**: Added `type: area` (`area: environment`) and `type: calendar` (`calendar.mock_calendar`, `initial_view: dayGridMonth`) under `Weather & Camera Media`.
+- **Local devcontainer setup (`.devcontainer/.devconfig/`, untracked)**:
+  - Installed all 6 Marketplace cards matching `ha-beta-dev`: `apexcharts-card=v3.1.0`, `bubble-card=v3.4.3`, `button-card=v7.1.1`, `card-mod=v4.2.1`, `mini-graph-card=v0.13.0`, `mushroom=v5.4.0`.
+  - Added area `Environment` and assigned `met` to it (entity renamed back to `weather.met_no` to match `ui-theme-test.yaml`).
+  - Configured `local_file` (`camera.mock_camera` at `/workspaces/very-dark-black-ha-theme/.ha/mock_camera.png`) and `local_calendar` (`Mock Calendar`).
+  - Populated Energy Dashboard preferences (grid import/export, solar, battery charge/discharge, gas, water, EV charger, office AC) and assigned all 4 `input_number.mock_*_price` helpers.
+  - Added empty placeholder `www/bubble/bubble-modules.yaml` to prevent Bubble Card 404s.
+
+### Removed
+
+- **Stale devcontainer Lovelace resources (`.devcontainer/.devconfig/`, untracked)**: Removed ~10 legacy dashboards and deleted 18 orphaned `/local/community/...` resource entries via HA's WebSocket API (`lovelace/resources/delete`), reducing `console_errors` from `36` to `0` while keeping the 6 installed card resources.
+
+### Verified
+
+- **Static check & live UI validation**: `python -m workbench.check_theme_static --root themes/very-dark-black-ha-theme` passed (`✔  Theme Static: PASSED`), `ui-theme-test.yaml` parsed as valid YAML, and `workbench.check_theme_ui` against `ha-beta-dev` checked `14` views (including `/energy`) and `560` cards with `0` console errors (reporting only the known `theme-test/5:button-card` `opaque_custom_card` finding).
+
+## [1.4.3-dev7] - 2026-12-18 - Review and Triage Process: Maintenance Session Reference Document
+
+### Summary
+
+No document set out how a theme maintenance session uses the review prompts, the triage prompts and the `dev-workbench` preview tooling together, or in what system state each step must run. The preview environment (`ha-beta-dev`), `check_theme_ui.py`, the CSS token diff and the synced theme checks were added in `dev-workbench` v359 to v370 and recorded in `[1.4.3-dev4]`, but the order of use and the starting conditions existed only in session notes. This entry adds a cold-start reference for that process.
+
+### Documentation
+
+- **Review and triage process (`.notes/info/review_triage_process.md` 1.0.0, new)**: eleven key steps from a preview run to closing tasks; a resources table (`ha-beta-dev`, `Invoke-PreviewHaCheck.ps1`, `check_theme_ui.py`, `diff_frontend_tokens.py`, `known_issues.json`, `Theme: Static Check`, `Theme: UI Check`, `theme_review.md`); starting conditions (one HA on port 8123 at a time, cleared profile theme, View 6 setup in the VDBT devcontainer, the token file for each HA, `gh` authentication); and per-step detail with commands, including the host command that runs `check_theme_ui` against the VDBT devcontainer HA and the `hab notification list` check after configuration changes.
+
+### Known
+
+- **`theme_review.md` 2.4.0 not yet applied**: steps 2 and 9 use the `LIVE_TARGET` parameter, which `theme_review.md` 2.3.0 does not have; the document header records the dependency.
+
+### Verified
+
+- **Markdown**: `Validate: This File` on `review_triage_process.md` (`1 step(s), 0 failed`).
+
+## [1.4.3-dev6] - 2026-12-18 - Reference Sources & Docs: HA LCARS Added to Theme Review Tracker and DEVELOPMENT.md Synced
+
+### Summary
+
+`.notes/info/theme_overview.md` and `.notes/ref_themes/README.md` listed only `wessamlauf/homeassistant-frosted-glass-themes` and `TilmanGriesel/graphite` as live reference theme sources, omitting `th3jesta/ha-lcars`, and `docs/DEVELOPMENT.md` §7 still stated that only two authored files were tracked in `.ha/`. This entry adds `th3jesta/ha-lcars` to the theme review source tracker and updates `docs/DEVELOPMENT.md` §7 for `.ha/mock_camera.png`.
+
+### Changed
+
+- **Reference theme tracker (`.notes/info/theme_overview.md`, `.notes/ref_themes/README.md`)**: Added `th3jesta/ha-lcars` with baseline `2026-12-18` / `HA-LCARS-4.1.4` (`2026-12-05`) (not yet read by `theme_review.md`), and updated the live-repository list in `ref_themes/README.md` to match.
+- **Tracked `.ha/` inventory (`docs/DEVELOPMENT.md`)**: Updated §7 from two to three tracked files to include `.ha/mock_camera.png` (`local_file` `file_path` for View 6 `camera.mock_camera`).
+
+## [1.4.3-dev5] - 2026-12-18 - Test Fixtures & Dashboard: Energy Sensors, Price Helpers, and Expanded Card Coverage
+
+### Summary
+
+Following `[1.4.3-dev4]`, `.ha/mock_package.yaml` lacked `total_increasing` Energy Dashboard entities and tariff helpers to populate `/energy` history, and `.ha/ui-theme-test.yaml` did not cover Tile card `features`, `picture-glance`, `map`, `mini-graph-card`, `apexcharts-card`, or the `entity`/`template`/`light` Mushroom cards. This entry adds the Energy Dashboard mock sensors and price helpers, expands the test dashboard card coverage, and updates the `.notes/tasks/new_validation_options.md` prerequisite card list.
+
+### Added
+
+- **Energy Dashboard mock sensors (`.ha/mock_package.yaml`)**: Added 9 trigger-based `total_increasing` template sensors (5-minute `time_pattern`, `homeassistant` `start`, and `event_template_reloaded`) with time-of-day variation for grid consumption/return, solar production, battery charge/discharge, gas, water, office AC, and EV charger (`kWh` / `m³`).
+- **Energy tariff helpers (`.ha/mock_package.yaml`)**: Added 4 `input_number` price/compensation helpers (`mock_electricity_import_price`, `mock_electricity_export_price`, `mock_gas_price`, `mock_water_price` in `EUR/kWh` and `EUR/m³`).
+- **Expanded dashboard card coverage (`.ha/ui-theme-test.yaml`)**: Added Tile `features` (`light-brightness`, `cover-open-close`, `cover-position`, `target-temperature`) on View 0, plus `custom:mushroom-entity-card`, `custom:mushroom-template-card`, `custom:mushroom-light-card`, `custom:mini-graph-card`, `custom:apexcharts-card`, `picture-glance`, and `map` on View 5 (`Custom Cards & Media`).
+
+### Changed
+
+- **Follow-up task card list (`.notes/tasks/new_validation_options.md`)**: Added `mini-graph-card` and `apexcharts-card` to the VDBT devcontainer Marketplace prerequisite list.
+
+### Verified
+
+- **Static check & live UI run**: `python -m workbench.check_theme_static --root themes/very-dark-black-ha-theme` passed (`✔  Theme Static: PASSED`), `ui-theme-test.yaml` parsed as valid YAML, and `workbench.check_theme_ui` against `ha-beta-dev` checked `14` views (including `/energy`) and `553` cards with `0` console errors (reporting only the known `theme-test/5:button-card` `opaque_custom_card` finding).
 
 ## [1.4.3-dev4] - 2026-12-18 - Test Dashboard & Devcontainer Validation: View 6 Custom Cards, Synced Theme Checks, and Follow-Up Task
 

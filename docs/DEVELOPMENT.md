@@ -127,12 +127,13 @@ Global background styling for `ha-card` can cause "background stacking" issues w
 
 The devcontainer mounts the entire project workspace at `/workspaces/${PROJECT_NAME}` inside the container, alongside the HA config dir at `/config` (mapped from `.devcontainer/.devconfig/`). This means HA can reference files anywhere in the project tree using absolute container paths.
 
-Two files that are important for development are git-tracked in `.ha/` rather than buried in the gitignored `.devconfig/`:
+Three files that are important for development are git-tracked in `.ha/` rather than buried in the gitignored `.devconfig/`:
 
 | File | Tracked path | Container path | How HA loads it |
 | :-- | :-- | :-- | :-- |
 | Mock entities | `.ha/mock_package.yaml` | `/workspaces/${PROJECT_NAME}/.ha/mock_package.yaml` | `homeassistant.packages:` in `configuration.yaml` |
 | Test dashboard | `.ha/ui-theme-test.yaml` | `/workspaces/${PROJECT_NAME}/.ha/ui-theme-test.yaml` | Absolute `filename:` in the dashboard config |
+| Mock camera image | `.ha/mock_camera.png` | `/workspaces/${PROJECT_NAME}/.ha/mock_camera.png` | `local_file` camera `file_path` for View 6 (`camera.mock_camera`) |
 
 ### Why `packages:` and not `template:`
 
@@ -152,7 +153,7 @@ HA's YAML `!include` tag resolves paths using Python's `os.path.join(current_dir
 
 ### `.devconfig/` remains gitignored
 
-`configuration.yaml` (the HA entry point) stays in `.devconfig/` — it cannot be relocated. Everything else that changes rapidly (database, `.storage/`, cache, generated files) also stays there and stays gitignored. Only the two authored files in `.ha/` are tracked.
+`configuration.yaml` (the HA entry point) stays in `.devconfig/` — it cannot be relocated. Everything else that changes rapidly (database, `.storage/`, cache, generated files) also stays there and stays gitignored. Only the three authored files in `.ha/` are tracked.
 
 ---
 
