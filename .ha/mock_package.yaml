@@ -849,12 +849,12 @@ template:
         device_class: energy
         state_class: total_increasing
         state: >
-          {% set prev = this.state | float(0) %}
-          {% if trigger.id != 'tick' %}
+          {% set prev = this.state | float(0) %} {% if trigger.id != 'tick' %}
             {{ prev | round(3) }}
           {% else %}
             {% set h = now().hour %}
-            {% set base = 0.14 if (7 <= h <= 9 or 17 <= h <= 22) else (0.03 if 10 <= h <= 16 else 0.06) %}
+            {% set base = 0.14 if (7 <= h <= 9 or 17 <= h <= 22) else (0.03 if 10 <= h
+          <= 16 else 0.06) %}
             {% set jitter = ((now().minute % 15) * 0.003) %}
             {{ (prev + base + jitter) | round(3) }}
           {% endif %}
@@ -864,12 +864,12 @@ template:
         device_class: energy
         state_class: total_increasing
         state: >
-          {% set prev = this.state | float(0) %}
-          {% if trigger.id != 'tick' %}
+          {% set prev = this.state | float(0) %} {% if trigger.id != 'tick' %}
             {{ prev | round(3) }}
           {% else %}
             {% set h = now().hour %}
-            {% set base = 0.18 if 11 <= h <= 15 else (0.06 if (h == 10 or h == 16) else 0.0) %}
+            {% set base = 0.18 if 11 <= h <= 15 else (0.06 if (h == 10 or h == 16) else
+          0.0) %}
             {% set jitter = ((now().minute % 10) * 0.002) if base > 0 else 0.0 %}
             {{ (prev + base + jitter) | round(3) }}
           {% endif %}
@@ -879,12 +879,12 @@ template:
         device_class: energy
         state_class: total_increasing
         state: >
-          {% set prev = this.state | float(0) %}
-          {% if trigger.id != 'tick' %}
+          {% set prev = this.state | float(0) %} {% if trigger.id != 'tick' %}
             {{ prev | round(3) }}
           {% else %}
             {% set h = now().hour %}
-            {% set base = 0.32 if 11 <= h <= 14 else (0.20 if (9 <= h <= 10 or 15 <= h <= 16) else (0.07 if (7 <= h <= 8 or 17 <= h <= 18) else 0.0)) %}
+            {% set base = 0.32 if 11 <= h <= 14 else (0.20 if (9 <= h <= 10 or 15 <= h
+          <= 16) else (0.07 if (7 <= h <= 8 or 17 <= h <= 18) else 0.0)) %}
             {% set jitter = ((now().minute % 15) * 0.004) if base > 0 else 0.0 %}
             {{ (prev + base + jitter) | round(3) }}
           {% endif %}
@@ -894,12 +894,12 @@ template:
         device_class: energy
         state_class: total_increasing
         state: >
-          {% set prev = this.state | float(0) %}
-          {% if trigger.id != 'tick' %}
+          {% set prev = this.state | float(0) %} {% if trigger.id != 'tick' %}
             {{ prev | round(3) }}
           {% else %}
             {% set h = now().hour %}
-            {% set base = 0.12 if 9 <= h <= 14 else (0.04 if h == 8 or h == 15 else 0.0) %}
+            {% set base = 0.12 if 9 <= h <= 14 else (0.04 if h == 8 or h == 15 else 0.0)
+          %}
             {{ (prev + base) | round(3) }}
           {% endif %}
       - name: "Mock Energy Battery Discharged"
@@ -908,12 +908,12 @@ template:
         device_class: energy
         state_class: total_increasing
         state: >
-          {% set prev = this.state | float(0) %}
-          {% if trigger.id != 'tick' %}
+          {% set prev = this.state | float(0) %} {% if trigger.id != 'tick' %}
             {{ prev | round(3) }}
           {% else %}
             {% set h = now().hour %}
-            {% set base = 0.11 if 17 <= h <= 22 else (0.05 if (h >= 23 or h <= 5) else 0.0) %}
+            {% set base = 0.11 if 17 <= h <= 22 else (0.05 if (h >= 23 or h <= 5) else
+          0.0) %}
             {{ (prev + base) | round(3) }}
           {% endif %}
       - name: "Mock Gas Consumption"
@@ -922,8 +922,7 @@ template:
         device_class: gas
         state_class: total_increasing
         state: >
-          {% set prev = this.state | float(0) %}
-          {% if trigger.id != 'tick' %}
+          {% set prev = this.state | float(0) %} {% if trigger.id != 'tick' %}
             {{ prev | round(3) }}
           {% else %}
             {% set h = now().hour %}
@@ -937,8 +936,7 @@ template:
         device_class: water
         state_class: total_increasing
         state: >
-          {% set prev = this.state | float(0) %}
-          {% if trigger.id != 'tick' %}
+          {% set prev = this.state | float(0) %} {% if trigger.id != 'tick' %}
             {{ prev | round(3) }}
           {% else %}
             {% set h = now().hour %}
@@ -951,8 +949,7 @@ template:
         device_class: energy
         state_class: total_increasing
         state: >
-          {% set prev = this.state | float(0) %}
-          {% if trigger.id != 'tick' %}
+          {% set prev = this.state | float(0) %} {% if trigger.id != 'tick' %}
             {{ prev | round(3) }}
           {% else %}
             {% set h = now().hour %}
@@ -965,8 +962,7 @@ template:
         device_class: energy
         state_class: total_increasing
         state: >
-          {% set prev = this.state | float(0) %}
-          {% if trigger.id != 'tick' %}
+          {% set prev = this.state | float(0) %} {% if trigger.id != 'tick' %}
             {{ prev | round(3) }}
           {% else %}
             {% set h = now().hour %}
