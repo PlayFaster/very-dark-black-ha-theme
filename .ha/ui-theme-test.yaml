@@ -4700,7 +4700,7 @@ views:
 
               **Core Integrations to Configure (Settings → Devices & services):**
               - **Met.no (`met`)** — Provides `weather.met_no` (no API key required)
-              - **Local File (`local_file`)** — Point `file_path` at `/vdbt_ha/mock_camera.png` to provide `camera.mock_camera`
+              - **Local File (`local_file`)** — Point `file_path` at `/workspaces/very-dark-black-ha-theme/.ha/mock_camera.png` (VDBT devcontainer) or `/vdbt_ha/mock_camera.png` (`ha-beta-dev`) to provide `camera.mock_camera`
 
       - title: Mushroom & Bubble Cards
         cards:

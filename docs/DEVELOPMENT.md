@@ -15,6 +15,8 @@ Validation is `yamllint` configured by `.validate/.yamllint` (`extends: default`
 
 Home Assistant's theme loader is unique and highly restrictive.
 
+**`Black with White`:** read [`black_with_white.md`](black_with_white.md) before proposing any change to this variant, to `Black with Silver`, or to a base key that reads `--primary-color`.
+
 - **The "Every Key is a Theme" Rule**: Every top-level key in a theme file is treated as a selectable theme name in the HA UI. There is no mechanism to hide or exclude a theme from the picker — the base anchor theme (`Black with White`) will always appear alongside the accent variants. The pragmatic solution is to give it a sensible name and treat it as a usable variant. Do NOT add `primary-color` to the base anchor — every accent variant also defines it, and HA will log a duplicate key warning for every theme in the file.
 - **The "Everything is a String" Rule**: Home Assistant expects every variable inside a theme to be a string (representing a CSS variable).
   - **CRITICAL FAILURE**: Do NOT nest dictionaries (like a palette block) inside a theme block. This will crash the Home Assistant configuration loader and prevent a restart.
@@ -155,6 +157,24 @@ HA's YAML `!include` tag resolves paths using Python's `os.path.join(current_dir
 
 `configuration.yaml` (the HA entry point) stays in `.devconfig/` — it cannot be relocated. Everything else that changes rapidly (database, `.storage/`, cache, generated files) also stays there and stays gitignored. Only the three authored files in `.ha/` are tracked.
 
+### View 6 setup after a devcontainer rebuild
+
+View 6 (`Custom Cards & Media`) and the to-do cards on the other views depend on cards and integrations stored in `.devconfig/`. A new or reset `.devconfig/` needs these steps:
+
+1. Install the six Marketplace cards: `card-mod`, `mushroom`, `bubble-card`, `button-card`, `mini-graph-card` and `apexcharts-card`.
+2. Create the placeholder `/config/www/bubble/bubble-modules.yaml`. Without it, Bubble Card logs a 404 error.
+3. Add the integrations below in **Settings → Devices & services**.
+4. Create the area `Environment` and assign the Met.no device to it. The View 6 area card uses `area: environment`.
+
+| Integration | Setting | Entity the dashboard expects |
+| :-- | :-- | :-- |
+| Met.no (`met`) | Home location | `weather.met_no` (rename the entity if HA assigns another ID) |
+| Local To-do (`local_todo`) | List name `Theme Test To-Do` | `todo.theme_test_to_do` |
+| Local Calendar (`local_calendar`) | Calendar name `Mock Calendar` | `calendar.mock_calendar` |
+| Local File (`local_file`) | File path `/workspaces/very-dark-black-ha-theme/.ha/mock_camera.png` | `camera.mock_camera` |
+
+The Energy dashboard preferences are also stored in `.devconfig/`. The `[1.4.3-dev8]` entry in `docs/changelog_local.md` lists the sources configured.
+
 ---
 
 ## 8. Devcontainer Configuration — Template Entity Pitfalls
@@ -219,4 +239,6 @@ See root `CLAUDE.md` → "Shared Markdown Notes" for the full replacement table 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.7.0 | 2026-12-23 | Section 2: added the link to `black_with_white.md` |
+| 1.6.0 | 2026-12-22 | Section 7: added the View 6 setup steps for a new or reset `.devconfig/` |
 | 1.5.0 | 2026-10-26 | Version history started at 1.5.0; earlier changes were not recorded. Initialized version tracking table. |

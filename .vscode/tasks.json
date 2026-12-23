@@ -175,7 +175,40 @@
       "type": "shell"
     },
     {
-      "command": "[ \"${config:project.category}\" != \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: theme only\\n' > .reports/theme_ui_check.txt; echo -e \"\\033[1;36m–  Skipped: theme only\\033[0m\"; } || { mkdir -p .reports && python3 .workbench/check_report_staleness.py --mode theme-ui; exit 0; }",
+      "command": "[ \"${config:project.category}\" != \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: theme only\\n' > .reports/theme_token_sweep.txt; echo -e \"\\033[1;36m–  Skipped: theme only\\033[0m\"; } || { mkdir -p .reports && python3 .workbench/check_theme_token_sweep.py --theme themes/very_dark_black_ha_theme.yaml --target-label very-dark-black-ha-dev; exit 0; }",
+      "label": "Theme: Token Sweep",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "echo": false
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "[ \"${config:project.category}\" != \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: theme only\\n' > .reports/theme_token_drift.txt; echo -e \"\\033[1;36m–  Skipped: theme only\\033[0m\"; } || { mkdir -p .reports && python3 .workbench/check_theme_token_drift.py --theme themes/very_dark_black_ha_theme.yaml --target-label very-dark-black-ha-dev; exit 0; }",
+      "label": "Theme: Token Drift",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "echo": false
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "[ \"${config:project.category}\" != \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: theme only\\n' > .reports/theme_token_preview.txt; echo -e \"\\033[1;36m–  Skipped: theme only\\033[0m\"; } || { mkdir -p .reports && python3 .workbench/check_report_staleness.py --mode theme-token --file .reports/theme_token_sweep_preview.txt .reports/theme_token_drift_preview.txt --out .reports/theme_token_preview.txt; exit 0; }",
+      "label": "Theme: Token Preview Check",
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "echo": false
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "[ \"${config:project.category}\" != \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: theme only\\n' > .reports/theme_ui_check.txt; printf '–  Skipped: theme only\\n' > .reports/theme_ui_check_preview.txt; echo -e \"\\033[1;36m–  Skipped: theme only\\033[0m\"; } || { mkdir -p .reports && python3 .workbench/check_report_staleness.py --mode theme-ui --file .reports/theme_ui_check.txt .reports/theme_ui_check_preview.txt; exit 0; }",
       "label": "Theme: UI Check",
       "presentation": {
         "panel": "dedicated",
@@ -625,6 +658,9 @@
         "Markdown: Check Repo Links",
         "HA: Check Config",
         "Theme: Static Check",
+        "Theme: Token Sweep",
+        "Theme: Token Drift",
+        "Theme: Token Preview Check",
         "Theme: UI Check",
         "HA: Hassfest Validation",
         "Zizmor: GitHub Actions Audit",
@@ -868,6 +904,9 @@
         "Markdown: Check Repo Links",
         "HA: Check Config",
         "Theme: Static Check",
+        "Theme: Token Sweep",
+        "Theme: Token Drift",
+        "Theme: Token Preview Check",
         "Theme: UI Check",
         "HA: Hassfest Validation",
         "Zizmor: GitHub Actions Audit",

@@ -21,6 +21,8 @@ A Home Assistant dark mode theme that provides black or very dark backgrounds wh
 >   - **A Clean Plain Look** — Black, white and an accent color are what you get on most views.
 >   - **Accent Colors** — A choice of bold accent colors, so it's not just monochrome.
 
+⭐ **Enjoying the Very Dark Black Theme?** A star on [GitHub](https://github.com/PlayFaster/very-dark-black-ha-theme) is a simple way to say thanks, and it helps other Home Assistant users find it.
+
 ## 📋 Table of Contents
 
 - [Very Dark Black Theme for Home Assistant](#very-dark-black-theme-for-home-assistant)
@@ -509,8 +511,6 @@ This is a **personal project**. Support and updates are provided on a **"best-ef
 This project is licensed under the terms of the MIT License. For more details, see the [license](LICENSE) document.
 
 ---
-
-⭐ **Find this useful?** Please consider starring the repository on GitHub — it helps other Home Assistant users discover it.
 
 💬 **Questions or Issues?** Visit the [GitHub repository](https://github.com/PlayFaster/very-dark-black-ha-theme).
 

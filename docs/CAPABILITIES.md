@@ -15,6 +15,7 @@ An architectural and functional inventory of **Very Dark Black HA Theme** (`very
 - **Technical Guarantees**:
   - Single-anchor YAML merge inheritance (`<<: *base_logic`): variant-specific keys (`primary-color`, `state-active-color`, `card-mod-theme`) are isolated to Section B so Home Assistant logs zero duplicate-key warnings. `Black with Orange` additionally overrides `state-active-color`, `state-switch-active-color`, `state-plug-active-color`, and `state-binary_sensor-active-color` to `*acc_red` (`very_dark_black_ha_theme.yaml:584-587`).
   - Monochrome control visibility: `Black with White` omits `primary-color` intentionally, so active controls fall back to `"var(--primary-color, #aaaaaa)"` / `"var(--primary-color, #e0e0e0)"` rather than rendering invisible.
+  - Limits of `Black with White` and `Black with Silver`: recorded in [`black_with_white.md`](black_with_white.md), with the conditions for proposing a change.
 - **Lifecycle Timeline**:
   - `1.0.1`: Initial release (`Black with Cyan`).
   - `1.1.1`: Added Green, Red, Fuchsia, and Orange variants.
@@ -149,7 +150,7 @@ An architectural and functional inventory of **Very Dark Black HA Theme** (`very
 - **Purpose**: Provides a repeatable live Home Assistant dashboard to visually inspect all 11 variants across native and custom cards.
 - **Entities & Interfaces**: `.ha/ui-theme-test.yaml` and `.ha/mock_package.yaml`.
 - **Technical Guarantees**:
-  - Git-tracked outside `.devcontainer/.devconfig/` and loaded at `/workspaces/${PROJECT_NAME}/.ha/`; includes 5 views (including Compare and a fifth `Broken` view at `path: broken`), a disabled `theme_test_broken_checker` automation, and mock entities covering card, form, control, and graph states, updated to `color: state` for HA 2026.8 (`1.4.2-dev4`) and documented in `AGENTS.md` (`1.4.2`).
+  - Git-tracked outside `.devcontainer/.devconfig/` and loaded at `/workspaces/${PROJECT_NAME}/.ha/`; includes 6 views (including Compare, a fifth `Broken` view at `path: broken`, and a sixth `Custom Cards & Media` view), a disabled `theme_test_broken_checker` automation, and mock entities covering card, form, control, and graph states, updated to `color: state` for HA 2026.8 (`1.4.2-dev4`) and documented in `AGENTS.md` (`1.4.2`).
 - **Lifecycle Timeline**:
   - `1.3.8-dev2`: Created `ui-theme-test.yaml` and dummy sensors.
   - `1.3.8-dev6`: Relocated to `.ha/ui-theme-test.yaml` and `.ha/mock_package.yaml` with Compare view.

@@ -18,6 +18,7 @@ Available accent color variants: Blue, Cyan, Emerald, Green, Indigo, Orange, Pin
 themes/very_dark_black_ha_theme.yaml          ← The entire theme (single file, ~600 lines)
 docs/CAPABILITIES.md                          ← Architectural & functional capabilities dossier
 docs/DEVELOPMENT.md                           ← Critical dev reference: pitfalls & architecture
+docs/black_with_white.md                      ← Black with White: limits & change rules (read first)
 docs/change_ref_ha_v2026_4.md                 ← HA 2026.4 frontend migration notes
 docs/change_ref_ha_v2026_5.md                 ← HA 2026.5 Web Awesome component notes
 docs/change_ref_ha_v2026_6.md                 ← HA 2026.6 Web Awesome radio component notes
@@ -35,14 +36,15 @@ pyproject.toml                                ← Codespell and project tooling 
 .github/workflows/validate.yaml               ← Reusable CI workflow caller
 .ha/                                          ← GIT-TRACKED devcontainer config files
   mock_package.yaml                           ←   Mock entities (multi-domain HA package)
-  ui-theme-test.yaml                          ←   Theme test Lovelace dashboard (5 views)
+  ui-theme-test.yaml                          ←   Theme test Lovelace dashboard (6 views)
+  mock_camera.png                             ←   Image for the View 6 mock camera
 .devcontainer/.devconfig/                     ← GITIGNORED — runtime HA config dir
   configuration.yaml                          ←   Entry point; loads .ha/ files via packages
 ```
 
 No build system, no scripts, no dependencies to install. Changes are made directly to the YAML file and reloaded in Home Assistant via `frontend.reload_themes`.
 
-> **Note:** `.devcontainer/.devconfig/` is gitignored and never committed — it contains the HA database, `.storage/`, cache, and the `configuration.yaml` entry point. The two files that matter for development are git-tracked in `.ha/` and referenced from `configuration.yaml` at their absolute container paths (`/workspaces/${PROJECT_NAME}/.ha/`). `mock_package.yaml` is loaded via `homeassistant.packages:` (multi-domain entities, not just `template:`). `ui-theme-test.yaml` is a 5-view Lovelace dashboard (sections × 4, masonry × 1) referenced via its absolute container path in the dashboard config. See `docs/DEVELOPMENT.md` Section 7 for the full devcontainer tracked-config approach.
+> **Note:** `.devcontainer/.devconfig/` is gitignored and never committed — it contains the HA database, `.storage/`, cache, and the `configuration.yaml` entry point. The three files that matter for development are git-tracked in `.ha/` and referenced at their absolute container paths (`/workspaces/${PROJECT_NAME}/.ha/`): `mock_package.yaml` and `ui-theme-test.yaml` from `configuration.yaml`, and `mock_camera.png` from the Local File integration. `mock_package.yaml` is loaded via `homeassistant.packages:` (multi-domain entities, not just `template:`). `ui-theme-test.yaml` is a 6-view Lovelace dashboard (sections × 5, masonry × 1) referenced via its absolute container path in the dashboard config. See `docs/DEVELOPMENT.md` Section 7 for the full devcontainer tracked-config approach and the View 6 setup steps.
 
 ## Commands
 
@@ -64,6 +66,8 @@ Run via **Terminal → Run Task** inside the devcontainer:
 | `Codespell: Check (View Only)` | Spell check (config from root `pyproject.toml`)   |
 | `Zizmor: GitHub Actions Audit` | Security audit of `.github/` workflows            |
 | `Prettier: Check (View Only)`  | Prettier format check on json, yaml (`.md` skipped via `.prettierignore`) |
+| `Theme: Static Check`          | Checks theme variants, required tokens, `card-mod-theme` names, CSS braces and `.ha/` YAML; writes `.reports/theme_static.txt` |
+| `Theme: UI Check`              | Reports the verdict and age of the last host-side `check_theme_ui.py` run (`.reports/theme_ui_check.txt`); it does not run the UI check itself |
 | **Validate Fast (Docs & Style)** | Runs fast doc and style checks in sequence       |
 | **Fix All Fast**               | Runs all auto-fix tasks and fast checks in sequence |
 
@@ -108,6 +112,7 @@ These rules are enforced by Home Assistant's theme loader and will cause failure
 5. **Do not add `primary-color`, `state-active-color`, or `card-mod-theme` to the base anchor** — these vary per accent variant and belong only in Section B.
 6. **`card-mod-theme` must exactly match the HA picker name** — e.g. `"Black with Violet"` not `"Black Violet"`. Mismatch silently breaks card-mod theme profile tracking.
 7. **Quote any value containing `#`** — in YAML an unquoted value ends at a space followed by `#`; the rest becomes a comment. `ha-color-primary-05: hsl(from var(--primary-color, #aaaaaa) …)` silently loads as `hsl(from var(--primary-color,` — broken CSS on **every** theme in the file, not just the one being edited. Always write `"…"` around a value that contains a hex color inside a `var()` fallback. See YAML Standards below for how to detect it.
+8. **Read [`docs/black_with_white.md`](docs/black_with_white.md) in full before proposing any change to `Black with White` or `Black with Silver`**, or to a base key that reads `--primary-color`, `--accent-color` or `--state-active-color`. It lists the accepted limits, the rejected fixes and what must be shown first. This applies to reviews, triage, tasks and direct edits.
 
 ## YAML Standards (for linting)
 
@@ -178,7 +183,7 @@ Avoid deep shadow-DOM selectors (e.g., `ha-card-picker $ ha-sub-page`) — they 
 
 ## Modern Token Migration Context
 
-HA is migrating from `paper-` / `mdc-` variables to **Web Awesome** (Shoelace/Lit) and **Material 3** tokens. When a UI element appears unstyled after an HA update, the likely cause is a renamed or new token. Reference themes used for comparison: [`Frosted Glass`](https://github.com/wessamlauf/homeassistant-frosted-glass-themes) and [`Graphite`](https://github.com/TilmanGriesel/graphite). `theme_review.md` reads both repositories online; the `.notes/ref_themes/` copies are dated 2026-06-27 history and are not a source.
+HA is migrating from `paper-` / `mdc-` variables to **Web Awesome** (Shoelace/Lit) and **Material 3** tokens. When a UI element appears unstyled after an HA update, the likely cause is a renamed or new token. Reference themes used for comparison: [`Frosted Glass`](https://github.com/wessamlauf/homeassistant-frosted-glass-themes) [`Graphite`](https://github.com/TilmanGriesel/graphite) and [`HA-LCARS`](https://github.com/th3jesta/ha-lcars). `theme_review.md` reads all three repositories online; the `.notes/ref_themes/` copies are dated 2026-06-27 history and are not a source.
 
 Token hierarchy for icons — all three are defined **once in the base anchor** (Section 4) as `var(--primary-color, #aaaaaa)`, so each variant picks up its own accent through the merge. Do **not** redefine them per variant: there is no "Section C", and duplicating a base key into a Section B variant violates Critical Rule 4 and makes HA log a duplicate-key warning for every theme in the file.
 
@@ -240,7 +245,7 @@ Two related traps: `frontend.set_theme` needs `"mode": "dark"` when a dark-mode 
 
 The shared prompt catalogue is listed in shared conventions §3 (`.shared/dev_std/agent_conventions.md`) — `devcon_run_gen.md` for arbitrary commands inside the devcontainer, `post_mod_process.md` for the SCOPE-driven validation pass. Container identity values (`CONTAINER_NAME`, `PROJECT_DIR`) are in `.devcontainer/.env`.
 
-One prompt is specific to this project: `.shared/prompts/theme_review.md`, the theme review. Its `SCOPE` selects the reference-theme read, the Home Assistant frontend issue and PR read, the live measurement, or all three (the default). The live measurement is a Playwright-based workflow for inspecting component shadow DOMs, reading `adoptedStyleSheets`, and cross-referencing against the theme YAML to detect invalid `var()` chains, dead tokens, and missing Category B overrides. Findings go to `.notes/info/theme_findings_register.md`, with source baselines in `.notes/info/theme_overview.md`, and are decided by `.shared/prompts/external_findings_triage.md`.
+One prompt is specific to this project: `.shared/prompts/theme_review.md`, the theme review. Its `SCOPE` selects the reference-theme read, the Home Assistant frontend issue and PR read, the live measurement, or all three (the default). `LIVE_TARGET` selects the instance on port 8123: `preview` (the default, `ha-beta-dev`) or `vdbt` (this devcontainer). For `live` and `all`, Step 0 stops unless that container holds the port and each gated validation report is less than 3 days old. The live measurement reads the target's gated UI lane report and token reports, then uses Playwright to inspect component shadow DOMs, read `adoptedStyleSheets` and cross-reference the theme YAML for invalid `var()` chains, dead tokens and missing Category B overrides. Findings go to `.notes/info/theme_findings_register.md`, with source baselines in `.notes/info/theme_overview.md`, and are decided by `.shared/prompts/external_findings_triage.md`.
 
 ## README Known Decisions
 

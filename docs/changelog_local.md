@@ -18,6 +18,8 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev10\] - 2026-12-23 - Black with White Reference: Limits, Rejected Fixes and Change Rules](#143-dev10---2026-12-23---black-with-white-reference-limits-rejected-fixes-and-change-rules)
+  - [\[1.4.3-dev9\] - 2026-12-22 - Test Dashboard, Tooling \& Docs: View 6 Verification, Token Tasks, Bumps, and README Star Callout](#143-dev9---2026-12-22---test-dashboard-tooling--docs-view-6-verification-token-tasks-bumps-and-readme-star-callout)
   - [\[1.4.3-dev8\] - 2026-12-19 - Test Dashboard \& Devcontainer Setup: Area/Calendar Cards, Marketplace Parity, and Resource Cleanup](#143-dev8---2026-12-19---test-dashboard--devcontainer-setup-areacalendar-cards-marketplace-parity-and-resource-cleanup)
   - [\[1.4.3-dev7\] - 2026-12-18 - Review and Triage Process: Maintenance Session Reference Document](#143-dev7---2026-12-18---review-and-triage-process-maintenance-session-reference-document)
   - [\[1.4.3-dev6\] - 2026-12-18 - Reference Sources \& Docs: HA LCARS Added to Theme Review Tracker and DEVELOPMENT.md Synced](#143-dev6---2026-12-18---reference-sources--docs-ha-lcars-added-to-theme-review-tracker-and-developmentmd-synced)
@@ -98,6 +100,67 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.3-dev10] - 2026-12-23 - Black with White Reference: Limits, Rejected Fixes and Change Rules
+
+### Summary
+
+The reasons `Black with White` differs from the other variants were spread over several documents, and the limits it shares with `Black with Silver` were not recorded. Work on one variant issue led to several more. This entry adds one reference document, linked from the places where such work starts.
+
+### Documentation
+
+- **`docs/black_with_white.md` 1.0.0**: Records the position of the variant, the main color loop and its planned fix, the accepted limits with measured contrast, the rejected fixes, and five conditions for proposing a change.
+- **Links**: `AGENTS.md` (Critical Rule 8 and the file tree), `docs/DEVELOPMENT.md` 1.7.0 section 2, and `docs/CAPABILITIES.md` section 1.1.
+
+### Verified
+
+- **Planned fixes on copies of the theme (HA `2026.12.3`)**: Home Assistant's loader reported 11 themes and 0 warnings, and `Theme Static: PASSED`. The accent variants showed no change in color or text contrast in the pages compared.
+
+### Known
+
+- **Theme YAML unchanged**: the fixes are in `.notes/tasks/give_black_with_white_a_working_main_color.md` and `.notes/tasks/fix_unreadable_settings_badge_on_white_and_silver.md`.
+
+## [1.4.3-dev9] - 2026-12-22 - Test Dashboard, Tooling & Docs: View 6 Verification, Token Tasks, Bumps, and README Star Callout
+
+### Summary
+
+The View 6 setup and VDBT verification were recorded only in part (`[1.4.3-dev8]` omitted `local_todo`, `docs/DEVELOPMENT.md` lacked rebuild steps, and the `.ha/` camera path applied to `ha-beta-dev` only). Subsequent workbench syncs (`[v375]`, `[v378]`) and tool bumps also left the new `Theme: Token*` tasks, `version_matrix.json` pins, `HA-LCARS`/`LIVE_TARGET` notes in `AGENTS.md`, and the relocated `README.md` star callout undocumented. This entry records the VDBT verification, documents the setup, and reconciles the remaining uncommitted working-tree changes.
+
+### Added
+
+- **Theme token validation tasks (`.vscode/tasks.json`)**: Synced `Theme: Token Sweep` (`check_theme_token_sweep.py`), `Theme: Token Drift` (`check_theme_token_drift.py`), and `Theme: Token Preview Check` (`check_report_staleness.py --mode theme-token`) from `dev-workbench` (`[v375]`) and added all three to both validation task sequences.
+
+### Changed
+
+- **Theme UI check staleness task (`.vscode/tasks.json`)**: Updated `Theme: UI Check` to write the skip stub and pass `--file .reports/theme_ui_check.txt .reports/theme_ui_check_preview.txt` (`dev-workbench` `[v375]`).
+- **README star callout (`README.md`)**: Moved the GitHub star prompt from the footer (above the `Questions or Issues?` line) to below the intro note above the Table of Contents and reworded it to lead with `Enjoying the Very Dark Black Theme?`.
+
+### Bumps
+
+- **Validate Bump**: Update `asteroid` from `4.3.4` to `4.4.1` (`.validate/version_matrix.json`).
+- **Validate Bump**: Update `hypothesis` from `6.177.1` to `6.177.3` (`.validate/version_matrix.json`).
+- **Validate Bump**: Update `pylint` from `4.1.5` to `4.2.0` (`.validate/version_matrix.json`).
+
+### Documentation
+
+- **View 6 setup steps (`docs/DEVELOPMENT.md` 1.6.0)**: Section 7 lists the six Marketplace cards, the Bubble Card placeholder, the `met`, `local_todo`, `local_calendar` and `local_file` settings, and the `Environment` area.
+- **Theme tasks, tracked files, and review notes (`AGENTS.md`)**: Added `Theme: Static Check` and `Theme: UI Check` to the task table, `.ha/mock_camera.png` to the file tree and the `.ha/` note, `HA-LCARS` to Modern Token Migration Context, and `LIVE_TARGET` / Step 0 3-day report-gate notes for `theme_review.md` (`dev-workbench` `[v378]`).
+- **View count (`docs/CAPABILITIES.md`)**: Corrected the test dashboard from 5 to 6 views.
+- **Camera path (`.ha/mock_package.yaml`, `.ha/ui-theme-test.yaml`)**: The setup notes give the `local_file` path for both the VDBT devcontainer and `ha-beta-dev`.
+
+### Verified
+
+- **View 6 on VDBT (HA `2026.12.3`)**: All six Marketplace cards render on `/theme-test/5` with no error card, console error or HTTP error; `weather.met_no`, `camera.mock_camera`, `calendar.mock_calendar` and `todo.theme_test_to_do` are available.
+- **UI check on VDBT**: `workbench.check_theme_ui` against `very-dark-black-ha-dev` (2026-12-21) checked `14` views and `575` cards and reported `1` issue, `opaque_custom_card` on `theme-test/5:button-card`.
+- **Static check**: `Theme: Static Check` passed in `Fix and Validate All` on 2026-12-22.
+
+### Known
+
+- **`Theme: UI Check` fails on the button-card finding**: `.notes/tasks/fix_button_card_card_mod_selector.md` covers the correction.
+
+### Records
+
+- **Task closed**: `.notes/tasks/new_validation_options.md` moved to `.notes/tasks/closed/`.
 
 ## [1.4.3-dev8] - 2026-12-19 - Test Dashboard & Devcontainer Setup: Area/Calendar Cards, Marketplace Parity, and Resource Cleanup
 

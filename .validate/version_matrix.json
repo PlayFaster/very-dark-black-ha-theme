@@ -2,7 +2,7 @@
   "tools": {
     "astroid": {
       "pins": ["dockerfile"],
-      "version": "4.3.4"
+      "version": "4.4.1"
     },
     "check-jsonschema": {
       "pins": ["dockerfile", "requirements_test"],
@@ -18,7 +18,7 @@
     },
     "hypothesis": {
       "pins": ["dockerfile", "requirements_test"],
-      "version": "6.177.1"
+      "version": "6.177.3"
     },
     "mutmut": {
       "pins": ["dockerfile", "requirements_test"],
@@ -38,7 +38,7 @@
     },
     "pylint": {
       "pins": ["dockerfile"],
-      "version": "4.1.5"
+      "version": "4.2.0"
     },
     "pylint-home-assistant": {
       "pins": [],
