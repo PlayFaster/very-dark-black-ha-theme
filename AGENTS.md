@@ -33,7 +33,7 @@ pyproject.toml                                ← Codespell and project tooling 
 .prettierignore                               ← Skips Markdown so markdownlint owns .md
 .validate/                                    ← Shared linter, prettier, and schema configs
 .vscode/                                      ← VS Code settings and validation tasks
-.github/workflows/validate.yaml               ← Reusable CI workflow caller
+.github/workflows/{validate,release}.yaml     ← Shared workflow callers: CI validation; release asset
 .ha/                                          ← GIT-TRACKED devcontainer config files
   mock_package.yaml                           ←   Mock entities (multi-domain HA package)
   ui-theme-test.yaml                          ←   Theme test Lovelace dashboard (6 views)
@@ -48,7 +48,7 @@ No build system, no scripts, no dependencies to install. Changes are made direct
 
 ## Commands
 
-There are no Python tests for this project. Validation is handled by VS Code tasks (shared from the monorepo) and CI (shared GitHub Actions workflow).
+There are no Python tests for this project. Validation is handled by VS Code tasks (shared from the monorepo) and CI (shared GitHub Actions workflow). `release.yaml` attaches the theme YAML to each published release, which gives HACS a download count. Attach no other file to a release, because HACS downloads every asset of a theme release.
 
 ### VS Code Tasks
 

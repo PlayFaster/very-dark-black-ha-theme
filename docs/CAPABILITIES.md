@@ -136,7 +136,7 @@ An architectural and functional inventory of **Very Dark Black HA Theme** (`very
 ### 5.1 Shared Validation & CI Suites
 
 - **Purpose**: Enforces YAML, JSON schema, HACS manifest, Markdown, spelling, and GitHub Actions security standards across host and devcontainer environments.
-- **Entities & Interfaces**: `.github/workflows/validate.yaml` (`PlayFaster/.github` `v2.0.18`), `.vscode/tasks.json` (`Fix All Fast`, `Validate Fast (Docs & Style)`, `Validate All`), `.validate/hacs_schema.json`, and `pyproject.toml`.
+- **Entities & Interfaces**: `.github/workflows/validate.yaml` and `.github/workflows/release.yaml` (`PlayFaster/.github` `v2.0.22`), `.vscode/tasks.json` (`Fix All Fast`, `Validate Fast (Docs & Style)`, `Validate All`), `.validate/hacs_schema.json`, and `pyproject.toml`.
 - **Technical Guarantees**:
   - `project.category = theme` in `.vscode/settings.json` skips Python tasks (`Ruff`, `Mypy`, `Pytest`, `Pre-commit`) with a neutral `–` status while running `yamllint`, `jq` + `check-jsonschema --check-metaschema`, `HACS: Verify Manifest` (`additionalProperties: false`), `HA: Check Config`, `markdownlint`, `codespell`, `zizmor --pedantic`, and `prettier` (non-Markdown).
 - **Lifecycle Timeline**:

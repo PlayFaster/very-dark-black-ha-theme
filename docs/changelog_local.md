@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev11\] - 2026-12-23 - Release Workflow: Theme YAML Attached to Each Release](#143-dev11---2026-12-23---release-workflow-theme-yaml-attached-to-each-release)
   - [\[1.4.3-dev10\] - 2026-12-23 - Black with White Reference: Limits, Rejected Fixes and Change Rules](#143-dev10---2026-12-23---black-with-white-reference-limits-rejected-fixes-and-change-rules)
   - [\[1.4.3-dev9\] - 2026-12-22 - Test Dashboard, Tooling \& Docs: View 6 Verification, Token Tasks, Bumps, and README Star Callout](#143-dev9---2026-12-22---test-dashboard-tooling--docs-view-6-verification-token-tasks-bumps-and-readme-star-callout)
   - [\[1.4.3-dev8\] - 2026-12-19 - Test Dashboard \& Devcontainer Setup: Area/Calendar Cards, Marketplace Parity, and Resource Cleanup](#143-dev8---2026-12-19---test-dashboard--devcontainer-setup-areacalendar-cards-marketplace-parity-and-resource-cleanup)
@@ -100,6 +101,29 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.3-dev11] - 2026-12-23 - Release Workflow: Theme YAML Attached to Each Release
+
+### Summary
+
+Theme releases carried no asset, so GitHub recorded no downloads and HACS showed no download count for the theme. A release workflow now attaches `very_dark_black_ha_theme.yaml` to each published release. HACS installs that asset into the same folder as before. The count starts with `v1.4.3`.
+
+### Added
+
+- **Release workflow (`.github/workflows/release.yaml`)**: Calls the shared `release.yaml` of `PlayFaster/.github` with `category: theme` when a release is published. The shared job reads the file name from `hacs.json`.
+
+### Bumps
+
+- **CI Bump**: Update `PlayFaster/.github` from `v2.0.21` to `v2.0.22` in `.github/workflows/validate.yaml`.
+
+### Documentation
+
+- **`AGENTS.md`**: Added the workflow to the file tree, and the rule that a release carries no other asset.
+- **`docs/CAPABILITIES.md`**: Added the workflow and corrected the shared workflow version.
+
+### Known
+
+- **First run**: The workflow runs for the first time when `v1.4.3` is published. When an upload fails, HACS installs from the repository tree, and the job can be re-run.
 
 ## [1.4.3-dev10] - 2026-12-23 - Black with White Reference: Limits, Rejected Fixes and Change Rules
 
