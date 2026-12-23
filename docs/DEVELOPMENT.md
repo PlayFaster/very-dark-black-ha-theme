@@ -17,14 +17,15 @@ Home Assistant's theme loader is unique and highly restrictive.
 
 **`Black with White`:** read [`black_with_white.md`](black_with_white.md) before proposing any change to this variant, to `Black with Silver`, or to a base key that reads `--primary-color`.
 
-- **The "Every Key is a Theme" Rule**: Every top-level key in a theme file is treated as a selectable theme name in the HA UI. There is no mechanism to hide or exclude a theme from the picker — the base anchor theme (`Black with White`) will always appear alongside the accent variants. The pragmatic solution is to give it a sensible name and treat it as a usable variant. Do NOT add `primary-color` to the base anchor — every accent variant also defines it, and HA will log a duplicate key warning for every theme in the file.
+- **The "Every Key is a Theme" Rule**: Every top-level key in a theme file is treated as a selectable theme name in the HA UI. There is no mechanism to hide or exclude a theme from the picker — the base anchor theme (`Black with White`) will always appear alongside the accent variants. The pragmatic solution is to give it a sensible name and treat it as a usable variant. Do NOT add `primary-color` or `accent-color` to the `&base_logic` block — every variant also defines them, and HA will log a duplicate key warning for every theme in the file. `Black with White` defines its own values after the block.
+- **The Indentation Rule**: `Black with White` holds the shared settings in a block (`<<: &base_logic`, four spaces) and its own settings after it (two spaces). A shared setting typed with two spaces loads without a warning and is missing from the other ten variants. `Theme: Static Check` fails on it, and on a setting defined both in the block and in a variant.
 - **The "Everything is a String" Rule**: Home Assistant expects every variable inside a theme to be a string (representing a CSS variable).
   - **CRITICAL FAILURE**: Do NOT nest dictionaries (like a palette block) inside a theme block. This will crash the Home Assistant configuration loader and prevent a restart.
 - **Execution Order (Anchors vs. Aliases)**: YAML is processed sequentially within a file.
   - **CRITICAL FAILURE**: You MUST define an anchor (e.g., `&acc_red`) _before_ you reference it with an alias (e.g., `*acc_red`). Defining anchors at the bottom of a large shared configuration while referencing them at the top will cause a fatal "undefined alias" error that prevents HA from starting.
 - **Inheritance (Anchors/Aliases)**: To avoid "Duplicate Key" warnings, ensure that your base anchor contains _only_ shared settings. If the base anchor defines a property (e.g., `state-active-color: var(--primary-color)`) and a sub-theme overrides it (e.g., `*acc_red`), HA's restrictive loader will log a warning.
   - **The Fix**: Remove the key from the base config entirely and explicitly define it in every variant. Use a comment in the base config to document the intended default.
-  - **Gotcha — variant redefining base anchor tokens**: Any token already defined in `base_logic` (the `Black with White` anchor) must NOT be redefined in a Section B accent variant, even with an identical value — HA will still warn. Before adding a token to any variant, grep for it in the base anchor first.
+  - **Gotcha — variant redefining base anchor tokens**: Any token already defined in the `base_logic` block must NOT be redefined in a Section B accent variant, even with an identical value — HA will still warn. Before adding a token to any variant, grep for it in the base anchor first.
 
 ## 3. UI Accessibility & Polish
 
@@ -71,7 +72,7 @@ card-mod-card: |
 
 - Add a new repeated neutral to Section 1c; do not scatter its hex. One-off colors (used once) stay inline — anchoring them adds indirection with no dedupe benefit.
 - Keep `token-neutral-white` (`#ffffff`, max-contrast emphasis: icons, input ink, dialog headings) separate from `primary-text-color` (`#e1e1e1`, body text). Same "whiteness", different roles.
-- Leave inert `var(--primary-color, #aaaaaa)` fallbacks as literals — they only render if `--primary-color` is unset (never, except conceptually on the base theme), so they are not drift.
+- Leave inert `var(--primary-color, #aaaaaa)` fallbacks as literals — they only render if `--primary-color` is unset, which is not the case on any variant, so they are not drift.
 - Mirrors the pre-existing `token-rgb-*` and `token-size-radius-*` conventions — the ramp is the same idea applied to neutrals.
 - **Verify refactors with an anchor-resolution diff**: a consolidation must not change any resolved value. Load the YAML before and after with a parser that resolves anchors, and assert every existing key maps to the same value (only intentionally-edited `card-mod` strings should differ).
 
@@ -106,11 +107,11 @@ The component's internal CSS provides a concrete fallback value independent of t
 
 #### **Category B — Token chains to a theme-owned variable (especially `--primary-color`)**
 
-The component's internal CSS defaults to `var(--primary-color)` or another theme token, e.g. `background: var(--new-token, var(--primary-color))`. For accent themes this works correctly. For the base theme (`Black with White`), `--primary-color` is unset → `transparent` → the element becomes invisible. Approach: **mandatory and proactive** — add to the base anchor immediately using `var(--primary-color, #aaaaaa)` as the value. Do not wait for a visible problem; on the base theme the failure is invisible by definition.
+The component's internal CSS defaults to `var(--primary-color)` or another theme token, e.g. `background: var(--new-token, var(--primary-color))`. For accent themes this works correctly. For the base theme (`Black with White`), `--primary-color` is `#aaaaaa`, so a missed token shows gray. Approach: **proactive** — add to the base anchor using `var(--primary-color, #aaaaaa)` as the value, which keeps the choice explicit.
 
 To determine which category: inspect the component's shadow DOM `adoptedStyleSheets` in DevTools (or run the `theme_review.md` Playwright script). Look at what the internal CSS fallback resolves to — a hardcoded color (Category A) or a `var(--primary-color)` chain (Category B).
 
-**Important:** the `:host` re-declaration trap. Some components set their own token internally via a `:host` CSS rule, e.g. `:host { --control-switch-on-color: var(--primary-color) }`. This overrides any inherited value — an external `control-switch-on-color` set by the theme is ignored. For these components, the only path is through `--primary-color` itself. Since adding `primary-color` to the base anchor causes duplicate key warnings (an absolute constraint), such components cannot be fixed for `Black with White`. Document them as permanent known limitations of that theme.
+**Important:** the `:host` re-declaration trap. Some components set their own token internally via a `:host` CSS rule, e.g. `:host { --control-switch-on-color: var(--primary-color) }`. This overrides any inherited value — an external `control-switch-on-color` set by the theme is ignored. For these components, the only path is through `--primary-color` itself. These components show `#aaaaaa` on `Black with White`, the `primary-color` that variant defines after the shared block.
 
 ## 6. Card-Mod & Component Exclusions
 
@@ -239,6 +240,7 @@ See root `CLAUDE.md` → "Shared Markdown Notes" for the full replacement table 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.8.0 | 2026-12-23 | Sections 2 and 5: `Black with White` defines its own main color of `#aaaaaa` after the shared block; added the Indentation Rule |
 | 1.7.0 | 2026-12-23 | Section 2: added the link to `black_with_white.md` |
 | 1.6.0 | 2026-12-22 | Section 7: added the View 6 setup steps for a new or reset `.devconfig/` |
 | 1.5.0 | 2026-10-26 | Version history started at 1.5.0; earlier changes were not recorded. Initialized version tracking table. |

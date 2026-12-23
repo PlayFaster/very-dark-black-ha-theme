@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev12\] - 2026-12-23 - Theme Colors: Black with White Main Color and Readable Text on Light Accents](#143-dev12---2026-12-23---theme-colors-black-with-white-main-color-and-readable-text-on-light-accents)
   - [\[1.4.3-dev11\] - 2026-12-23 - Release Workflow: Theme YAML Attached to Each Release](#143-dev11---2026-12-23---release-workflow-theme-yaml-attached-to-each-release)
   - [\[1.4.3-dev10\] - 2026-12-23 - Black with White Reference: Limits, Rejected Fixes and Change Rules](#143-dev10---2026-12-23---black-with-white-reference-limits-rejected-fixes-and-change-rules)
   - [\[1.4.3-dev9\] - 2026-12-22 - Test Dashboard, Tooling \& Docs: View 6 Verification, Token Tasks, Bumps, and README Star Callout](#143-dev9---2026-12-22---test-dashboard-tooling--docs-view-6-verification-token-tasks-bumps-and-readme-star-callout)
@@ -101,6 +102,42 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.3-dev12] - 2026-12-23 - Theme Colors: Black with White Main Color and Readable Text on Light Accents
+
+### Summary
+
+`Black with White` had no main color, because `--primary-color` and `ha-color-primary-40` referred to each other and the browser discarded both. On `Black with White` and `Black with Silver`, the count on the sidebar Settings badge and the icon on filled buttons were white on light gray, with a contrast of 1.3:1 to 1.4:1. `Black with White` now has a main color of `#aaaaaa`, and both variants show black text on these elements. The other nine variants keep their colors.
+
+### Added
+
+- **`Black with White` own settings**: `primary-color: "#aaaaaa"`, `accent-color: "#e0e0e0"` and `chat-background-color-user: "#444444"`, defined after the shared block. The other ten variants do not inherit them. White text on `#aaaaaa` has a contrast of 2.3:1, so the chat bubble is darker.
+- **`text-accent-color` and `ha-color-on-primary-loud`**: Black where the lightness of the background is above 65%, white below it. They color the sidebar badge and filled buttons.
+
+### Changed
+
+- **`&base_logic` anchor**: Holds the shared settings in a block inside `Black with White` (`<<: &base_logic`) instead of being the whole variant. The shared lines gain two spaces of indentation and keep their values. The number and names of the themes do not change.
+- **`accent-color`**: Moved out of the shared block. The ten accent variants define it as `var(--primary-color)`, so their resolved color does not change.
+
+### Fixed
+
+- **Main color loop**: A literal `primary-color` on `Black with White` ends the loop. Twelve shared keys that read `var(--primary-color)` without a fallback gain a value on that variant.
+
+### Documentation
+
+- **`README.md`**: Variant labels changed to `Silver (Monochrome, brighter)` and `White (Monochrome, softer)`.
+- **`AGENTS.md`, `docs/DEVELOPMENT.md` 1.8.0, `docs/CAPABILITIES.md`**: Describe the shared block, the settings of `Black with White` and the indentation rule. The `:host` cases are no longer a limitation of that variant.
+- **`docs/black_with_white.md` 1.1.0**: Both fixes marked as built, and the rejected helper key recorded.
+
+### Verified
+
+- **Load and static check**: Home Assistant `2026.12.3` restarted with no theme or duplicate-key warning, 11 themes loaded, and `Theme Static: PASSED`. The static check now fails on a shared setting with the wrong indentation (`dev-workbench` `[v382]`).
+- **Color comparison**: Computed colors of every element on six dashboard views and three settings pages, for all eleven variants, before and after. The ten accent variants show no change from the theme, apart from the black text on `Black with Silver`. The remaining differences are weather forecast icons and one map control, which vary between runs.
+- **Badge, buttons and chat**: The badge text is black on `Black with White` and `Black with Silver` and white on the other nine, with the sidebar expanded and collapsed. The Assist chat bubble is `#444444` on `Black with White` and the accent color on the other ten.
+
+### Known
+
+- **Contrast on `Black with White`**: White text on today's date in the calendar and on the Entities filter count is 2.3:1. It was readable before, because those backgrounds were transparent. `Black with Silver` stays at 1.3:1 on both. These are accepted limits in `docs/black_with_white.md`.
 
 ## [1.4.3-dev11] - 2026-12-23 - Release Workflow: Theme YAML Attached to Each Release
 

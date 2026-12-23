@@ -79,8 +79,8 @@ Tasks are run headlessly inside the devcontainer via `docker exec` using `python
 
 The single theme file uses YAML anchors/aliases to avoid duplication. The structure is strictly ordered — anchors must be defined before they are referenced. There are **two** top-level sections:
 
-- **Base theme — `Black with White` (`&base_logic`)**: All shared tokens: backgrounds, card surfaces, dialogs, borders, dividers, typography, icons, inputs, color scales, energy/graph colors, named colors (`red-color`, `cyan-color`, etc.), and the global `card-mod-card` CSS block. This mapping IS the `&base_logic` anchor. It is also a usable no-accent variant (white text and icons, HA semantic state colors, no `primary-color`). Internally it is organized into numbered subsections 1–20 (`# --- 1. Named Colors ---` … `# --- 20. Global Card-Mod ---`), including the 1b/1c/4b/13b lettered inserts referenced elsewhere in this file.
-- **Section B — Individual variants**: Each accent theme (e.g., `Black with Cyan`) extends the base via `<<: *base_logic` and only adds `primary-color`, `state-active-color`, and `card-mod-theme`. **Ten** variants, alphabetical to match the HA picker sort: Blue, Cyan, Emerald, Green, Indigo, Orange, Pink, Red, Silver, Violet. Orange additionally overrides `state-active-color`, `state-switch-active-color`, `state-plug-active-color`, and `state-binary_sensor-active-color` to Red (to avoid yellow-adjacent active states).
+- **Base theme — `Black with White` (`<<: &base_logic`)**: The shared tokens sit in a block inside it, indented four spaces: backgrounds, card surfaces, dialogs, borders, dividers, typography, icons, inputs, color scales, energy/graph colors, named colors (`red-color`, `cyan-color`, etc.), and the global `card-mod-card` CSS block. That block IS the `&base_logic` anchor. `Black with White` is also a usable no-accent variant (white text, gray icons, HA semantic state colors). After the block, indented two spaces, it defines its own `primary-color` (`#aaaaaa`), `accent-color` (`#e0e0e0`) and `chat-background-color-user` (`#444444`), which no other variant inherits. Internally it is organized into numbered subsections 1–20 (`# --- 1. Named Colors ---` … `# --- 20. Global Card-Mod ---`), including the 1b/1c/4b/13b lettered inserts referenced elsewhere in this file.
+- **Section B — Individual variants**: Each accent theme (e.g., `Black with Cyan`) extends the base via `<<: *base_logic` and only adds `primary-color`, `accent-color` (`var(--primary-color)`), `state-active-color`, and `card-mod-theme`. **Ten** variants, alphabetical to match the HA picker sort: Blue, Cyan, Emerald, Green, Indigo, Orange, Pink, Red, Silver, Violet. Orange additionally overrides `state-active-color`, `state-switch-active-color`, `state-plug-active-color`, and `state-binary_sensor-active-color` to Red (to avoid yellow-adjacent active states).
 
 Counting note: **ten** Section B variants, but **eleven** entries in the HA picker — the base anchor `Black with White` is itself a named theme and therefore appears alongside them. The README's "11 sub-themes" is the picker count and is correct; do not reconcile the two numbers by changing either.
 
@@ -109,10 +109,11 @@ These rules are enforced by Home Assistant's theme loader and will cause failure
 2. **All values must be strings** — never nest a dict inside a theme block; HA's config loader will crash on restart.
 3. **Anchors before aliases** — YAML is processed sequentially. An alias (`*acc_red`) must appear after its anchor (`&acc_red`) in the file.
 4. **No duplicate keys across anchor merges** — if a token is defined in the base anchor (`base_logic`), do NOT redefine it in any Section B variant, even with the same value. HA logs a warning per theme for every duplicate. Before adding a token to a variant, grep for it in the base anchor first.
-5. **Do not add `primary-color`, `state-active-color`, or `card-mod-theme` to the base anchor** — these vary per accent variant and belong only in Section B.
-6. **`card-mod-theme` must exactly match the HA picker name** — e.g. `"Black with Violet"` not `"Black Violet"`. Mismatch silently breaks card-mod theme profile tracking.
-7. **Quote any value containing `#`** — in YAML an unquoted value ends at a space followed by `#`; the rest becomes a comment. `ha-color-primary-05: hsl(from var(--primary-color, #aaaaaa) …)` silently loads as `hsl(from var(--primary-color,` — broken CSS on **every** theme in the file, not just the one being edited. Always write `"…"` around a value that contains a hex color inside a `var()` fallback. See YAML Standards below for how to detect it.
-8. **Read [`docs/black_with_white.md`](docs/black_with_white.md) in full before proposing any change to `Black with White` or `Black with Silver`**, or to a base key that reads `--primary-color`, `--accent-color` or `--state-active-color`. It lists the accepted limits, the rejected fixes and what must be shown first. This applies to reviews, triage, tasks and direct edits.
+5. **Do not add `primary-color`, `accent-color`, `state-active-color`, or `card-mod-theme` to the `&base_logic` block** — these vary per variant. They belong in Section B and, for `Black with White`, in its own lines after the block.
+6. **Indentation decides who receives a setting** — four spaces is the shared block, inherited by all eleven themes; two spaces is `Black with White` only. A shared setting typed with two spaces loads without a warning and is missing from the other ten. `Theme: Static Check` fails on it. A setting meant only for `Black with White` that the other ten do not define is also listed in `BASE_ONLY_KEYS` in `dev-workbench/workbench/check_theme_static.py`.
+7. **`card-mod-theme` must exactly match the HA picker name** — e.g. `"Black with Violet"` not `"Black Violet"`. Mismatch silently breaks card-mod theme profile tracking.
+8. **Quote any value containing `#`** — in YAML an unquoted value ends at a space followed by `#`; the rest becomes a comment. `ha-color-primary-05: hsl(from var(--primary-color, #aaaaaa) …)` silently loads as `hsl(from var(--primary-color,` — broken CSS on **every** theme in the file, not just the one being edited. Always write `"…"` around a value that contains a hex color inside a `var()` fallback. See YAML Standards below for how to detect it.
+9. **Read [`docs/black_with_white.md`](docs/black_with_white.md) in full before proposing any change to `Black with White` or `Black with Silver`**, or to a base key that reads `--primary-color`, `--accent-color` or `--state-active-color`. It lists the accepted limits, the rejected fixes and what must be shown first. This applies to reviews, triage, tasks and direct edits.
 
 ## YAML Standards (for linting)
 
@@ -123,7 +124,7 @@ Rules come from `.validate/.yamllint` (`extends: default`, with `document-start:
 - **No trailing whitespace** (still enforced by the `default` ruleset).
 - **Inline comments** need at least one space from content.
 
-### Detecting the `#` truncation trap (Critical Rule 7)
+### Detecting the `#` truncation trap (Critical Rule 8)
 
 `yamllint` reports one `missing starting space in comment` warning per affected line — it is parsing the discarded remainder as a comment. That is the signature:
 
@@ -166,6 +167,7 @@ Verified against HA 2026.8.0b3 on 2026-08-02. Per-version notes are in `docs/cha
      <<: *base_logic
      card-mod-theme: "Black with Lime"
      primary-color: *acc_lime
+     accent-color: var(--primary-color)
      state-active-color: var(--primary-color)
    ```
 
@@ -200,8 +202,8 @@ Keep all three (see Backward compatibility below), but when diagnosing an icon c
 **New token classification — always check before adding:**
 
 - **Category A** (hardcoded component default): add only if the default looks wrong on black.
-- **Category B** (component defaults to `var(--primary-color)`): add immediately to the base anchor using `var(--primary-color, #aaaaaa)`. On `Black with White`, `--primary-color` is unset → transparent → invisible. Do not wait for a visible failure — on the base theme it is invisible by definition.
-- **`:host` trap**: some components redeclare tokens internally via `:host { --token: var(--primary-color) }`, overriding any inherited value. These cannot be fixed without setting `primary-color` directly (which causes warnings — an absolute constraint). Document as permanent `Black with White` limitations.
+- **Category B** (component defaults to `var(--primary-color)`): add immediately to the base anchor using `var(--primary-color, #aaaaaa)`. On `Black with White`, `--primary-color` resolves to `#aaaaaa`, so a missed token shows gray instead of disappearing.
+- **`:host` trap**: some components redeclare tokens internally via `:host { --token: var(--primary-color) }`, overriding any inherited value. Such a component follows `--primary-color`: the accent on the accent variants, `#aaaaaa` on `Black with White`.
 
 See `docs/DEVELOPMENT.md` Section 5 for full detail and examples.
 

@@ -57,9 +57,9 @@ This is a straightforward theme focused on providing a very dark mode look. It's
   - 🟠 Orange
   - 🩷 Pink
   - 🔴 Red
-  - 🔘 Silver (Monochrome)
+  - 🔘 Silver (Monochrome, brighter)
   - 🟣 Violet
-  - ⚪ White (Very Monochrome)
+  - ⚪ White (Monochrome, softer)
 
 ## 📸 Screenshots
 
