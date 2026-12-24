@@ -160,7 +160,8 @@ Black with White:
 
     # --- 7. System UI (Menus/Dialogs/Selections) ---
     outline-color: *acc_charcoal
-    dialog-box-shadow: "none"
+    # Shadow used as a 1px outline: HA gives dialogs no border
+    dialog-box-shadow: "0 0 0 1px var(--token-neutral-line-strong)"
     mdc-theme-on-surface: *base_text
     mdc-theme-background: *base_black
     mdc-list-item-hover-leading-icon-color: *base_white
@@ -263,6 +264,7 @@ Black with White:
     energy-battery-in-color: *acc_violet
     energy-gas-color: *acc_red
     energy-water-color: *acc_cyan
+    energy-heat-color: *acc_pink
     graph-color-1: var(--primary-color)
     graph-color-2: *acc_blue
     graph-color-3: *acc_green
@@ -328,7 +330,8 @@ Black with White:
     # Box Shadows
     ha-box-shadow-s: "none"
     ha-box-shadow-m: "none"
-    ha-box-shadow-l: "none"
+    # Large shadow used as a 1px outline (side drawers, toasts, pop-up panels)
+    ha-box-shadow-l: "0 0 0 1px var(--token-neutral-line-strong)"
 
     # Surface Colors (Tooltips & Popovers)
     ha-color-surface-default: *base_surface
@@ -339,6 +342,8 @@ Black with White:
     ha-color-surface-lower-inverted: "#e0e0e0"
     ha-tooltip-background-color: "var(--secondary-background-color)"
     ha-tooltip-text-color: "var(--primary-text-color)"
+    # Shadow used as a 1px outline: HA gives tooltips no border
+    ha-tooltip-box-shadow: "0 0 0 1px var(--token-neutral-line-strong)"
 
     # Progress Bar Customization
     ha-progress-bar-indicator-color: "var(--primary-color, #aaaaaa)"
@@ -375,6 +380,9 @@ Black with White:
     ha-slider-thumb-color: "var(--primary-color, #aaaaaa)"
     ha-slider-indicator-color: "var(--primary-color, #aaaaaa)"
 
+    # HA Resize Handle (2027.1)
+    ha-resize-handle-active-color: "var(--primary-color, #aaaaaa)"
+
     # Web Awesome Checkbox
     ha-checkbox-size: "18px"
     ha-checkbox-border-width: "1.5px"
@@ -386,6 +394,9 @@ Black with White:
     ha-checkbox-checked-background-color: "var(--primary-color, #aaaaaa)"
     ha-checkbox-checked-background-color-hover: "var(--primary-color, #aaaaaa)"
     ha-checkbox-checked-icon-color: *base_white
+
+    # Idle edge of the other form controls (input underlines, outlined buttons)
+    ha-color-border-neutral-loud: *acc_graphite
 
     # --- 17. 2026.6 Web Awesome Radio ---
     ha-radio-option-active-color: "var(--primary-color, #aaaaaa)"

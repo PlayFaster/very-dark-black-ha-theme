@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev13\] - 2026-12-23 - Theme Tokens and Release Workflow: Surface Outlines, Gray Input Edges, 2027.1 Colors and No Release Asset](#143-dev13---2026-12-23---theme-tokens-and-release-workflow-surface-outlines-gray-input-edges-20271-colors-and-no-release-asset)
   - [\[1.4.3-dev12\] - 2026-12-23 - Theme Colors: Black with White Main Color and Readable Text on Light Accents](#143-dev12---2026-12-23---theme-colors-black-with-white-main-color-and-readable-text-on-light-accents)
   - [\[1.4.3-dev11\] - 2026-12-23 - Release Workflow: Theme YAML Attached to Each Release](#143-dev11---2026-12-23---release-workflow-theme-yaml-attached-to-each-release)
   - [\[1.4.3-dev10\] - 2026-12-23 - Black with White Reference: Limits, Rejected Fixes and Change Rules](#143-dev10---2026-12-23---black-with-white-reference-limits-rejected-fixes-and-change-rules)
@@ -102,6 +103,49 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.3-dev13] - 2026-12-23 - Theme Tokens and Release Workflow: Surface Outlines, Gray Input Edges, 2027.1 Colors and No Release Asset
+
+### Summary
+
+Dialogs, the mobile side drawer and tooltips had no visible edge on a black page, and idle input fields had a near-white underline. Dialogs, drawers and tooltips now have a 1px `#333333` outline, and idle inputs use the `#444444` of checkboxes and radio buttons. The heat energy source and the resize handle of Home Assistant 2027.1 take theme colors.
+
+The release workflow added in `v1.4.3-dev11` is removed before its first run. The Home Assistant Marketplace never requests the YAML file it would have attached. HACS cannot run on Home Assistant 2026.11 or later, so the download count would have missed most installs.
+
+### Added
+
+- **`ha-tooltip-box-shadow`**: A 1px `#333333` outline around tooltips.
+- **`ha-color-border-neutral-loud`**: `#444444` for idle input, picker and textarea underlines, outlined Web Awesome buttons, and the connectors of paths not taken in automation traces.
+- **`energy-heat-color`**: `#ec4899` (`acc_pink`) in place of the Home Assistant default `#e65100`, which is close to the solar color.
+- **`ha-resize-handle-active-color`**: `var(--primary-color, #aaaaaa)`, the same color as the Home Assistant default, set explicitly.
+
+### Changed
+
+- **`dialog-box-shadow` and `ha-box-shadow-l`**: Changed from `none` to a 1px `#333333` outline. The second also reaches side drawers, toasts, pop-up panels, floating buttons and the energy date bar.
+
+### Removed
+
+- **Release workflow (`.github/workflows/release.yaml`)**: Deleted. It called the theme mode of the shared `release.yaml`, which `PlayFaster/.github` `v2.0.23` removes. HACS and the Marketplace install the theme from the repository, as in `v1.4.2`.
+
+### Documentation
+
+- **`docs/CAPABILITIES.md`**: Describes the outlines and the input edge color, removes the workflow, and updates the YAML line references.
+- **`docs/ha_compatibility.md` 1.2.0**: Input edge token and the two 2027.1 tokens added.
+- **`AGENTS.md`**: Removes the workflow and states that a theme release carries no attached file.
+
+### Verified
+
+- **Outlines, Home Assistant `2026.12.3`**: Computed shadow `none` before and `rgb(51, 51, 51) 0px 0px 0px 1px` after on a dialog, the mobile side drawer, a tooltip and the energy date picker, on `Black with White` and `Black with Orange`. The date picker keeps its gray border, and the outline outside it is not distracting.
+- **Input edges, Home Assistant `2026.12.3`**: Idle underlines `hsl(0 0% 95.5%)` before and `rgb(68, 68, 68)` after on `/config/general` and `theme-test/2`. A textarea has the same underline, an outlined button keeps its edge, and the focus line stays in the main color. A trace with a path not taken and a disabled step stays readable.
+- **2027.1 colors, Home Assistant `2027.1.0.dev202612210216`**: A heat source shows `#ec4899` in the energy table. The resize handle shows `#aaaaaa` on `Black with White` and `#ff9800` on `Black with Orange` while the pointer is on it. The heat source was simulated in the browser.
+
+### Declined
+
+- **Zip asset**: A zip with `zip_release: true` would count Marketplace installs, but each install would then depend on the GitHub API and have no fallback to the repository.
+
+### Notes
+
+- **Login page**: Home Assistant does not apply the theme before sign-in, so the login fields keep the Home Assistant colors.
 
 ## [1.4.3-dev12] - 2026-12-23 - Theme Colors: Black with White Main Color and Readable Text on Light Accents
 
