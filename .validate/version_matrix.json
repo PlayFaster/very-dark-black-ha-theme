@@ -18,7 +18,7 @@
     },
     "hypothesis": {
       "pins": ["dockerfile", "requirements_test"],
-      "version": "6.177.3"
+      "version": "6.177.5"
     },
     "mutmut": {
       "pins": ["dockerfile", "requirements_test"],

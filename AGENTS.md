@@ -176,7 +176,7 @@ Verified against HA 2026.8.0b3 on 2026-08-02. Per-version notes are in `docs/cha
 `card-mod` (optional dependency) is used in the `card-mod-card` block in the base theme to inject global CSS. Key behaviors:
 
 - Forces all `ha-card` elements to a black background with the theme border.
-- Explicitly sets `background: transparent; border: none` for cards intended to be transparent: `hui-heading-card`, `mushroom-title-card`, `mushroom-chips-card`, `.type-custom-bubble-card`, `hui-conditional-card`, `custom-button-card`, `hui-glance-card`.
+- Explicitly sets `background: transparent; border: none` for cards intended to be transparent: `hui-heading-card`, `mushroom-title-card`, `mushroom-chips-card`, `.type-custom-bubble-card`, `hui-conditional-card`, `hui-glance-card`. `button-card` is not on the list: it keeps the default background and border, which mark the edge of a control on a black page.
 - Applies custom scrollbar styling and `-webkit-font-smoothing: antialiased`.
 - `card-mod-more-info` overrides dialog heading/surface text to pure white (needed for black backgrounds; standard themes don't require this).
 - References both native HA tokens (`var(--ha-card-background)`, `var(--divider-color)`) **and** the theme's own Neutral Ramp tokens (`var(--token-neutral-line-strong, #333333)`, `var(--token-neutral-deep, …)`, `var(--token-neutral-white, …)`). Theme-defined tokens in `card-mod` are a sanctioned pattern as of the Section 1c consolidation — always keep the literal `var()` fallback so the block still renders if a token is unset.
@@ -255,6 +255,7 @@ These are deliberate choices in `README.md`. Do not raise findings against them 
 
 - **"Sections" terminology** — "Sections" in the README means the HA Sections view type (introduced HA 2024.3). It is the standard term. Do not flag it as ambiguous.
 - **`Black with White` in picker** — `Black with White` appearing in the picker alongside the accent variants is a structural consequence of HA's theme architecture (the base anchor must be a named theme entry). It is intentionally treated as a usable no-accent variant, not flagged as an error or infrastructure artifact. Do not flag its presence or description as a limitation finding.
+- **Marketplace exclusion markers** — the `<!-- ha-marketplace:exclude-start -->` and `<!-- ha-marketplace:exclude-end -->` comments around the Marketplace / HACS and Manual Installation subsections hide those steps on the Marketplace page (Home Assistant 2026.12+), which has its own install button. The Installation heading, Prerequisites and Updating stay outside the markers because they apply to Marketplace readers. Do not remove or move the markers.
 - **Automate Theme Changes navigation table** — the scenario/trigger/jump-to table in the Automate Theme Changes section is intentional structure. Do not flag it as redundant or suggest removing it.
 - **card-mod documentation — deliberately omitted** — the theme lists card-mod as optional but includes no limitations section, no visual comparison, and no "without card-mod" caveats. This is intentional: the visual difference on modern HA is not perceptible. Do not flag the absence of card-mod limitation content as a missing information finding (2a), and do not flag any card-mod-adjacent wording as suggesting features are "inactive" or broken without it.
 

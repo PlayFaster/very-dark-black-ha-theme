@@ -11,9 +11,9 @@ An architectural and functional inventory of **Very Dark Black HA Theme** (`very
 ### 1.1 11-Variant Theme Architecture
 
 - **Purpose**: Provides a pure-black (`#000000`) base theme alongside 10 selectable accent color variants without duplicating shared styling rules.
-- **Entities & Interfaces**: `Black with White` (`&base_logic`) plus `Black with Blue`, `Black with Cyan`, `Black with Emerald`, `Black with Green`, `Black with Indigo`, `Black with Orange`, `Black with Pink`, `Black with Red`, `Black with Silver`, and `Black with Violet` (`themes/very_dark_black_ha_theme.yaml:27,577-657`).
+- **Entities & Interfaces**: `Black with White` (`&base_logic`) plus `Black with Blue`, `Black with Cyan`, `Black with Emerald`, `Black with Green`, `Black with Indigo`, `Black with Orange`, `Black with Pink`, `Black with Red`, `Black with Silver`, and `Black with Violet` (`themes/very_dark_black_ha_theme.yaml:27,576-656`).
 - **Technical Guarantees**:
-  - Single-anchor YAML merge inheritance (`<<: *base_logic`): variant-specific keys (`primary-color`, `accent-color`, `state-active-color`, `card-mod-theme`) stay out of the shared block so Home Assistant logs zero duplicate-key warnings. `Black with Orange` additionally overrides `state-active-color`, `state-switch-active-color`, `state-plug-active-color`, and `state-binary_sensor-active-color` to `*acc_red` (`very_dark_black_ha_theme.yaml:622-625`).
+  - Single-anchor YAML merge inheritance (`<<: *base_logic`): variant-specific keys (`primary-color`, `accent-color`, `state-active-color`, `card-mod-theme`) stay out of the shared block so Home Assistant logs zero duplicate-key warnings. `Black with Orange` additionally overrides `state-active-color`, `state-switch-active-color`, `state-plug-active-color`, and `state-binary_sensor-active-color` to `*acc_red` (`very_dark_black_ha_theme.yaml:621-624`).
   - Monochrome control visibility: `Black with White` defines a main color of `#aaaaaa` and an accent color of `#e0e0e0` after the shared block. A card set to this variant keeps them on a dashboard that uses another variant.
   - Text on accent backgrounds: `text-accent-color` and `ha-color-on-primary-loud` give black text on `Black with White` and `Black with Silver`, and white text on the other nine variants.
   - Limits of `Black with White` and `Black with Silver`: recorded in [`black_with_white.md`](black_with_white.md), with the conditions for proposing a change.
@@ -109,7 +109,7 @@ An architectural and functional inventory of **Very Dark Black HA Theme** (`very
 ### 3.3 Optional `card-mod` & Third-Party Exclusions
 
 - **Purpose**: Enhances scrollbars, data-table headers, and more-info dialogs when `card-mod` is installed while avoiding visual breakage on third-party cards.
-- **Entities & Interfaces**: `card-mod-theme` (all 10 Section B accent variants; `very_dark_black_ha_theme.yaml:577-657`), `card-mod-card`, and `card-mod-more-info` (`very_dark_black_ha_theme.yaml:493-564`).
+- **Entities & Interfaces**: `card-mod-theme` (all 10 Section B accent variants; `very_dark_black_ha_theme.yaml:576-656`), `card-mod-card`, and `card-mod-more-info` (`very_dark_black_ha_theme.yaml:493-563`).
 - **Technical Guarantees**:
   - `card-mod` is strictly optional; all core colors and controls work via native CSS custom properties.
   - Every `card-mod-theme` string matches its exact HA theme picker name (`1.3.3-dev11`); CSS exclusions cover Mushroom (Title/Chips), Bubble Card, Conditional, Custom Button, Heading, and Glance cards (`1.3.3`).

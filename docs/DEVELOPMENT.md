@@ -123,7 +123,6 @@ Global background styling for `ha-card` can cause "background stacking" issues w
   - `mushroom-title-card` / `mushroom-chips-card`
   - `.type-custom-bubble-card`
   - `hui-conditional-card`
-  - `custom-button-card`
 - **Brittle Selectors**: Deep DOM traversal (e.g., `ha-card-picker $ ha-sub-page ...`) is extremely brittle and will break when HA updates its internal component structure. Use native CSS tokens whenever possible, and clearly document these selectors as high-maintenance items.
 
 ## 7. Devcontainer — Tracked Config Files (`.ha/`)

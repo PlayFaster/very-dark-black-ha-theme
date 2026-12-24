@@ -116,7 +116,7 @@ The theme is fully usable from HA 2022.11 onwards. Newer versions have additiona
 - **Visual alert highlight** — Trigger **Red** automatically when an alert condition fires (motion, smoke, door contact, etc.) so the entire UI signals the alert state at a glance. Restore your normal theme when the condition clears. See [Automate Theme Changes](#-automations-for-theme-changes).
 - **Minimal monochrome setup** — Choose **Silver** or **White** for a clean, color-neutral control panel that stays out of the way. **Violet** or **Indigo** work well for a subtle accent that reads neutral rather than bold.
 - **OLED and power-saving displays** — Pure black backgrounds draw no power on OLED panels, making this ideal for wall-mounted tablets or phones used as HA dashboards.
-- **Pairing with popular custom cards** — The theme explicitly sets transparent backgrounds for Mushroom, Bubble, and other widely-used custom card types, giving a seamless look on black dashboards.
+- **Pairing with popular custom cards** — The theme explicitly sets transparent backgrounds for Mushroom title and chips cards and for Bubble cards, giving a seamless look on black dashboards.
 
 ## 📥 Installation
 
@@ -134,6 +134,8 @@ The theme is fully usable from HA 2022.11 onwards. Newer versions have additiona
 frontend:
   themes: !include_dir_merge_named themes
 ```
+
+<!-- ha-marketplace:exclude-start -->
 
 ### ✨ Marketplace / HACS (Recommended)
 
@@ -162,6 +164,8 @@ frontend:
 
 </details>
 <br>
+
+<!-- ha-marketplace:exclude-end -->
 
 ### 🔄 Updating
 

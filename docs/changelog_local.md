@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev14\] - 2026-12-24 - Card Styling and README: Dead button-card Selector Removed, Install Steps Hidden on the Marketplace Page](#143-dev14---2026-12-24---card-styling-and-readme-dead-button-card-selector-removed-install-steps-hidden-on-the-marketplace-page)
   - [\[1.4.3-dev13\] - 2026-12-23 - Theme Tokens and Release Workflow: Surface Outlines, Gray Input Edges, 2027.1 Colors and No Release Asset](#143-dev13---2026-12-23---theme-tokens-and-release-workflow-surface-outlines-gray-input-edges-20271-colors-and-no-release-asset)
   - [\[1.4.3-dev12\] - 2026-12-23 - Theme Colors: Black with White Main Color and Readable Text on Light Accents](#143-dev12---2026-12-23---theme-colors-black-with-white-main-color-and-readable-text-on-light-accents)
   - [\[1.4.3-dev11\] - 2026-12-23 - Release Workflow: Theme YAML Attached to Each Release](#143-dev11---2026-12-23---release-workflow-theme-yaml-attached-to-each-release)
@@ -103,6 +104,45 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.3-dev14] - 2026-12-24 - Card Styling and README: Dead button-card Selector Removed, Install Steps Hidden on the Marketplace Page
+
+### Summary
+
+The card-mod rule for transparent cards named `custom-button-card`, an element that does not exist, and the theme documents and the UI check described button cards as transparent. The selector is removed. Button cards keep their black background and border, so nothing changes on screen.
+
+The Marketplace page of the theme repeated the installation steps below its own install button. Those README sections are now marked as hidden there. GitHub still shows them.
+
+### Changed
+
+- **`README.md` installation sections**: `ha-marketplace:exclude` markers around the Marketplace / HACS and Manual Installation subsections. Home Assistant 2026.12 and later hides the marked text on the Marketplace page. Prerequisites and Updating stay visible.
+
+### Fixed
+
+- **README link check (`.validate/.mlc_config.json`)**: Synced from `dev-workbench` `v383`. Status 429 (too many requests) counts as a working link. The `v1.4.3-dev13` run on GitHub failed because `github.com` answered the Last Commit badge link with 429.
+
+### Removed
+
+- **`:host(custom-button-card) ha-card` (Section 20, `card-mod-card`)**: The card registers as `button-card`, so the selector matched nothing. It is not corrected, because a matching selector would remove the border and any background image set by the user.
+
+### Documentation
+
+- **`README.md`**: The custom card use case names the cards with a transparent background: Mushroom title and chips cards, and Bubble cards.
+- **`AGENTS.md`**: `custom-button-card` removed from the transparent card list, with the reason button cards keep a border. The exclusion markers are recorded under README Known Decisions.
+- **`docs/DEVELOPMENT.md`**: `custom-button-card` removed from the exclusion list.
+- **`docs/CAPABILITIES.md`**: YAML line references updated.
+
+### Verified
+
+- **Cards, Home Assistant `2026.12.3`**: Background, border and shadow of every card on `theme-test/0` and `theme-test/5` are identical before and after, on `Black with White` and `Black with Orange`. The button card stays `rgb(0, 0, 0)` with a 1px border.
+- **Cards, Home Assistant `2027.1.0.dev202612210216`**: The button card has the same background and border. Mushroom title and chips cards and Bubble cards are transparent.
+- **UI check**: `0` issues on both versions; `1` before (`opaque_custom_card`). `dev-workbench` `v384` corrects the expectation.
+- **Exclusion markers**: The marker function of the Home Assistant `2026.12.3` and `2027.1.0.dev202612210216` frontends, run on this `README.md`, hides the two subsections and nothing else.
+
+### Known
+
+- **Marketplace page**: The published page is not checked. It reads the README from GitHub and shows the result after the release.
+- **Manual Installation link**: The Updating section links to Manual Installation, which is hidden on the Marketplace page. The link has no effect there and works on GitHub.
 
 ## [1.4.3-dev13] - 2026-12-23 - Theme Tokens and Release Workflow: Surface Outlines, Gray Input Edges, 2027.1 Colors and No Release Asset
 

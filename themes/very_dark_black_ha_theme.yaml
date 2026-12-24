@@ -505,8 +505,7 @@ Black with White:
       :host(mushroom-title-card) ha-card,
       :host(.type-custom-bubble-card) ha-card,
       :host(mushroom-chips-card) ha-card,
-      :host(hui-conditional-card) ha-card,
-      :host(custom-button-card) ha-card {
+      :host(hui-conditional-card) ha-card {
         background: transparent !important;
         border: none !important;
         box-shadow: none !important;
