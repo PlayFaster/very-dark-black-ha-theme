@@ -646,6 +646,7 @@ Black with Silver:
   primary-color: *acc_silver
   accent-color: var(--primary-color)
   state-active-color: var(--primary-color)
+  chat-background-color-user: "#444444"
 
 # 10. VIOLET (was Purple — shifted from 291° to 262°, #9c27b0 → #7c3aed)
 Black with Violet:

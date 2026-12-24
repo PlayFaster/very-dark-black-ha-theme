@@ -109,7 +109,7 @@ An architectural and functional inventory of **Very Dark Black HA Theme** (`very
 ### 3.3 Optional `card-mod` & Third-Party Exclusions
 
 - **Purpose**: Enhances scrollbars, data-table headers, and more-info dialogs when `card-mod` is installed while avoiding visual breakage on third-party cards.
-- **Entities & Interfaces**: `card-mod-theme` (all 10 Section B accent variants; `very_dark_black_ha_theme.yaml:576-656`), `card-mod-card`, and `card-mod-more-info` (`very_dark_black_ha_theme.yaml:493-563`).
+- **Entities & Interfaces**: `card-mod-theme` (all 10 Section B accent variants; `very_dark_black_ha_theme.yaml:576-657`), `card-mod-card`, and `card-mod-more-info` (`very_dark_black_ha_theme.yaml:493-563`).
 - **Technical Guarantees**:
   - `card-mod` is strictly optional; all core colors and controls work via native CSS custom properties.
   - Every `card-mod-theme` string matches its exact HA theme picker name (`1.3.3-dev11`); CSS exclusions cover Mushroom (Title/Chips), Bubble Card, Conditional, Custom Button, Heading, and Glance cards (`1.3.3`).

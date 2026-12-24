@@ -33,7 +33,7 @@ Four rules follow from the fix:
 
 - `primary-color` and `accent-color` stay out of the shared block, and every variant defines both.
 - `Black with White` keeps `accent-color: "#e0e0e0"`. Without it, graphs dim to `#aaaaaa`.
-- `Black with White` keeps `chat-background-color-user: "#444444"`. Without it, the Assist chat shows white text on `#aaaaaa`.
+- `Black with White` keeps `chat-background-color-user: "#444444"`. Without it, the Assist chat shows white text on `#aaaaaa`. `Black with Silver` has the same line, because its main color is `#e0e0e0`.
 - A setting for all variants is indented four spaces. `Theme: Static Check` fails on one that is indented two spaces.
 
 ## 4. Status of the fixes
@@ -41,6 +41,7 @@ Four rules follow from the fix:
 | Fix | Task | State |
 | :-- | :-- | :-- |
 | Main color loop, and a dark Assist chat bubble | `.notes/tasks/closed/give_black_with_white_a_working_main_color.md` | Built in `v1.4.3-dev12` |
+| Dark Assist chat bubble on `Black with Silver` | None; direct fix | Built in `v1.4.3-dev15` |
 | Text on the settings badge and on filled buttons | `.notes/tasks/closed/fix_unreadable_settings_badge_on_white_and_silver.md` | Built in `v1.4.3-dev12` |
 
 In `v1.4.2` and earlier, `--primary-color` is empty on `Black with White`.
@@ -89,5 +90,6 @@ Where any item is not met, the outcome is a line in section 5 or section 7, not 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.2.0 | 2026-12-24 | Sections 3 and 4: chat bubble color on `Black with Silver`, built in `v1.4.3-dev15` |
 | 1.1.0 | 2026-12-23 | Sections 2, 3, 6 and 7: shared block and own settings separated; rejected helper key recorded. Section 4: both fixes built in `v1.4.3-dev12` |
 | 1.0.0 | 2026-12-23 | First version |

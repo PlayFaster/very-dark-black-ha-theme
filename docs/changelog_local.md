@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev15\] - 2026-12-24 - Theme Colors: Readable Assist Chat on Black with Silver](#143-dev15---2026-12-24---theme-colors-readable-assist-chat-on-black-with-silver)
   - [\[1.4.3-dev14\] - 2026-12-24 - Card Styling and README: Dead button-card Selector Removed, Install Steps Hidden on the Marketplace Page](#143-dev14---2026-12-24---card-styling-and-readme-dead-button-card-selector-removed-install-steps-hidden-on-the-marketplace-page)
   - [\[1.4.3-dev13\] - 2026-12-23 - Theme Tokens and Release Workflow: Surface Outlines, Gray Input Edges, 2027.1 Colors and No Release Asset](#143-dev13---2026-12-23---theme-tokens-and-release-workflow-surface-outlines-gray-input-edges-20271-colors-and-no-release-asset)
   - [\[1.4.3-dev12\] - 2026-12-23 - Theme Colors: Black with White Main Color and Readable Text on Light Accents](#143-dev12---2026-12-23---theme-colors-black-with-white-main-color-and-readable-text-on-light-accents)
@@ -104,6 +105,25 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.3-dev15] - 2026-12-24 - Theme Colors: Readable Assist Chat on Black with Silver
+
+### Summary
+
+On `Black with Silver`, the user's own messages in the Assist chat were white text on `#e0e0e0`, with a contrast of 1.3:1. The chat bubble is now `#444444`, as on `Black with White`. The other variants are unchanged.
+
+### Fixed
+
+- **`Black with Silver` chat bubble**: Added `chat-background-color-user: "#444444"`.
+
+### Documentation
+
+- **`docs/black_with_white.md` 1.2.0**: Records the setting on `Black with Silver`.
+- **`docs/CAPABILITIES.md`**: YAML line reference updated.
+
+### Verified
+
+- **Chat bubble, Home Assistant `2026.12.3`**: White text on `rgb(68, 68, 68)` on `Black with Silver`, with a contrast of 9.7:1. It was 1.3:1. The other ten variants measure the same as before. The themes reload without a warning.
 
 ## [1.4.3-dev14] - 2026-12-24 - Card Styling and README: Dead button-card Selector Removed, Install Steps Hidden on the Marketplace Page
 
