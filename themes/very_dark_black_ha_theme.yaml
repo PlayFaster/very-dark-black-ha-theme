@@ -280,13 +280,13 @@ Black with White:
     # HA defaults these to fixed green/red hues that clash with the monochrome
     # accent scheme. Mapped to the theme's own active/inactive/danger pattern:
     # locked = accent (active, like switch-on), transitional/unlocked = muted
-    # grey (inactive), jammed = red (a genuine fault that warrants breaking
-    # monochrome). Flip locked/unlocked here if you prefer unlocked to alert.
+    # gray #949494 (3:1 under the white More Info icon), jammed = red (a fault).
+    # Flip locked/unlocked here if you prefer unlocked to alert.
     state-lock-locked-color: var(--primary-color)
-    state-lock-unlocked-color: var(--secondary-text-color)
-    state-lock-locking-color: var(--secondary-text-color)
-    state-lock-unlocking-color: var(--secondary-text-color)
-    state-lock-open-color: var(--secondary-text-color)
+    state-lock-unlocked-color: "#949494"
+    state-lock-locking-color: var(--state-lock-unlocked-color)
+    state-lock-unlocking-color: var(--state-lock-unlocked-color)
+    state-lock-open-color: var(--state-lock-unlocked-color)
     state-lock-jammed-color: *acc_red
 
     # --- 14. Disabled Fills ---
@@ -440,7 +440,8 @@ Black with White:
     ha-color-fill-primary-quiet-active: "var(--ha-color-primary-20)"
     ha-color-fill-primary-normal-resting: "var(--ha-color-primary-10)"
     ha-color-fill-primary-normal-hover: "var(--ha-color-primary-20)"
-    ha-color-fill-primary-normal-active: "var(--ha-color-primary-30)"
+    ha-color-fill-primary-normal-active:
+      "hsl(from var(--primary-color, #aaaaaa) h s calc(l * 0.45))"
 
     # Badges Customization (Contrast-safe overrides for white text)
     label-badge-background-color: *base_black

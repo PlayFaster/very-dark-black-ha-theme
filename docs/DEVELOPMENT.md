@@ -38,6 +38,22 @@ Dark themes often suffer from "White-on-White" text issues or "Dead Flat" backgr
 - **Depth on Flat Surfaces**: A pure black (`#000000`) interface can feel "dead" without subtle lighting. Use `box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.05)` on inputs and fields to create a tactile "cut-out" effect that respects the dark aesthetic.
 - **Standardized Borders**: Use a low-opacity white (e.g., `rgba(255, 255, 255, 0.12)`) for borders rather than off-white. This provides consistent luminance and visibility across different screen technologies (OLED vs. IPS).
 
+- **Readable text or icon on a fill**: check both sides of the pair before changing one. Home Assistant uses one fill token in several components, and some of them use the same token as an icon color. Compare every use in the frontend source and on screen, in all eleven variants. Text needs a contrast of 4.5:1 and an icon needs 3:1.
+
+### Known Issues, Will Not Fix
+
+These items have a low contrast and no theme setting that corrects them without a side effect. They are accepted. Propose a change only when a Home Assistant release adds a separate setting for the item, or changes the color it draws.
+
+| Item | Variants | Contrast | Reason not fixed |
+| :-- | :-- | :-- | :-- |
+| "Disabled" label on a trigger, condition or action in the automation editor: white text on light gray | All 11 | 1.4:1 | The label background, `ha-color-fill-neutral-loud-resting`, is also the color of menu and row icons on the integration pages. A gray dark enough for the label, `#767676`, dims those icons from 15:1 to 4.6:1. Dark text through `ha-color-on-neutral-loud` makes toast messages unreadable |
+| Power icon of an active toggle helper (`input_boolean`) in More Info: white on `#e0e0e0` | Silver | 1.3:1 | Home Assistant draws the icon in fixed white. A darker `state-active-color` turns active icons gray, close to the gray of inactive icons |
+| Padlock icon of a locked lock in More Info: white on the main color | Silver, White | 1.3:1, 2.3:1 | Home Assistant draws the icon in fixed white. A gray dark enough for it, `#949494`, is the color of an unlocked lock, so the color no longer shows the state |
+
+The state is readable in each case. The text of a disabled row is struck through, and More Info shows the state in large text above the control.
+
+White text and icons on the main color of `Black with Cyan`, `Black with Orange` and `Black with Green` are below 3:1 and are accepted. White on Home Assistant's amber, for example an active switch, is 1.6:1 and is the same in the default theme. The accepted limits of `Black with White` and `Black with Silver` are in [`black_with_white.md`](black_with_white.md) section 5.
+
 ## 4. Icon & Component Scaling
 
 - **Granular Radius**: Avoid a single global `border-radius`. Implement a scale (e.g., `token-size-radius-small: 8px`, `medium: 12px`, `large: 16px`) to differentiate between small interactive elements (buttons/inputs) and large structural components (cards).
@@ -239,6 +255,7 @@ See root `CLAUDE.md` → "Shared Markdown Notes" for the full replacement table 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.9.0 | 2026-12-24 | Section 3: rule for text and icons on a fill, and the list of known issues that will not be fixed |
 | 1.8.0 | 2026-12-23 | Sections 2 and 5: `Black with White` defines its own main color of `#aaaaaa` after the shared block; added the Indentation Rule |
 | 1.7.0 | 2026-12-23 | Section 2: added the link to `black_with_white.md` |
 | 1.6.0 | 2026-12-22 | Section 7: added the View 6 setup steps for a new or reset `.devconfig/` |

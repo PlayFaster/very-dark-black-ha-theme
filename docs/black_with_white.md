@@ -48,7 +48,7 @@ In `v1.4.2` and earlier, `--primary-color` is empty on `Black with White`.
 
 ## 5. Accepted limits
 
-These were measured and accepted on 2026-12-23. They are not findings.
+These were measured and accepted on 2026-12-23 and 2026-12-24. They are not findings.
 
 | Item | `Black with White` | `Black with Silver` | Reason accepted |
 | :-- | :-- | :-- | :-- |
@@ -56,6 +56,10 @@ These were measured and accepted on 2026-12-23. They are not findings.
 | Today's date on the calendar | 2.3:1 after the main color fix, readable before it | 1.3:1 | No safe fix found (section 7) |
 | A switch that is on | `#aaaaaa` | `#e0e0e0` | Position also shows the state. An off switch is `#666666` |
 | Icon of an active item with no standard color | Amber | `#e0e0e0` | Home Assistant's default for `state-active-color`; accepted as it is |
+| Power icon of an active toggle helper in More Info | 1.6:1, Home Assistant's amber | 1.3:1 | No safe fix found (section 7) |
+| Padlock icon of a locked lock in More Info | 2.3:1 | 1.3:1 | No safe fix found (section 7) |
+
+The "Disabled" label in the automation editor is 1.4:1 on all eleven variants. It is recorded with the other known issues in [`DEVELOPMENT.md`](DEVELOPMENT.md) section 3.
 
 White text has a contrast of 2.3:1 on the `Black with Cyan` accent, 2.2:1 on `Black with Orange` and 2.8:1 on `Black with Green`. The 2.3:1 values on `Black with White` are within the range of the theme.
 
@@ -82,6 +86,8 @@ Where any item is not met, the outcome is a line in section 5 or section 7, not 
 | The main color fix without the `accent-color` line | Graphs dimmed from `#e0e0e0` to `#aaaaaa` |
 | The main color fix without the chat bubble line | White text on `#aaaaaa` in the Assist chat, 2.3:1 |
 | A black-or-white rule on `text-primary-color` | Fixed the filter count and the calendar date. Turned text and icons black on black in the Assist chips and media cards |
+| A darker `state-active-color` on `Black with Silver`, `#8a8a8a` | The power icon rose from 1.3:1 to 3.5:1. Active icons dropped from `#e0e0e0` to a gray close to the inactive `#9e9e9e` |
+| A darker `state-lock-locked-color` on White and Silver | Not built. The lightest gray that gives the icon 3:1 is `#949494`, the color of an unlocked lock |
 | A base fallback for each missed token | Not needed. The empty main color was the shared cause |
 
 ---
@@ -90,6 +96,7 @@ Where any item is not met, the outcome is a line in section 5 or section 7, not 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.3.0 | 2026-12-24 | Sections 5 and 7: toggle helper and locked lock icons in More Info |
 | 1.2.0 | 2026-12-24 | Sections 3 and 4: chat bubble color on `Black with Silver`, built in `v1.4.3-dev15` |
 | 1.1.0 | 2026-12-23 | Sections 2, 3, 6 and 7: shared block and own settings separated; rejected helper key recorded. Section 4: both fixes built in `v1.4.3-dev12` |
 | 1.0.0 | 2026-12-23 | First version |

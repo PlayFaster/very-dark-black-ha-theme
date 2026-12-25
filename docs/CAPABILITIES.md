@@ -11,9 +11,9 @@ An architectural and functional inventory of **Very Dark Black HA Theme** (`very
 ### 1.1 11-Variant Theme Architecture
 
 - **Purpose**: Provides a pure-black (`#000000`) base theme alongside 10 selectable accent color variants without duplicating shared styling rules.
-- **Entities & Interfaces**: `Black with White` (`&base_logic`) plus `Black with Blue`, `Black with Cyan`, `Black with Emerald`, `Black with Green`, `Black with Indigo`, `Black with Orange`, `Black with Pink`, `Black with Red`, `Black with Silver`, and `Black with Violet` (`themes/very_dark_black_ha_theme.yaml:27,576-656`).
+- **Entities & Interfaces**: `Black with White` (`&base_logic`) plus `Black with Blue`, `Black with Cyan`, `Black with Emerald`, `Black with Green`, `Black with Indigo`, `Black with Orange`, `Black with Pink`, `Black with Red`, `Black with Silver`, and `Black with Violet` (`themes/very_dark_black_ha_theme.yaml:27,577-657`).
 - **Technical Guarantees**:
-  - Single-anchor YAML merge inheritance (`<<: *base_logic`): variant-specific keys (`primary-color`, `accent-color`, `state-active-color`, `card-mod-theme`) stay out of the shared block so Home Assistant logs zero duplicate-key warnings. `Black with Orange` additionally overrides `state-active-color`, `state-switch-active-color`, `state-plug-active-color`, and `state-binary_sensor-active-color` to `*acc_red` (`very_dark_black_ha_theme.yaml:621-624`).
+  - Single-anchor YAML merge inheritance (`<<: *base_logic`): variant-specific keys (`primary-color`, `accent-color`, `state-active-color`, `card-mod-theme`) stay out of the shared block so Home Assistant logs zero duplicate-key warnings. `Black with Orange` additionally overrides `state-active-color`, `state-switch-active-color`, `state-plug-active-color`, and `state-binary_sensor-active-color` to `*acc_red` (`very_dark_black_ha_theme.yaml:622-625`).
   - Monochrome control visibility: `Black with White` defines a main color of `#aaaaaa` and an accent color of `#e0e0e0` after the shared block. A card set to this variant keeps them on a dashboard that uses another variant.
   - Text on accent backgrounds: `text-accent-color` and `ha-color-on-primary-loud` give black text on `Black with White` and `Black with Silver`, and white text on the other nine variants.
   - Limits of `Black with White` and `Black with Silver`: recorded in [`black_with_white.md`](black_with_white.md), with the conditions for proposing a change.
@@ -67,7 +67,7 @@ An architectural and functional inventory of **Very Dark Black HA Theme** (`very
 ### 2.3 Optional Accent Emphasis
 
 - **Purpose**: Allows users to opt into accent-colored card and heading titles without altering default white/light-grey text hierarchy.
-- **Entities & Interfaces**: Section 4b (`ha-card-header-color` and `ha-heading-card-title-color` commented out as opt-ins; `ha-heading-card-subtitle-color` active at `very_dark_black_ha_theme.yaml:141`) and `card-mod` `.card-header` hook (`very_dark_black_ha_theme.yaml:124-145,493+`).
+- **Entities & Interfaces**: Section 4b (`ha-card-header-color` and `ha-heading-card-title-color` commented out as opt-ins; `ha-heading-card-subtitle-color` active at `very_dark_black_ha_theme.yaml:141`) and `card-mod` `.card-header` hook (`very_dark_black_ha_theme.yaml:124-145,494+`).
 - **Technical Guarantees**:
   - `.card-header` reads `var(--ha-card-header-color, #ffffff) !important`, ensuring user overrides take effect while preserving `#ffffff` as the default.
 - **Lifecycle Timeline**:
@@ -97,19 +97,21 @@ An architectural and functional inventory of **Very Dark Black HA Theme** (`very
 ### 3.2 Accessibility & State Color Mappings
 
 - **Purpose**: Ensures WCAG AA legibility on pure-black surfaces and harmonizes semantic state colors with the active accent variant.
-- **Entities & Interfaces**: `secondary-text-color` (`#a8a8a8`), `ha-tooltip-*`, `label-badge-*`, `ha-color-on-danger/warning-*`, dark `-quiet-*` and `success` semantic fills (`Section 15`), `state-lock-*-color`, Energy dashboard tokens, and 10-series `graph-color-*` palette (`very_dark_black_ha_theme.yaml:45-48,102,258-327,343-346,446-452`).
+- **Entities & Interfaces**: `secondary-text-color` (`#a8a8a8`), `ha-tooltip-*`, `label-badge-*`, `ha-color-on-danger/warning-*`, dark `-quiet-*` and `success` semantic fills (`Section 15`), `state-lock-*-color`, Energy dashboard tokens, and 10-series `graph-color-*` palette (`very_dark_black_ha_theme.yaml:45-48,102,258-327,343-346,447-453`).
 - **Technical Guarantees**:
   - Secondary text (`#a8a8a8`), darkened `label-badge-*` fills, and translucent `rgba(var(--token-rgb-*), ...)` danger/warning tags maintain contrast against `#000000` and `#ffffff`.
-  - Lock states map to accent (locked), muted grey (unlocked/transitional), and red (jammed) instead of HA's fixed green/red.
+  - Lock states map to accent (locked), muted gray `#949494` (unlocked/transitional), and red (jammed) instead of HA's fixed green/red.
+  - `ha-color-fill-primary-normal-active` uses 45% of the lightness of the main color, so the text of a selected list row has a contrast of 4.5:1 or higher on every variant.
 - **Lifecycle Timeline**:
   - `1.3.3`: Brightened secondary text; added Energy dashboard and 10-series graph palettes.
   - `1.3.7`: Added tooltip overrides, danger/warning tag fills, and darkened label badges for WCAG AA compliance.
   - `1.4.0`: Added lock entity state colors, inline code text color, and pure-black code editor surface.
+  - `1.4.3`: Darkened the selected-row fill and the unlocked lock color for readable text and icons.
 
 ### 3.3 Optional `card-mod` & Third-Party Exclusions
 
 - **Purpose**: Enhances scrollbars, data-table headers, and more-info dialogs when `card-mod` is installed while avoiding visual breakage on third-party cards.
-- **Entities & Interfaces**: `card-mod-theme` (all 10 Section B accent variants; `very_dark_black_ha_theme.yaml:576-657`), `card-mod-card`, and `card-mod-more-info` (`very_dark_black_ha_theme.yaml:493-563`).
+- **Entities & Interfaces**: `card-mod-theme` (all 10 Section B accent variants; `very_dark_black_ha_theme.yaml:577-658`), `card-mod-card`, and `card-mod-more-info` (`very_dark_black_ha_theme.yaml:494-564`).
 - **Technical Guarantees**:
   - `card-mod` is strictly optional; all core colors and controls work via native CSS custom properties.
   - Every `card-mod-theme` string matches its exact HA theme picker name (`1.3.3-dev11`); CSS exclusions cover Mushroom (Title/Chips), Bubble Card, Conditional, Custom Button, Heading, and Glance cards (`1.3.3`).

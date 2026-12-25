@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev16\] - 2026-12-24 - Theme Colors: Readable Selected Rows and Unlocked Lock Icon](#143-dev16---2026-12-24---theme-colors-readable-selected-rows-and-unlocked-lock-icon)
   - [\[1.4.3-dev15\] - 2026-12-24 - Theme Colors: Readable Assist Chat on Black with Silver](#143-dev15---2026-12-24---theme-colors-readable-assist-chat-on-black-with-silver)
   - [\[1.4.3-dev14\] - 2026-12-24 - Card Styling and README: Dead button-card Selector Removed, Install Steps Hidden on the Marketplace Page](#143-dev14---2026-12-24---card-styling-and-readme-dead-button-card-selector-removed-install-steps-hidden-on-the-marketplace-page)
   - [\[1.4.3-dev13\] - 2026-12-23 - Theme Tokens and Release Workflow: Surface Outlines, Gray Input Edges, 2027.1 Colors and No Release Asset](#143-dev13---2026-12-23---theme-tokens-and-release-workflow-surface-outlines-gray-input-edges-20271-colors-and-no-release-asset)
@@ -105,6 +106,47 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.3-dev16] - 2026-12-24 - Theme Colors: Readable Selected Rows and Unlocked Lock Icon
+
+### Summary
+
+The text of a selected list row had a contrast of 2.4:1 to 3.7:1, and the white icon of an unlocked lock in More Info had 2.4:1. Both now reach the minimum for their type on all eleven variants: 4.5:1 for text and 3:1 for icons. Three other low-contrast items have no fix without a side effect and are recorded as known issues.
+
+### Fixed
+
+- **Selected list row**: `ha-color-fill-primary-normal-active` changes from `var(--ha-color-primary-30)` to `hsl(from var(--primary-color, #aaaaaa) h s calc(l * 0.45))`. This is the background of the selected row in the Add Integration dialog and in the "By type" list of the automation editor. The text has a contrast of 4.70:1 to 6.22:1.
+- **Unlocked lock icon**: `state-lock-unlocked-color` changes from `var(--secondary-text-color)` (`#a8a8a8`) to `#949494`. The locking, unlocking and open colors read `var(--state-lock-unlocked-color)`. The white icon has a contrast of 3.03:1 in the four states.
+
+### Documentation
+
+- **`docs/DEVELOPMENT.md` 1.9.0**: Section 3 has the rule for text and icons on a fill, and the list of known issues that will not be fixed.
+- **`docs/black_with_white.md` 1.3.0**: Sections 5 and 7 record the toggle helper and locked lock icons.
+- **`docs/CAPABILITIES.md`**: Section 3.2 records both colors.
+
+### Verified
+
+- **Installed theme, Home Assistant `2026.12.3`**: The selected row "All brands" and the four lock states were measured on all eleven variants after a theme reload. The reload logs no warning.
+- **Installed theme, all pages**: Text, icon and border contrast on the same 49 pages, two widths and eleven variants, before and after the change. No new low-contrast item comes from the theme.
+- **UI check**: `0` issues on Home Assistant `2026.12.3`. It was not run again on the `2027.1` development version.
+- **`Validate All`**: Passes except `Theme: Token Drift` and `Theme: Token Preview Check`. Both also failed before this change, and the queued theme validation task corrects them.
+- **Page comparison before the change**: 49 pages at 1440 and 390 pixels wide, on all eleven variants, with the candidate values applied in the browser only. The lock candidate was `#767676`. The lock tile on the test dashboard was the only element that changed. The final `#949494` was then measured in the lock dialog and on that tile.
+- **Lock tile icon**: 6.92:1 on black. It was 8.83:1.
+- **Pressed button with a tinted fill**: Uses the selected-row color and is darker than before while pressed. It stays different from the hover color.
+- **Automation editor, "By target" list**: The selected row uses another color and is unchanged.
+- **Home Assistant `2027.1` development version**: Compared in source only. The selected-row and neutral fill tokens have the same uses as in `2026.12.3`, apart from one renamed selector. The lock colors were not compared.
+
+### Declined
+
+- **Selected row at 50% of the main color lightness**: The text reaches 4.11:1 on the lowest variant, below 4.5:1.
+- **Selected row at 40%**: Identical to the hover color, so a pressed button shows no change.
+- **Unlocked lock at `#767676`**: 4.54:1 for the icon, but the lock tile icon on dashboards drops to 4.6:1.
+
+### Known
+
+- **"Disabled" label in the automation editor**: White on `#dadada`, 1.4:1, on all eleven variants. The label background is `ha-color-fill-neutral-loud-resting`, which Home Assistant also uses for icons on the integration pages. `#767676` gives the label 4.54:1 and dims the icons from 15.0:1 to 4.6:1. `#949494` gives the label 3.03:1, below the minimum for text. The text color, `ha-color-on-neutral-loud`, is also the text color of toast messages on a dark background. Not fixed.
+- **Power icon of an active toggle helper in More Info**: White on `#e0e0e0`, 1.32:1, on `Black with Silver`. Home Assistant draws the icon in fixed `#fff`. With `state-active-color` at `#8a8a8a` the icon reaches 3.45:1, and active icons drop from `#e0e0e0` to a gray close to the inactive `#9e9e9e`. `Black with White` has 1.63:1 on Home Assistant's amber, the same as the default theme. Not fixed.
+- **Padlock icon of a locked lock in More Info**: White on the main color, 1.32:1 on `Black with Silver` and 2.32:1 on `Black with White`. The lightest gray that gives the icon 3:1 is `#949494`, the color of an unlocked lock. This follows from the color values and was not tried in the browser. Not fixed.
 
 ## [1.4.3-dev15] - 2026-12-24 - Theme Colors: Readable Assist Chat on Black with Silver
 
