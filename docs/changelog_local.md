@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev18\] - 2026-12-26 - Changelog: Seven Version Bumps Recorded](#143-dev18---2026-12-26---changelog-seven-version-bumps-recorded)
   - [\[1.4.3-dev17\] - 2026-12-25 - Theme Rule: Category B Tokens Added Only When the Main Color Is Wrong](#143-dev17---2026-12-25---theme-rule-category-b-tokens-added-only-when-the-main-color-is-wrong)
   - [\[1.4.3-dev16\] - 2026-12-24 - Theme Colors: Readable Selected Rows and Unlocked Lock Icon](#143-dev16---2026-12-24---theme-colors-readable-selected-rows-and-unlocked-lock-icon)
   - [\[1.4.3-dev15\] - 2026-12-24 - Theme Colors: Readable Assist Chat on Black with Silver](#143-dev15---2026-12-24---theme-colors-readable-assist-chat-on-black-with-silver)
@@ -105,6 +106,24 @@ All changes to this project will be documented in this file. This is the detaile
   - [\[1.1.1\] - 2025-12-04 - Green, Red, Fuchsia and Orange Variants](#111---2025-12-04---green-red-fuchsia-and-orange-variants)
   - [\[1.0.1\] - 2025-11-18 - Initial Release, Cyan Accent](#101---2025-11-18---initial-release-cyan-accent)
   - [Document Audit Status](#document-audit-status)
+
+---
+
+## [1.4.3-dev18] - 2026-12-26 - Changelog: Seven Version Bumps Recorded
+
+### Summary
+
+Seven version bumps were committed with `[1.4.3-dev4]`, `[1.4.3-dev14]` and `[1.4.3-dev17]`, but no entry recorded them. A maintainer could not tell from this file when a tool version changed. The bumps are listed here, each with the version it was committed with, and the earlier entries stay as written.
+
+### Bumps
+
+- **Validate Bump**: Update `hypothesis` from `6.175.0` to `6.177.1` (`.validate/version_matrix.json`), committed with `[1.4.3-dev4]`.
+- **Validate Bump**: Update `mypy` from `2.4.1` to `2.5.0` (`.validate/version_matrix.json`), committed with `[1.4.3-dev4]`.
+- **Validate Bump**: Update `ruff` from `0.17.6` to `0.17.7` (`.validate/version_matrix.json`, `.validate/pyproject_common.toml` `required-version`), committed with `[1.4.3-dev4]`.
+- **CI Bump**: Update `PlayFaster/.github` from `v2.0.22` to `v2.0.24` in `.github/workflows/validate.yaml`, committed with `[1.4.3-dev14]`.
+- **Validate Bump**: Update `hypothesis` from `6.177.3` to `6.177.5` (`.validate/version_matrix.json`), committed with `[1.4.3-dev14]`.
+- **Validate Bump**: Update `hypothesis` from `6.177.5` to `6.179.0` (`.validate/version_matrix.json`), committed with `[1.4.3-dev17]`.
+- **Validate Bump**: Update `ruff` from `0.17.7` to `0.17.8` (`.validate/version_matrix.json`, `.validate/pyproject_common.toml` `required-version`), committed with `[1.4.3-dev17]`.
 
 ---
 
