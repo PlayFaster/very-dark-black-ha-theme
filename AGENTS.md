@@ -67,7 +67,7 @@ Run via **Terminal → Run Task** inside the devcontainer:
 | `Zizmor: GitHub Actions Audit` | Security audit of `.github/` workflows            |
 | `Prettier: Check (View Only)`  | Prettier format check on json, yaml (`.md` skipped via `.prettierignore`) |
 | `Theme: Static Check`          | Checks theme variants, required tokens, `card-mod-theme` names, CSS braces and `.ha/` YAML; writes `.reports/theme_static.txt` |
-| `Theme: UI Check`              | Reports the verdict and age of the last host-side `check_theme_ui.py` run (`.reports/theme_ui_check.txt`); it does not run the UI check itself |
+| `Theme: UI Check`              | Reports the verdict and age of the last host-side `check_theme_ui.py` runs (`.reports/theme_ui_check.txt` and `theme_ui_check_preview.txt`), and fails when a theme value changed after the run; it does not run the UI check itself |
 | **Validate Fast (Docs & Style)** | Runs fast doc and style checks in sequence       |
 | **Fix All Fast**               | Runs all auto-fix tasks and fast checks in sequence |
 
@@ -202,7 +202,7 @@ Keep all three (see Backward compatibility below), but when diagnosing an icon c
 **New token classification — always check before adding:**
 
 - **Category A** (hardcoded component default): add only if the default looks wrong on black.
-- **Category B** (component defaults to `var(--primary-color)`): add immediately to the base anchor using `var(--primary-color, #aaaaaa)`. On `Black with White`, `--primary-color` resolves to `#aaaaaa`, so a missed token shows gray instead of disappearing.
+- **Category B** (component defaults to `var(--primary-color)`): add only when the main color is wrong for that item. Without the token the item shows the main color of the variant, which is `#aaaaaa` on `Black with White`. `Theme: Token Drift` lists these tokens as information.
 - **`:host` trap**: some components redeclare tokens internally via `:host { --token: var(--primary-color) }`, overriding any inherited value. Such a component follows `--primary-color`: the accent on the accent variants, `#aaaaaa` on `Black with White`.
 
 See `docs/DEVELOPMENT.md` Section 5 for full detail and examples.

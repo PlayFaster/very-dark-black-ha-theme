@@ -61,7 +61,9 @@ These were measured and accepted on 2026-12-23 and 2026-12-24. They are not find
 
 The "Disabled" label in the automation editor is 1.4:1 on all eleven variants. It is recorded with the other known issues in [`DEVELOPMENT.md`](DEVELOPMENT.md) section 3.
 
-White text has a contrast of 2.3:1 on the `Black with Cyan` accent, 2.2:1 on `Black with Orange` and 2.8:1 on `Black with Green`. The 2.3:1 values on `Black with White` are within the range of the theme.
+White text and white icons on the main color are accepted on three accent variants: 2.3:1 on `Black with Cyan`, 2.2:1 on `Black with Orange` and 2.8:1 on `Black with Green`. This includes filled buttons, the sidebar badge and the Assist chat bubble. The 2.3:1 values on `Black with White` are within the range of the theme.
+
+The UI check lists the accepted limits as information and does not fail on them. They are held in `ACCEPTED_LIMITS` in `dev-workbench/workbench/check_theme_ui.py`. An entry covers only its own item and variants, so another low contrast on the same page is an issue.
 
 Home Assistant uses the same white-on-main-color pairing for selected dates in the date picker, the live marker in logs, and some banners and labels. These were found in its source and not viewed on screen.
 
@@ -96,6 +98,7 @@ Where any item is not met, the outcome is a line in section 5 or section 7, not 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.4.0 | 2026-12-25 | Section 5: white on the main color accepted on Cyan, Green and Orange; accepted limits as read by the UI check |
 | 1.3.0 | 2026-12-24 | Sections 5 and 7: toggle helper and locked lock icons in More Info |
 | 1.2.0 | 2026-12-24 | Sections 3 and 4: chat bubble color on `Black with Silver`, built in `v1.4.3-dev15` |
 | 1.1.0 | 2026-12-23 | Sections 2, 3, 6 and 7: shared block and own settings separated; rejected helper key recorded. Section 4: both fixes built in `v1.4.3-dev12` |

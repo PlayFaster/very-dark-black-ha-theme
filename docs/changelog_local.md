@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev17\] - 2026-12-25 - Theme Rule: Category B Tokens Added Only When the Main Color Is Wrong](#143-dev17---2026-12-25---theme-rule-category-b-tokens-added-only-when-the-main-color-is-wrong)
   - [\[1.4.3-dev16\] - 2026-12-24 - Theme Colors: Readable Selected Rows and Unlocked Lock Icon](#143-dev16---2026-12-24---theme-colors-readable-selected-rows-and-unlocked-lock-icon)
   - [\[1.4.3-dev15\] - 2026-12-24 - Theme Colors: Readable Assist Chat on Black with Silver](#143-dev15---2026-12-24---theme-colors-readable-assist-chat-on-black-with-silver)
   - [\[1.4.3-dev14\] - 2026-12-24 - Card Styling and README: Dead button-card Selector Removed, Install Steps Hidden on the Marketplace Page](#143-dev14---2026-12-24---card-styling-and-readme-dead-button-card-selector-removed-install-steps-hidden-on-the-marketplace-page)
@@ -104,6 +105,23 @@ All changes to this project will be documented in this file. This is the detaile
   - [\[1.1.1\] - 2025-12-04 - Green, Red, Fuchsia and Orange Variants](#111---2025-12-04---green-red-fuchsia-and-orange-variants)
   - [\[1.0.1\] - 2025-11-18 - Initial Release, Cyan Accent](#101---2025-11-18---initial-release-cyan-accent)
   - [Document Audit Status](#document-audit-status)
+
+---
+
+## [1.4.3-dev17] - 2026-12-25 - Theme Rule: Category B Tokens Added Only When the Main Color Is Wrong
+
+### Summary
+
+The theme rule said to add every token that defaults to the main color, and `Theme: Token Drift` failed on 12 of them although each item already showed the right color. The rule now adds such a token only when the main color is wrong for the item. The theme checks in `dev-workbench` v386 follow the same rule. No theme setting changed.
+
+### Changed
+
+- **Category B rule (`AGENTS.md`, `docs/DEVELOPMENT.md` section 5)**: A token that defaults to `var(--primary-color)` is added only when the main color is wrong for that item.
+- **Saved results**: `Theme: UI Check` and `Theme: Token Preview Check` fail when a theme value changed after the saved run. A changed comment does not expire a result. `.vscode/tasks.json` passes the theme file to both checks.
+
+### Documentation
+
+- **Accepted limits (`docs/black_with_white.md` section 5)**: White text and icons on the main color of Cyan, Green and Orange are recorded as accepted. The section names the constant that the UI check reads.
 
 ---
 

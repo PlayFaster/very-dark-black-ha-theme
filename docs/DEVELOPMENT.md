@@ -123,7 +123,7 @@ The component's internal CSS provides a concrete fallback value independent of t
 
 #### **Category B — Token chains to a theme-owned variable (especially `--primary-color`)**
 
-The component's internal CSS defaults to `var(--primary-color)` or another theme token, e.g. `background: var(--new-token, var(--primary-color))`. For accent themes this works correctly. For the base theme (`Black with White`), `--primary-color` is `#aaaaaa`, so a missed token shows gray. Approach: **proactive** — add to the base anchor using `var(--primary-color, #aaaaaa)` as the value, which keeps the choice explicit.
+The component's internal CSS defaults to `var(--primary-color)` or another theme token, e.g. `background: var(--new-token, var(--primary-color))`. For accent themes this works correctly. For the base theme (`Black with White`), `--primary-color` is `#aaaaaa`, so a token that is not set shows gray. Approach: add only when the main color is wrong for that item. `Theme: Token Drift` lists these tokens as information and fails only when a variant has no main color.
 
 To determine which category: inspect the component's shadow DOM `adoptedStyleSheets` in DevTools (or run the `theme_review.md` Playwright script). Look at what the internal CSS fallback resolves to — a hardcoded color (Category A) or a `var(--primary-color)` chain (Category B).
 
@@ -255,6 +255,7 @@ See root `CLAUDE.md` → "Shared Markdown Notes" for the full replacement table 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.10.0 | 2026-12-25 | Section 5: a Category B token is added only when the main color is wrong for the item |
 | 1.9.0 | 2026-12-24 | Section 3: rule for text and icons on a fill, and the list of known issues that will not be fixed |
 | 1.8.0 | 2026-12-23 | Sections 2 and 5: `Black with White` defines its own main color of `#aaaaaa` after the shared block; added the Indentation Rule |
 | 1.7.0 | 2026-12-23 | Section 2: added the link to `black_with_white.md` |

@@ -197,7 +197,7 @@
       "type": "shell"
     },
     {
-      "command": "[ \"${config:project.category}\" != \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: theme only\\n' > .reports/theme_token_preview.txt; echo -e \"\\033[1;36m–  Skipped: theme only\\033[0m\"; } || { mkdir -p .reports && python3 .workbench/check_report_staleness.py --mode theme-token --file .reports/theme_token_sweep_preview.txt .reports/theme_token_drift_preview.txt --out .reports/theme_token_preview.txt; exit 0; }",
+      "command": "[ \"${config:project.category}\" != \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: theme only\\n' > .reports/theme_token_preview.txt; echo -e \"\\033[1;36m–  Skipped: theme only\\033[0m\"; } || { mkdir -p .reports && python3 .workbench/check_report_staleness.py --mode theme-token --theme themes/very_dark_black_ha_theme.yaml --file .reports/theme_token_sweep_preview.txt .reports/theme_token_drift_preview.txt --out .reports/theme_token_preview.txt; exit 0; }",
       "label": "Theme: Token Preview Check",
       "presentation": {
         "panel": "dedicated",
@@ -208,7 +208,7 @@
       "type": "shell"
     },
     {
-      "command": "[ \"${config:project.category}\" != \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: theme only\\n' > .reports/theme_ui_check.txt; printf '–  Skipped: theme only\\n' > .reports/theme_ui_check_preview.txt; echo -e \"\\033[1;36m–  Skipped: theme only\\033[0m\"; } || { mkdir -p .reports && python3 .workbench/check_report_staleness.py --mode theme-ui --file .reports/theme_ui_check.txt .reports/theme_ui_check_preview.txt; exit 0; }",
+      "command": "[ \"${config:project.category}\" != \"theme\" ] && { mkdir -p .reports; printf '–  Skipped: theme only\\n' > .reports/theme_ui_check.txt; printf '–  Skipped: theme only\\n' > .reports/theme_ui_check_preview.txt; echo -e \"\\033[1;36m–  Skipped: theme only\\033[0m\"; } || { mkdir -p .reports && python3 .workbench/check_report_staleness.py --mode theme-ui --theme themes/very_dark_black_ha_theme.yaml --file .reports/theme_ui_check.txt .reports/theme_ui_check_preview.txt; exit 0; }",
       "label": "Theme: UI Check",
       "presentation": {
         "panel": "dedicated",
