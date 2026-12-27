@@ -208,7 +208,7 @@ homeassistant:
     showcase_mocks: !include /workspaces/very-dark-black-ha-theme/.ha/showcase_package.yaml
 ```
 
-With the devcontainer running, `uv run .workbench/take_theme_screenshots.py` on the host saves six images to a new folder, `.reports/screenshots/<date>-<time>/`. Image names limit the run, as in `uv run .workbench/take_theme_screenshots.py phones`. `--accent` sets the accent of the `single` image. File names are the same in every run, so an image is put into use by copying it over the one in `.github/images/`. The script does not write there. The script and its tests are in `dev-workbench`.
+With the devcontainer running, `uv run .workbench/take_theme_screenshots.py` on the host saves seven images to a new folder, `.reports/screenshots/<date>-<time>/`. Image names limit the run, as in `uv run .workbench/take_theme_screenshots.py phones`. `--accent` sets the accent of the `single` image. The image `social` is the GitHub social preview, which is also uploaded by hand under Settings > General > Social preview. File names are the same in every run, so an image is put into use by copying it over the one in `.github/images/`. The script does not write there. The script and its tests are in `dev-workbench`.
 
 - **Fixed content**: Device values do not change, so a difference between two versions comes from the theme or from Home Assistant.
 - **Graphs**: The script supplies 24 hours of history in its own browser. The graphs are nearly flat when the dashboard is opened by hand.

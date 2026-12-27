@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev20\] - 2026-12-27 - Screenshots: Social Preview Created by the Script](#143-dev20---2026-12-27---screenshots-social-preview-created-by-the-script)
   - [\[1.4.3-dev19\] - 2026-12-27 - Devcontainer: Showcase Dashboard and Wider Test Coverage](#143-dev19---2026-12-27---devcontainer-showcase-dashboard-and-wider-test-coverage)
   - [\[1.4.3-dev18\] - 2026-12-26 - Changelog: Seven Version Bumps Recorded](#143-dev18---2026-12-26---changelog-seven-version-bumps-recorded)
   - [\[1.4.3-dev17\] - 2026-12-25 - Theme Rule: Category B Tokens Added Only When the Main Color Is Wrong](#143-dev17---2026-12-25---theme-rule-category-b-tokens-added-only-when-the-main-color-is-wrong)
@@ -107,6 +108,22 @@ All changes to this project will be documented in this file. This is the detaile
   - [\[1.1.1\] - 2025-12-04 - Green, Red, Fuchsia and Orange Variants](#111---2025-12-04---green-red-fuchsia-and-orange-variants)
   - [\[1.0.1\] - 2025-11-18 - Initial Release, Cyan Accent](#101---2025-11-18---initial-release-cyan-accent)
   - [Document Audit Status](#document-audit-status)
+
+---
+
+## [1.4.3-dev20] - 2026-12-27 - Screenshots: Social Preview Created by the Script
+
+### Summary
+
+The social preview image was put together outside the screenshot script, so it could not be made again after a change to the theme. The script now creates it with the other images.
+
+### Documentation
+
+- **Screenshots (`docs/DEVELOPMENT.md` Section 7)**: The script saves seven images. The new image `social` is `vdbt_social_preview.png`, which is copied by hand like the others and also uploaded in the GitHub settings. The script change is in `dev-workbench` v394.
+
+### Verified
+
+- **Screenshot script**: A full run gives the same seven images as `.github/images/`, apart from the times on the graphs.
 
 ---
 
