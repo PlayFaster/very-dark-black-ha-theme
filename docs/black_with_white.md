@@ -58,6 +58,7 @@ These were measured and accepted on 2026-12-23 and 2026-12-24. They are not find
 | Icon of an active item with no standard color | Amber | `#e0e0e0` | Home Assistant's default for `state-active-color`; accepted as it is |
 | Power icon of an active toggle helper in More Info | 1.6:1, Home Assistant's amber | 1.3:1 | No safe fix found (section 7) |
 | Padlock icon of a locked lock in More Info | 2.3:1 | 1.3:1 | No safe fix found (section 7) |
+| Icon or text on the active part of a toggle or selector in the main color | 2.3:1 | 1.3:1 | Home Assistant draws it in fixed white. Accepted on 2026-12-27; position also shows the state |
 
 The "Disabled" label in the automation editor is 1.4:1 on all eleven variants. It is recorded with the other known issues in [`DEVELOPMENT.md`](DEVELOPMENT.md) section 3.
 

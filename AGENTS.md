@@ -38,13 +38,15 @@ pyproject.toml                                ← Codespell and project tooling 
   mock_package.yaml                           ←   Mock entities (multi-domain HA package)
   ui-theme-test.yaml                          ←   Theme test Lovelace dashboard (6 views)
   mock_camera.png                             ←   Image for the View 6 mock camera
+  showcase_package.yaml                       ←   Demo devices for the Showcase dashboard
+  ui-showcase.yaml                            ←   Showcase dashboard (3 views), source of the screenshots
 .devcontainer/.devconfig/                     ← GITIGNORED — runtime HA config dir
   configuration.yaml                          ←   Entry point; loads .ha/ files via packages
 ```
 
 No build system, no scripts, no dependencies to install. Changes are made directly to the YAML file and reloaded in Home Assistant via `frontend.reload_themes`.
 
-> **Note:** `.devcontainer/.devconfig/` is gitignored and never committed — it contains the HA database, `.storage/`, cache, and the `configuration.yaml` entry point. The three files that matter for development are git-tracked in `.ha/` and referenced at their absolute container paths (`/workspaces/${PROJECT_NAME}/.ha/`): `mock_package.yaml` and `ui-theme-test.yaml` from `configuration.yaml`, and `mock_camera.png` from the Local File integration. `mock_package.yaml` is loaded via `homeassistant.packages:` (multi-domain entities, not just `template:`). `ui-theme-test.yaml` is a 6-view Lovelace dashboard (sections × 5, masonry × 1) referenced via its absolute container path in the dashboard config. See `docs/DEVELOPMENT.md` Section 7 for the full devcontainer tracked-config approach and the View 6 setup steps.
+> **Note:** `.devcontainer/.devconfig/` is gitignored and never committed — it contains the HA database, `.storage/`, cache, and the `configuration.yaml` entry point. The files that matter for development are git-tracked in `.ha/` and referenced at their absolute container paths (`/workspaces/${PROJECT_NAME}/.ha/`): `mock_package.yaml` and `ui-theme-test.yaml` from `configuration.yaml`, and `mock_camera.png` from the Local File integration. `mock_package.yaml` is loaded via `homeassistant.packages:` (multi-domain entities, not just `template:`). `ui-theme-test.yaml` is a 6-view Lovelace dashboard (sections × 5, masonry × 1) referenced via its absolute container path in the dashboard config. The Showcase dashboard (`ui-showcase.yaml`, `showcase_package.yaml`) is loaded the same way. `check_theme_ui.py` checks both dashboards and requires six and three views. See `docs/DEVELOPMENT.md` Section 7 for the full devcontainer tracked-config approach, the Showcase setup, the screenshot script (`.workbench/take_theme_screenshots.py`, host only) and the View 6 setup steps. `.notes/info/theme_validation.md` describes the complete validation process.
 
 ## Commands
 

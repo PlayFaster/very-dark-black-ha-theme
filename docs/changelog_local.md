@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev19\] - 2026-12-27 - Devcontainer: Showcase Dashboard and Wider Test Coverage](#143-dev19---2026-12-27---devcontainer-showcase-dashboard-and-wider-test-coverage)
   - [\[1.4.3-dev18\] - 2026-12-26 - Changelog: Seven Version Bumps Recorded](#143-dev18---2026-12-26---changelog-seven-version-bumps-recorded)
   - [\[1.4.3-dev17\] - 2026-12-25 - Theme Rule: Category B Tokens Added Only When the Main Color Is Wrong](#143-dev17---2026-12-25---theme-rule-category-b-tokens-added-only-when-the-main-color-is-wrong)
   - [\[1.4.3-dev16\] - 2026-12-24 - Theme Colors: Readable Selected Rows and Unlocked Lock Icon](#143-dev16---2026-12-24---theme-colors-readable-selected-rows-and-unlocked-lock-icon)
@@ -106,6 +107,39 @@ All changes to this project will be documented in this file. This is the detaile
   - [\[1.1.1\] - 2025-12-04 - Green, Red, Fuchsia and Orange Variants](#111---2025-12-04---green-red-fuchsia-and-orange-variants)
   - [\[1.0.1\] - 2025-11-18 - Initial Release, Cyan Accent](#101---2025-11-18---initial-release-cyan-accent)
   - [Document Audit Status](#document-audit-status)
+
+---
+
+## [1.4.3-dev19] - 2026-12-27 - Devcontainer: Showcase Dashboard and Wider Test Coverage
+
+### Summary
+
+The README screenshots showed no complete dashboard, and there was no way to take the same picture again on a later version. A separate Showcase dashboard with its own demo devices is now the source of the screenshots. A comparison with Home Assistant's own list of cards also showed that the test dashboard used 4 of 53 tile controls, and that its brightness sliders never appeared because the test light cannot be dimmed. The test dashboard now has one example of each kind of control. The README uses the new images. The theme values are not changed.
+
+### Added
+
+- **Showcase dashboard (`.ha/ui-showcase.yaml`)**: Three views: a dashboard with four accents, a grid of all accents, and a dashboard in the selected accent with a list of switches. No view uses the large thermostat dial, because its heating color does not follow the accent. It is separate from `.ha/ui-theme-test.yaml`, so a change to a screenshot does not remove a test.
+- **Showcase devices (`.ha/showcase_package.yaml`)**: 25 entities with fixed values, so a difference between two sets of screenshots comes from the theme or from Home Assistant. Each entity ID starts with `vdbt_showcase_`.
+- **Tile controls (`.ha/ui-theme-test.yaml`, View 2)**: Tiles in the accent color with light color, selector, toggle, fan speed, media, lock, timer, graph, gauge and forecast controls. Two controls and one badge are new in Home Assistant 2027.1 and show an error on older releases.
+- **Everyday cards (`.ha/ui-theme-test.yaml`, Views 2 and 6)**: Light, humidifier, statistic, clock, date, shortcut, distribution, toggle group and picture elements cards, a shortcut badge and a heading button.
+- **Test devices (`.ha/mock_package.yaml`)**: A color light, a fan with speeds, a humidifier, a weather entity with a forecast, and a gas and a water device for the Energy pages.
+
+### Fixed
+
+- **Brightness sliders (`.ha/ui-theme-test.yaml`)**: The three "Light + Brightness" tiles use the new color light, so the slider appears and is tested.
+
+### Documentation
+
+- **README (`README.md`, `.github/images/`)**: A dashboard in one accent is shown near the top, followed by mixed accents, all accents, phones and Settings under Screenshots, and the theme picker under Apply Theme. A new "Contrast and Readability" section states the approach and asks for reports of hard-to-read items.
+- **Social preview (`.github/images/vdbt_social_preview.png`)**: Shows three phones in three accents with different cards, and names the Marketplace instead of HACS.
+- **Validation guide (`.notes/info/theme_validation.md`)**: Describes every script, task, report and prompt that validates the theme, what each does not cover, and how to add a card, device or page.
+- **Setup (`docs/DEVELOPMENT.md` Section 7)**: Lists the `configuration.yaml` lines for the Showcase, how to take the screenshots, and the Energy devices.
+- **State colors (`docs/DEVELOPMENT.md` Section 3)**: Thermostat modes and the icon of an active switch keep the Home Assistant colors. The thermostat decision was reviewed and confirmed.
+- **Accepted limit (`docs/DEVELOPMENT.md` Section 3, `docs/black_with_white.md` Section 5)**: The icon or text on the active part of a toggle or selector is faint in `Black with White` and `Black with Silver`, because Home Assistant draws it in fixed white. It has the same cause as the accepted padlock icon.
+
+### Verified
+
+- **Theme UI check**: Passed on Home Assistant 2026.12.3 and on the 2027.1 development version, with 55 pages and 0 issues on each. The checker changes are in `dev-workbench` v394.
 
 ---
 

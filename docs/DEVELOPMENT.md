@@ -48,11 +48,23 @@ These items have a low contrast and no theme setting that corrects them without 
 | :-- | :-- | :-- | :-- |
 | "Disabled" label on a trigger, condition or action in the automation editor: white text on light gray | All 11 | 1.4:1 | The label background, `ha-color-fill-neutral-loud-resting`, is also the color of menu and row icons on the integration pages. A gray dark enough for the label, `#767676`, dims those icons from 15:1 to 4.6:1. Dark text through `ha-color-on-neutral-loud` makes toast messages unreadable |
 | Power icon of an active toggle helper (`input_boolean`) in More Info: white on `#e0e0e0` | Silver | 1.3:1 | Home Assistant draws the icon in fixed white. A darker `state-active-color` turns active icons gray, close to the gray of inactive icons |
+| Icon or text on the active part of a toggle or selector in the main color, for example on a tile or the Security page of Home Assistant 2027.1: white on the main color | Silver, White | 1.3:1, 2.3:1 | Home Assistant draws the icon in fixed white. The position of the active part also shows the state |
 | Padlock icon of a locked lock in More Info: white on the main color | Silver, White | 1.3:1, 2.3:1 | Home Assistant draws the icon in fixed white. A gray dark enough for it, `#949494`, is the color of an unlocked lock, so the color no longer shows the state |
 
 The state is readable in each case. The text of a disabled row is struck through, and More Info shows the state in large text above the control.
 
 White text and icons on the main color of `Black with Cyan`, `Black with Orange` and `Black with Green` are below 3:1 and are accepted. White on Home Assistant's amber, for example an active switch, is 1.6:1 and is the same in the default theme. The accepted limits of `Black with White` and `Black with Silver` are in [`black_with_white.md`](black_with_white.md) section 5.
+
+### State Colors Left at the Home Assistant Default
+
+A color that tells the user which state a device is in stays at the Home Assistant default, unless the accent can replace it without hiding the state. Propose a change only when Home Assistant changes the color or its meaning.
+
+| Item | Default | Reason not themed |
+| :-- | :-- | :-- |
+| Thermostat modes, `state-climate-*-color` | Heat is deep orange, cool is blue, heat/cool is amber, auto is green, dry is orange, fan only is cyan | One accent for every mode hides the difference between heating and cooling. An accent for heat alone makes heating look like cooling in `Black with Blue`, and close to it in `Black with Cyan` and `Black with Indigo`. Of nine published themes read on 2026-12-27, none uses its accent for heating |
+| Icon of a switch that is on, in an entities card, `state-switch-active-color` | Amber | The icon shows the state, and the switch beside it uses the accent. `Black with Orange` sets this color to red, because amber is close to its accent |
+
+The thermostat decision was first made when the lock colors were added, and was reviewed and confirmed on 2026-12-27. A dashboard that needs a thermostat in the accent color can use a tile card with `color: primary`.
 
 ## 4. Icon & Component Scaling
 
@@ -145,13 +157,15 @@ Global background styling for `ha-card` can cause "background stacking" issues w
 
 The devcontainer mounts the entire project workspace at `/workspaces/${PROJECT_NAME}` inside the container, alongside the HA config dir at `/config` (mapped from `.devcontainer/.devconfig/`). This means HA can reference files anywhere in the project tree using absolute container paths.
 
-Three files that are important for development are git-tracked in `.ha/` rather than buried in the gitignored `.devconfig/`:
+The files that are important for development are git-tracked in `.ha/` rather than buried in the gitignored `.devconfig/`:
 
 | File | Tracked path | Container path | How HA loads it |
 | :-- | :-- | :-- | :-- |
 | Mock entities | `.ha/mock_package.yaml` | `/workspaces/${PROJECT_NAME}/.ha/mock_package.yaml` | `homeassistant.packages:` in `configuration.yaml` |
 | Test dashboard | `.ha/ui-theme-test.yaml` | `/workspaces/${PROJECT_NAME}/.ha/ui-theme-test.yaml` | Absolute `filename:` in the dashboard config |
 | Mock camera image | `.ha/mock_camera.png` | `/workspaces/${PROJECT_NAME}/.ha/mock_camera.png` | `local_file` camera `file_path` for View 6 (`camera.mock_camera`) |
+| Showcase devices | `.ha/showcase_package.yaml` | `/workspaces/${PROJECT_NAME}/.ha/showcase_package.yaml` | `homeassistant.packages:` in `configuration.yaml` |
+| Showcase dashboard | `.ha/ui-showcase.yaml` | `/workspaces/${PROJECT_NAME}/.ha/ui-showcase.yaml` | Absolute `filename:` in the dashboard config |
 
 ### Why `packages:` and not `template:`
 
@@ -171,7 +185,35 @@ HA's YAML `!include` tag resolves paths using Python's `os.path.join(current_dir
 
 ### `.devconfig/` remains gitignored
 
-`configuration.yaml` (the HA entry point) stays in `.devconfig/` — it cannot be relocated. Everything else that changes rapidly (database, `.storage/`, cache, generated files) also stays there and stays gitignored. Only the three authored files in `.ha/` are tracked.
+`configuration.yaml` (the HA entry point) stays in `.devconfig/` — it cannot be relocated. Everything else that changes rapidly (database, `.storage/`, cache, generated files) also stays there and stays gitignored. Only the authored files in `.ha/` are tracked.
+
+### Showcase dashboard and screenshots
+
+The Showcase dashboard is the source of the screenshots for the README and forum posts. It is separate from the test dashboard, so a change to a screenshot does not remove a test. `check_theme_ui.py` checks both dashboards and stops when either one is missing.
+
+A new or reset `.devconfig/` needs these lines in `configuration.yaml`, under the existing keys, and a Home Assistant restart:
+
+```yaml
+lovelace:
+  dashboards:
+    vdbt-showcase:
+      mode: yaml
+      title: Showcase
+      icon: mdi:home
+      show_in_sidebar: true
+      filename: /workspaces/very-dark-black-ha-theme/.ha/ui-showcase.yaml
+
+homeassistant:
+  packages:
+    showcase_mocks: !include /workspaces/very-dark-black-ha-theme/.ha/showcase_package.yaml
+```
+
+With the devcontainer running, `uv run .workbench/take_theme_screenshots.py` on the host saves six images to a new folder, `.reports/screenshots/<date>-<time>/`. Image names limit the run, as in `uv run .workbench/take_theme_screenshots.py phones`. `--accent` sets the accent of the `single` image. File names are the same in every run, so an image is put into use by copying it over the one in `.github/images/`. The script does not write there. The script and its tests are in `dev-workbench`.
+
+- **Fixed content**: Device values do not change, so a difference between two versions comes from the theme or from Home Assistant.
+- **Graphs**: The script supplies 24 hours of history in its own browser. The graphs are nearly flat when the dashboard is opened by hand.
+- **Entity prefix**: Every showcase entity ID starts with `vdbt_showcase_`. `check_theme_ui.py` opens the alphabetically first entity of each domain, and the prefix keeps its choice on the entities of `mock_package.yaml`.
+- **Accent on cards**: The dashboard sets `color: primary` on tiles and the main color on gauges. Without these card options, Home Assistant uses its own state colors.
 
 ### View 6 setup after a devcontainer rebuild
 
@@ -189,7 +231,7 @@ View 6 (`Custom Cards & Media`) and the to-do cards on the other views depend on
 | Local Calendar (`local_calendar`) | Calendar name `Mock Calendar` | `calendar.mock_calendar` |
 | Local File (`local_file`) | File path `/workspaces/very-dark-black-ha-theme/.ha/mock_camera.png` | `camera.mock_camera` |
 
-The Energy dashboard preferences are also stored in `.devconfig/`. The `[1.4.3-dev8]` entry in `docs/changelog_local.md` lists the sources configured.
+The Energy dashboard preferences are also stored in `.devconfig/`. The `[1.4.3-dev8]` entry in `docs/changelog_local.md` lists the sources configured. The Gas and Water pages also need one device each: `sensor.mock_gas_boiler` and `sensor.mock_water_shower`.
 
 ---
 
@@ -255,6 +297,7 @@ See root `CLAUDE.md` → "Shared Markdown Notes" for the full replacement table 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.11.0 | 2026-12-27 | Section 3: state colors left at the Home Assistant default, and the icon or text on the active part of a selector as a known issue. Section 7: Showcase dashboard and screenshots |
 | 1.10.0 | 2026-12-25 | Section 5: a Category B token is added only when the main color is wrong for the item |
 | 1.9.0 | 2026-12-24 | Section 3: rule for text and icons on a fill, and the list of known issues that will not be fixed |
 | 1.8.0 | 2026-12-23 | Sections 2 and 5: `Black with White` defines its own main color of `#aaaaaa` after the shared block; added the Indentation Rule |

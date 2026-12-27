@@ -161,6 +161,7 @@ An architectural and functional inventory of **Very Dark Black HA Theme** (`very
   - `1.3.8-dev2`: Created `ui-theme-test.yaml` and dummy sensors.
   - `1.3.8-dev6`: Relocated to `.ha/ui-theme-test.yaml` and `.ha/mock_package.yaml` with Compare view.
   - `1.4.2-dev4`: Migrated `state_color: true` to `color: state` for HA 2026.8.
+  - `1.4.3-dev19`: Added the separate Showcase dashboard (`.ha/ui-showcase.yaml`, `.ha/showcase_package.yaml`) and its host-side screenshot script (`dev-workbench/workbench/take_theme_screenshots.py`). Extended the test dashboard with tile controls and everyday cards.
 
 ### 5.3 Changelog & Compatibility Audit Tooling
 

@@ -1,0 +1,543 @@
+# ==============================================================================
+# Showcase dashboard: the source of the README and forum screenshots
+# ==============================================================================
+# Devices come from .ha/showcase_package.yaml, and
+# .workbench/take_theme_screenshots.py takes the images. ui-theme-test.yaml holds
+# every card and state to test; this dashboard holds only what the images show.
+# check_theme_ui.py checks both, so a layout change here removes no test.
+#
+# `color: primary` and the gauge segments route the accent color to cards that
+# otherwise use Home Assistant's own state colors.
+# ==============================================================================
+title: Showcase
+views:
+  - title: Home
+    path: home
+    icon: mdi:home
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        theme: Black with Orange
+        cards:
+          - type: heading
+            heading: Climate
+            icon: mdi:thermostat
+          - type: tile
+            entity: climate.vdbt_showcase_thermostat
+            color: primary
+            name: Heating
+            grid_options:
+              columns: 12
+            features:
+              - type: target-temperature
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            graph: line
+            grid_options:
+              columns: 6
+          - type: sensor
+            entity: sensor.vdbt_showcase_outdoor
+            graph: line
+            grid_options:
+              columns: 6
+          - type: history-graph
+            hours_to_show: 24
+            grid_options:
+              columns: 12
+              rows: 4
+            entities:
+              - sensor.vdbt_showcase_living_room
+              - sensor.vdbt_showcase_outdoor
+      - type: grid
+        theme: Black with Violet
+        cards:
+          - type: heading
+            heading: Lights
+            icon: mdi:lightbulb-group
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: light.vdbt_showcase_kitchen
+            color: primary
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: light.vdbt_showcase_bedroom
+            color: primary
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: light.vdbt_showcase_porch
+            color: primary
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: cover.vdbt_showcase_blinds
+            color: primary
+            features:
+              - type: cover-position
+          - type: tile
+            entity: switch.vdbt_showcase_coffee
+            color: primary
+          - type: tile
+            entity: lock.vdbt_showcase_front_door
+            color: primary
+          - type: tile
+            entity: sensor.vdbt_showcase_bedroom
+            color: primary
+            features:
+              - type: trend-graph
+          - type: tile
+            entity: sensor.vdbt_showcase_humidity
+            color: primary
+            features:
+              - type: trend-graph
+      - type: grid
+        theme: Black with Pink
+        cards:
+          - type: heading
+            heading: Energy
+            icon: mdi:lightning-bolt
+          - type: gauge
+            entity: sensor.vdbt_showcase_battery
+            min: 0
+            max: 100
+            segments:
+              - from: 0
+                color: var(--primary-color)
+            grid_options:
+              columns: 6
+          - type: gauge
+            entity: sensor.vdbt_showcase_power
+            min: 0
+            max: 2000
+            segments:
+              - from: 0
+                color: var(--primary-color)
+            grid_options:
+              columns: 6
+          - type: sensor
+            entity: sensor.vdbt_showcase_solar
+            graph: line
+            detail: 2
+            grid_options:
+              columns: 12
+          # The theme colors the switch. The icon keeps the state color of Home Assistant.
+          - type: entities
+            entities:
+              - switch.vdbt_showcase_washer
+              - switch.vdbt_showcase_dishwasher
+              - switch.vdbt_showcase_garden
+              - switch.vdbt_showcase_fan
+      - type: grid
+        theme: Black with Green
+        cards:
+          - type: heading
+            heading: Today
+            icon: mdi:calendar-today
+          - type: weather-forecast
+            entity: weather.vdbt_showcase_weather
+            forecast_type: daily
+            show_current: true
+            show_forecast: true
+          - type: tile
+            entity: media_player.vdbt_showcase_speaker
+            color: primary
+            name: Living Room Speaker
+            grid_options:
+              columns: 12
+            features:
+              - type: media-player-playback
+              - type: media-player-volume-slider
+          - type: tile
+            entity: switch.vdbt_showcase_tv
+            color: primary
+          - type: tile
+            entity: binary_sensor.vdbt_showcase_occupancy
+            color: primary
+
+  # Orange is repeated, because 11 accents do not fill a grid.
+  - title: Accents
+    path: accents
+    icon: mdi:palette
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        theme: Black with Red
+        cards:
+          - type: heading
+            heading: Red
+            icon: mdi:palette
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            name: Lights
+            features:
+              - type: light-brightness
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            name: Temperature
+            graph: line
+            grid_options:
+              columns: 6
+      - type: grid
+        theme: Black with Orange
+        cards:
+          - type: heading
+            heading: Orange
+            icon: mdi:palette
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            name: Lights
+            features:
+              - type: light-brightness
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            name: Temperature
+            graph: line
+            grid_options:
+              columns: 6
+      - type: grid
+        theme: Black with Green
+        cards:
+          - type: heading
+            heading: Green
+            icon: mdi:palette
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            name: Lights
+            features:
+              - type: light-brightness
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            name: Temperature
+            graph: line
+            grid_options:
+              columns: 6
+      - type: grid
+        theme: Black with Emerald
+        cards:
+          - type: heading
+            heading: Emerald
+            icon: mdi:palette
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            name: Lights
+            features:
+              - type: light-brightness
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            name: Temperature
+            graph: line
+            grid_options:
+              columns: 6
+      - type: grid
+        theme: Black with Cyan
+        cards:
+          - type: heading
+            heading: Cyan
+            icon: mdi:palette
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            name: Lights
+            features:
+              - type: light-brightness
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            name: Temperature
+            graph: line
+            grid_options:
+              columns: 6
+      - type: grid
+        theme: Black with Blue
+        cards:
+          - type: heading
+            heading: Blue
+            icon: mdi:palette
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            name: Lights
+            features:
+              - type: light-brightness
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            name: Temperature
+            graph: line
+            grid_options:
+              columns: 6
+      - type: grid
+        theme: Black with Indigo
+        cards:
+          - type: heading
+            heading: Indigo
+            icon: mdi:palette
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            name: Lights
+            features:
+              - type: light-brightness
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            name: Temperature
+            graph: line
+            grid_options:
+              columns: 6
+      - type: grid
+        theme: Black with Violet
+        cards:
+          - type: heading
+            heading: Violet
+            icon: mdi:palette
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            name: Lights
+            features:
+              - type: light-brightness
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            name: Temperature
+            graph: line
+            grid_options:
+              columns: 6
+      - type: grid
+        theme: Black with Pink
+        cards:
+          - type: heading
+            heading: Pink
+            icon: mdi:palette
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            name: Lights
+            features:
+              - type: light-brightness
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            name: Temperature
+            graph: line
+            grid_options:
+              columns: 6
+      - type: grid
+        theme: Black with Silver
+        cards:
+          - type: heading
+            heading: Silver
+            icon: mdi:palette
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            name: Lights
+            features:
+              - type: light-brightness
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            name: Temperature
+            graph: line
+            grid_options:
+              columns: 6
+      - type: grid
+        theme: Black with White
+        cards:
+          - type: heading
+            heading: White
+            icon: mdi:palette
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            name: Lights
+            features:
+              - type: light-brightness
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            name: Temperature
+            graph: line
+            grid_options:
+              columns: 6
+      - type: grid
+        theme: Black with Orange
+        cards:
+          - type: heading
+            heading: Orange
+            icon: mdi:palette
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            name: Lights
+            features:
+              - type: light-brightness
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            name: Temperature
+            graph: line
+            grid_options:
+              columns: 6
+
+  # No section theme: this view shows the accent that is selected.
+  - title: Single Accent
+    path: single
+    icon: mdi:view-dashboard
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Lights
+            icon: mdi:lightbulb-group
+          - type: tile
+            entity: light.vdbt_showcase_living_room
+            color: primary
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: light.vdbt_showcase_kitchen
+            color: primary
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: light.vdbt_showcase_bedroom
+            color: primary
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: light.vdbt_showcase_porch
+            color: primary
+            features:
+              - type: light-brightness
+          # Hidden on a phone, so the phone screenshots show more kinds of cards.
+          - type: tile
+            entity: cover.vdbt_showcase_blinds
+            color: primary
+            visibility: &wide
+              - condition: screen
+                media_query: "(min-width: 768px)"
+            features:
+              - type: cover-position
+          - type: tile
+            entity: switch.vdbt_showcase_coffee
+            color: primary
+            visibility: *wide
+          - type: tile
+            entity: lock.vdbt_showcase_front_door
+            color: primary
+            visibility: *wide
+          - type: tile
+            entity: sensor.vdbt_showcase_bedroom
+            color: primary
+            visibility: *wide
+            features:
+              - type: trend-graph
+          - type: tile
+            entity: sensor.vdbt_showcase_humidity
+            color: primary
+            visibility: *wide
+            features:
+              - type: trend-graph
+      - type: grid
+        cards:
+          - type: heading
+            heading: Energy
+            icon: mdi:lightning-bolt
+          - type: gauge
+            entity: sensor.vdbt_showcase_battery
+            min: 0
+            max: 100
+            segments:
+              - from: 0
+                color: var(--primary-color)
+            grid_options:
+              columns: 6
+          - type: gauge
+            entity: sensor.vdbt_showcase_power
+            min: 0
+            max: 2000
+            segments:
+              - from: 0
+                color: var(--primary-color)
+            grid_options:
+              columns: 6
+          - type: sensor
+            entity: sensor.vdbt_showcase_solar
+            graph: line
+            detail: 2
+            grid_options:
+              columns: 12
+          - type: history-graph
+            hours_to_show: 24
+            visibility: *wide
+            grid_options:
+              columns: 12
+              rows: 4
+            entities:
+              - sensor.vdbt_showcase_living_room
+              - sensor.vdbt_showcase_outdoor
+      - type: grid
+        cards:
+          - type: heading
+            heading: Climate
+            icon: mdi:thermostat
+          - type: tile
+            entity: climate.vdbt_showcase_thermostat
+            color: primary
+            name: Heating
+            grid_options:
+              columns: 12
+            features:
+              - type: target-temperature
+          - type: sensor
+            entity: sensor.vdbt_showcase_living_room
+            graph: line
+            grid_options:
+              columns: 6
+          - type: sensor
+            entity: sensor.vdbt_showcase_outdoor
+            graph: line
+            grid_options:
+              columns: 6
+          # The theme colors the switch. The icon keeps the state color of Home Assistant.
+          - type: heading
+            heading: Switches
+            icon: mdi:toggle-switch
+          - type: entities
+            entities:
+              - switch.vdbt_showcase_washer
+              - switch.vdbt_showcase_dishwasher
+              - switch.vdbt_showcase_garden
+              - switch.vdbt_showcase_fan
+      - type: grid
+        cards:
+          - type: heading
+            heading: Today
+            icon: mdi:calendar-today
+          - type: weather-forecast
+            entity: weather.vdbt_showcase_weather
+            forecast_type: daily
+            show_current: true
+            show_forecast: true
+          - type: tile
+            entity: media_player.vdbt_showcase_speaker
+            color: primary
+            name: Living Room Speaker
+            grid_options:
+              columns: 12
+            features:
+              - type: media-player-playback
+              - type: media-player-volume-slider
+          - type: tile
+            entity: switch.vdbt_showcase_tv
+            color: primary
+          - type: tile
+            entity: binary_sensor.vdbt_showcase_occupancy
+            color: primary

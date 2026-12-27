@@ -21,6 +21,10 @@ A Home Assistant dark mode theme that provides black or very dark backgrounds wh
 >   - **A Clean Plain Look** — Black, white and an accent color are what you get on most views.
 >   - **Accent Colors** — A choice of bold accent colors, so it's not just monochrome.
 
+![Home Assistant dashboard in Black with Violet](.github/images/vdbt_showcase_single.png)
+
+_One theme, one accent: what you get by default._
+
 ⭐ **Enjoying the Very Dark Black Theme?** A star on [GitHub](https://github.com/PlayFaster/very-dark-black-ha-theme) is a simple way to say thanks, and it helps other Home Assistant users find it.
 
 ## 📋 Table of Contents
@@ -61,17 +65,35 @@ This is a straightforward theme focused on providing a very dark mode look. It's
   - 🟣 Violet
   - ⚪ White (Monochrome, softer)
 
+### Contrast and Readability
+
+Very dark should not mean hard to read. Backgrounds stay black or very dark, while text, icons, borders and controls are checked and adjusted to stay visible against them.
+
+This is ongoing work, because Home Assistant changes regularly. If any text or item is hard to see, please [open an issue](https://github.com/PlayFaster/very-dark-black-ha-theme/issues), with a screenshot if possible.
+
 ## 📸 Screenshots
 
-### Themed Cards (all themes compared)
+### Several Accents Together
 
-![Mixed Theme Sections](.github/images/vdbt_preview_all_themes_grid1.png)
+![Dashboard with a different accent color in each section](.github/images/vdbt_showcase_dashboard.png)
 
-### Theme Selection
+_Optional: a different accent for each section, using a Home Assistant feature. See [Apply to Individual Dashboard Views or Sections](#apply-to-individual-dashboard-views-or-sections)._
 
-| Theme Select Green | Theme Select Violet |
-| :-: | :-: |
-| ![Theme Select Green](.github/images/vdbt_preview_theme_select_green.png) | ![Theme Select Violet](.github/images/vdbt_preview_theme_select_violet_2.png) |
+### All Accent Colors
+
+![The same two cards in every accent color](.github/images/vdbt_showcase_accents.png)
+
+### On a Phone
+
+![Phone dashboards in Black with Orange, Black with Green and Black with Pink](.github/images/vdbt_showcase_phones.png)
+
+### Home Assistant Settings
+
+![Home Assistant Settings page in Black with Violet](.github/images/vdbt_showcase_settings.png)
+
+> [!NOTE]
+>
+> Lights and some other cards use Home Assistant's own colors by default. The cards shown here are set to use the accent color.
 
 ## 🔧 Compatibility & Requirements
 
@@ -190,7 +212,9 @@ Standard Marketplace / HACS Theme update behavior:
 
 ### Manual Control
 
-- **Change System Theme**: Go to your [Profile General](https://my.home-assistant.io/redirect/profile) tab (bottom left of screen) and change Theme under **_User preferences_**.
+- **Change System Theme**: Go to your [Profile General](https://my.home-assistant.io/redirect/profile) page (1, bottom left of screen) and choose a theme under **_Theme_** (2). On older Home Assistant versions, this setting is under **_User preferences_**.
+
+![Theme picker on the Home Assistant profile page](.github/images/vdbt_showcase_theme_picker.png)
 
 ### Via Automation
 
