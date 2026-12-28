@@ -1,0 +1,230 @@
+# ==============================================================================
+# Demo devices for the Showcase dashboard (.ha/ui-showcase.yaml)
+# ==============================================================================
+# Loaded through `homeassistant: packages:` in configuration.yaml:
+#
+#     showcase_mocks: !include /workspaces/very-dark-black-ha-theme/.ha/showcase_package.yaml
+#
+# Values are fixed, so screenshots of different versions show the same content.
+# Every entity ID starts with `vdbt_showcase_`. `check_theme_ui.py` opens the
+# alphabetically first entity of each domain, and this prefix sorts after the
+# entities of mock_package.yaml. Keep the prefix when adding an entity.
+# ==============================================================================
+
+input_boolean:
+  vdbt_showcase_heater:
+    name: "Showcase Heater"
+
+input_number:
+  vdbt_showcase_volume:
+    name: "Showcase Volume"
+    min: 0
+    max: 1
+    step: 0.01
+    initial: 0.4
+
+climate:
+  - platform: generic_thermostat
+    name: "VDBT Showcase Thermostat"
+    unique_id: vdbt_showcase_thermostat
+    heater: input_boolean.vdbt_showcase_heater
+    target_sensor: sensor.vdbt_showcase_living_room
+    min_temp: 7
+    max_temp: 30
+    target_temp: 21.5
+    target_temp_step: 0.5
+    initial_hvac_mode: heat
+
+media_player:
+  - platform: universal
+    name: "VDBT Showcase Speaker"
+    unique_id: vdbt_showcase_speaker
+    state_template: "playing"
+    commands:
+      turn_off: &no_action
+        action: input_number.set_value
+        target:
+          entity_id: input_number.vdbt_showcase_volume
+        data:
+          value: 0.4
+      media_play: *no_action
+      media_pause: *no_action
+      volume_set: *no_action
+    attributes:
+      volume_level: input_number.vdbt_showcase_volume
+
+template:
+  - sensor:
+      - name: "Living Room"
+        unique_id: vdbt_showcase_sensor_living_room
+        default_entity_id: sensor.vdbt_showcase_living_room
+        state: "20.6"
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+      - name: "Outdoor"
+        unique_id: vdbt_showcase_sensor_outdoor
+        default_entity_id: sensor.vdbt_showcase_outdoor
+        state: "5.2"
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+      - name: "Bedroom"
+        unique_id: vdbt_showcase_sensor_bedroom
+        default_entity_id: sensor.vdbt_showcase_bedroom
+        state: "18.9"
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+      - name: "Humidity"
+        unique_id: vdbt_showcase_sensor_humidity
+        default_entity_id: sensor.vdbt_showcase_humidity
+        state: "48"
+        unit_of_measurement: "%"
+        device_class: humidity
+        state_class: measurement
+      - name: "Power"
+        unique_id: vdbt_showcase_sensor_power
+        default_entity_id: sensor.vdbt_showcase_power
+        state: "742"
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+      - name: "Solar"
+        unique_id: vdbt_showcase_sensor_solar
+        default_entity_id: sensor.vdbt_showcase_solar
+        state: "1860"
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        icon: mdi:solar-power
+      - name: "Home Battery"
+        unique_id: vdbt_showcase_sensor_battery
+        default_entity_id: sensor.vdbt_showcase_battery
+        state: "76"
+        unit_of_measurement: "%"
+        device_class: battery
+        state_class: measurement
+  - binary_sensor:
+      - name: "Motion"
+        unique_id: vdbt_showcase_binary_sensor_occupancy
+        default_entity_id: binary_sensor.vdbt_showcase_occupancy
+        state: "{{ true }}"
+        device_class: motion
+  - light:
+      - name: "Living Room"
+        unique_id: vdbt_showcase_light_living_room
+        default_entity_id: light.vdbt_showcase_living_room
+        state: "{{ true }}"
+        level: "{{ 204 }}"
+        icon: mdi:sofa
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: "Kitchen"
+        unique_id: vdbt_showcase_light_kitchen
+        default_entity_id: light.vdbt_showcase_kitchen
+        state: "{{ true }}"
+        level: "{{ 140 }}"
+        icon: mdi:countertop
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: "Bedroom"
+        unique_id: vdbt_showcase_light_bedroom
+        default_entity_id: light.vdbt_showcase_bedroom
+        state: "{{ false }}"
+        level: "{{ 0 }}"
+        icon: mdi:bed
+        turn_on: []
+        turn_off: []
+        set_level: []
+      - name: "Porch"
+        unique_id: vdbt_showcase_light_porch
+        default_entity_id: light.vdbt_showcase_porch
+        state: "{{ true }}"
+        level: "{{ 89 }}"
+        icon: mdi:outdoor-lamp
+        turn_on: []
+        turn_off: []
+        set_level: []
+  - switch:
+      - name: "Coffee Machine"
+        unique_id: vdbt_showcase_switch_coffee
+        default_entity_id: switch.vdbt_showcase_coffee
+        state: "{{ true }}"
+        icon: mdi:coffee
+        turn_on: []
+        turn_off: []
+      - name: "TV"
+        unique_id: vdbt_showcase_switch_tv
+        default_entity_id: switch.vdbt_showcase_tv
+        state: "{{ true }}"
+        icon: mdi:television
+        turn_on: []
+        turn_off: []
+      - name: "Washing Machine"
+        unique_id: vdbt_showcase_switch_washer
+        default_entity_id: switch.vdbt_showcase_washer
+        state: "{{ true }}"
+        icon: mdi:washing-machine
+        turn_on: []
+        turn_off: []
+      - name: "Dishwasher"
+        unique_id: vdbt_showcase_switch_dishwasher
+        default_entity_id: switch.vdbt_showcase_dishwasher
+        state: "{{ false }}"
+        icon: mdi:dishwasher
+        turn_on: []
+        turn_off: []
+      - name: "Garden Lights"
+        unique_id: vdbt_showcase_switch_garden
+        default_entity_id: switch.vdbt_showcase_garden
+        state: "{{ true }}"
+        icon: mdi:outdoor-lamp
+        turn_on: []
+        turn_off: []
+      - name: "Extractor Fan"
+        unique_id: vdbt_showcase_switch_fan
+        default_entity_id: switch.vdbt_showcase_fan
+        state: "{{ false }}"
+        icon: mdi:fan
+        turn_on: []
+        turn_off: []
+  - cover:
+      - name: "Blinds"
+        unique_id: vdbt_showcase_cover_blinds
+        default_entity_id: cover.vdbt_showcase_blinds
+        device_class: blind
+        position: "{{ 60 }}"
+        open_cover: []
+        close_cover: []
+        set_cover_position: []
+  - lock:
+      - name: "Front Door"
+        unique_id: vdbt_showcase_lock_front_door
+        default_entity_id: lock.vdbt_showcase_front_door
+        state: "locked"
+        lock: []
+        unlock: []
+  - weather:
+      - name: "Home"
+        unique_id: vdbt_showcase_weather_weather
+        default_entity_id: weather.vdbt_showcase_weather
+        condition: "partlycloudy"
+        temperature: "{{ 5.2 }}"
+        temperature_unit: "°C"
+        humidity: "{{ 71 }}"
+        forecast_daily: |-
+          {% set days = [
+            ('partlycloudy', 7, 2), ('sunny', 9, 1), ('rainy', 8, 4),
+            ('cloudy', 6, 3), ('snowy', 2, -3)
+          ] %}
+          {% set ns = namespace(out=[]) %}
+          {% for condition, high, low in days %}
+            {% set day = (today_at('12:00') + timedelta(days=loop.index0)).isoformat() %}
+            {% set ns.out = ns.out + [
+              {'datetime': day, 'condition': condition, 'temperature': high, 'templow': low}
+            ] %}
+          {% endfor %}
+          {{ ns.out }}

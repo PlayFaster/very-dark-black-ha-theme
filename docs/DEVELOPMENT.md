@@ -15,14 +15,26 @@ Validation is `yamllint` configured by `.validate/.yamllint` (`extends: default`
 
 Home Assistant's theme loader is unique and highly restrictive.
 
-- **The "Every Key is a Theme" Rule**: Every top-level key in a theme file is treated as a selectable theme name in the HA UI. There is no mechanism to hide or exclude a theme from the picker — the base anchor theme (`Black with White`) will always appear alongside the accent variants. The pragmatic solution is to give it a sensible name and treat it as a usable variant. Do NOT add `primary-color` to the base anchor — every accent variant also defines it, and HA will log a duplicate key warning for every theme in the file.
+**`Black with White`:** read [`black_with_white.md`](black_with_white.md) before proposing any change to this variant, to `Black with Silver`, or to a base key that reads `--primary-color`.
+
+- **The "Every Key is a Theme" Rule**: Every top-level key in a theme file is treated as a selectable theme name in the HA UI. There is no mechanism to hide or exclude a theme from the picker — the base anchor theme (`Black with White`) will always appear alongside the accent variants. The pragmatic solution is to give it a sensible name and treat it as a usable variant. Do NOT add `primary-color` or `accent-color` to the `&base_logic` block — every variant also defines them, and HA will log a duplicate key warning for every theme in the file. `Black with White` defines its own values after the block.
+- **The Indentation Rule**: `Black with White` holds the shared settings in a block (`<<: &base_logic`, four spaces) and its own settings after it (two spaces). A shared setting typed with two spaces loads without a warning and is missing from the other ten variants. `Theme: Static Check` fails on it, and on a setting defined both in the block and in a variant.
 - **The "Everything is a String" Rule**: Home Assistant expects every variable inside a theme to be a string (representing a CSS variable).
   - **CRITICAL FAILURE**: Do NOT nest dictionaries (like a palette block) inside a theme block. This will crash the Home Assistant configuration loader and prevent a restart.
 - **Execution Order (Anchors vs. Aliases)**: YAML is processed sequentially within a file.
   - **CRITICAL FAILURE**: You MUST define an anchor (e.g., `&acc_red`) _before_ you reference it with an alias (e.g., `*acc_red`). Defining anchors at the bottom of a large shared configuration while referencing them at the top will cause a fatal "undefined alias" error that prevents HA from starting.
 - **Inheritance (Anchors/Aliases)**: To avoid "Duplicate Key" warnings, ensure that your base anchor contains _only_ shared settings. If the base anchor defines a property (e.g., `state-active-color: var(--primary-color)`) and a sub-theme overrides it (e.g., `*acc_red`), HA's restrictive loader will log a warning.
   - **The Fix**: Remove the key from the base config entirely and explicitly define it in every variant. Use a comment in the base config to document the intended default.
-  - **Gotcha — variant redefining base anchor tokens**: Any token already defined in `base_logic` (the `Black with White` anchor) must NOT be redefined in a Section B accent variant, even with an identical value — HA will still warn. Before adding a token to any variant, grep for it in the base anchor first.
+  - **Gotcha — variant redefining base anchor tokens**: Any token already defined in the `base_logic` block must NOT be redefined in a Section B accent variant, even with an identical value — HA will still warn. Before adding a token to any variant, grep for it in the base anchor first.
+
+### How Theme Files Are Loaded
+
+- **The block is required**: Home Assistant loads theme files only when `configuration.yaml` contains `frontend:` with `themes: !include_dir_merge_named themes`. New installations have contained it since 2022.11 ([PR 80937](https://github.com/home-assistant/core/pull/80937)). An upgrade does not add it to an older installation.
+- **`frontend.reload_themes` reads `configuration.yaml` again**: it applies the themes and no other change in that file. The block itself takes effect with a reload, tested on 2026.12.3.
+- **Sub-folders are searched**: a theme file loads from any folder below `themes`. A second copy in a sub-folder is therefore also loaded.
+- **User instructions**: ask for a restart after the block is added, because a restart is safe on every version. Keep the block and the restart in the README FAQ, not in the install steps.
+
+The history, the tests and the comparison with other themes are in `.notes/info/theme_loading.md`.
 
 ## 3. UI Accessibility & Polish
 
@@ -35,6 +47,34 @@ Dark themes often suffer from "White-on-White" text issues or "Dead Flat" backgr
 - **Depth on Flat Surfaces**: A pure black (`#000000`) interface can feel "dead" without subtle lighting. Use `box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.05)` on inputs and fields to create a tactile "cut-out" effect that respects the dark aesthetic.
 - **Standardized Borders**: Use a low-opacity white (e.g., `rgba(255, 255, 255, 0.12)`) for borders rather than off-white. This provides consistent luminance and visibility across different screen technologies (OLED vs. IPS).
 
+- **Readable text or icon on a fill**: check both sides of the pair before changing one. Home Assistant uses one fill token in several components, and some of them use the same token as an icon color. Compare every use in the frontend source and on screen, in all eleven variants. Text needs a contrast of 4.5:1 and an icon needs 3:1.
+
+### Known Issues, Will Not Fix
+
+These items have a low contrast and no theme setting that corrects them without a side effect. They are accepted. Propose a change only when a Home Assistant release adds a separate setting for the item, or changes the color it draws.
+
+| Item | Variants | Contrast | Reason not fixed |
+| :-- | :-- | :-- | :-- |
+| "Disabled" label on a trigger, condition or action in the automation editor: white text on light gray | All 11 | 1.4:1 | The label background, `ha-color-fill-neutral-loud-resting`, is also the color of menu and row icons on the integration pages. A gray dark enough for the label, `#767676`, dims those icons from 15:1 to 4.6:1. Dark text through `ha-color-on-neutral-loud` makes toast messages unreadable |
+| Power icon of an active toggle helper (`input_boolean`) in More Info: white on `#e0e0e0` | Silver | 1.3:1 | Home Assistant draws the icon in fixed white. A darker `state-active-color` turns active icons gray, close to the gray of inactive icons |
+| Icon or text on the active part of a toggle or selector in the main color, for example on a tile or the Security page of Home Assistant 2027.1: white on the main color | Silver, White | 1.3:1, 2.3:1 | Home Assistant draws the icon in fixed white. The position of the active part also shows the state |
+| Padlock icon of a locked lock in More Info: white on the main color | Silver, White | 1.3:1, 2.3:1 | Home Assistant draws the icon in fixed white. A gray dark enough for it, `#949494`, is the color of an unlocked lock, so the color no longer shows the state |
+
+The state is readable in each case. The text of a disabled row is struck through, and More Info shows the state in large text above the control.
+
+White text and icons on the main color of `Black with Cyan`, `Black with Orange` and `Black with Green` are below 3:1 and are accepted. White on Home Assistant's amber, for example an active switch, is 1.6:1 and is the same in the default theme. The accepted limits of `Black with White` and `Black with Silver` are in [`black_with_white.md`](black_with_white.md) section 5.
+
+### State Colors Left at the Home Assistant Default
+
+A color that tells the user which state a device is in stays at the Home Assistant default, unless the accent can replace it without hiding the state. Propose a change only when Home Assistant changes the color or its meaning.
+
+| Item | Default | Reason not themed |
+| :-- | :-- | :-- |
+| Thermostat modes, `state-climate-*-color` | Heat is deep orange, cool is blue, heat/cool is amber, auto is green, dry is orange, fan only is cyan | One accent for every mode hides the difference between heating and cooling. An accent for heat alone makes heating look like cooling in `Black with Blue`, and close to it in `Black with Cyan` and `Black with Indigo`. Of nine published themes read on 2026-12-27, none uses its accent for heating |
+| Icon of a switch that is on, in an entities card, `state-switch-active-color` | Amber | The icon shows the state, and the switch beside it uses the accent. `Black with Orange` sets this color to red, because amber is close to its accent |
+
+The thermostat decision was first made when the lock colors were added, and was reviewed and confirmed on 2026-12-27. A dashboard that needs a thermostat in the accent color can use a tile card with `color: primary`.
+
 ## 4. Icon & Component Scaling
 
 - **Granular Radius**: Avoid a single global `border-radius`. Implement a scale (e.g., `token-size-radius-small: 8px`, `medium: 12px`, `large: 16px`) to differentiate between small interactive elements (buttons/inputs) and large structural components (cards).
@@ -42,7 +82,7 @@ Dark themes often suffer from "White-on-White" text issues or "Dead Flat" backgr
   - `paper-item-icon-color`: The legacy/standard variable for most icons.
   - `state-icon-color`: Controls icons in their "neutral" or "inactive" states.
   - `state-icon-active-color`: Controls icons when an entity is "On" or active.
-- **Best Practice**: Define these variables in each individual color variant theme to ensure the icons match the chosen accent (Red, Green, etc.) rather than defaulting to a single global color.
+- **Best Practice**: Define these variables once in the shared block as `var(--primary-color, #aaaaaa)`. Each variant then shows its own accent (Red, Green, etc.). Do not repeat them in a variant, because Home Assistant logs a duplicate key warning for each one.
 
 ### Single-Source Neutral Tokens (the "Neutral Ramp")
 
@@ -69,7 +109,7 @@ card-mod-card: |
 
 - Add a new repeated neutral to Section 1c; do not scatter its hex. One-off colors (used once) stay inline — anchoring them adds indirection with no dedupe benefit.
 - Keep `token-neutral-white` (`#ffffff`, max-contrast emphasis: icons, input ink, dialog headings) separate from `primary-text-color` (`#e1e1e1`, body text). Same "whiteness", different roles.
-- Leave inert `var(--primary-color, #aaaaaa)` fallbacks as literals — they only render if `--primary-color` is unset (never, except conceptually on the base theme), so they are not drift.
+- Leave inert `var(--primary-color, #aaaaaa)` fallbacks as literals — they only render if `--primary-color` is unset, which is not the case on any variant, so they are not drift.
 - Mirrors the pre-existing `token-rgb-*` and `token-size-radius-*` conventions — the ramp is the same idea applied to neutrals.
 - **Verify refactors with an anchor-resolution diff**: a consolidation must not change any resolved value. Load the YAML before and after with a parser that resolves anchors, and assert every existing key maps to the same value (only intentionally-edited `card-mod` strings should differ).
 
@@ -104,11 +144,11 @@ The component's internal CSS provides a concrete fallback value independent of t
 
 #### **Category B — Token chains to a theme-owned variable (especially `--primary-color`)**
 
-The component's internal CSS defaults to `var(--primary-color)` or another theme token, e.g. `background: var(--new-token, var(--primary-color))`. For accent themes this works correctly. For the base theme (`Black with White`), `--primary-color` is unset → `transparent` → the element becomes invisible. Approach: **mandatory and proactive** — add to the base anchor immediately using `var(--primary-color, #aaaaaa)` as the value. Do not wait for a visible problem; on the base theme the failure is invisible by definition.
+The component's internal CSS defaults to `var(--primary-color)` or another theme token, e.g. `background: var(--new-token, var(--primary-color))`. For accent themes this works correctly. For the base theme (`Black with White`), `--primary-color` is `#aaaaaa`, so a token that is not set shows gray. Approach: add only when the main color is wrong for that item. `Theme: Token Drift` lists these tokens as information and fails only when a variant has no main color.
 
 To determine which category: inspect the component's shadow DOM `adoptedStyleSheets` in DevTools (or run the `theme_review.md` Playwright script). Look at what the internal CSS fallback resolves to — a hardcoded color (Category A) or a `var(--primary-color)` chain (Category B).
 
-**Important:** the `:host` re-declaration trap. Some components set their own token internally via a `:host` CSS rule, e.g. `:host { --control-switch-on-color: var(--primary-color) }`. This overrides any inherited value — an external `control-switch-on-color` set by the theme is ignored. For these components, the only path is through `--primary-color` itself. Since adding `primary-color` to the base anchor causes duplicate key warnings (an absolute constraint), such components cannot be fixed for `Black with White`. Document them as permanent known limitations of that theme.
+**Important:** the `:host` re-declaration trap. Some components set their own token internally via a `:host` CSS rule, e.g. `:host { --control-switch-on-color: var(--primary-color) }`. This overrides any inherited value — an external `control-switch-on-color` set by the theme is ignored. For these components, the only path is through `--primary-color` itself. These components show `#aaaaaa` on `Black with White`, the `primary-color` that variant defines after the shared block.
 
 ## 6. Card-Mod & Component Exclusions
 
@@ -120,19 +160,22 @@ Global background styling for `ha-card` can cause "background stacking" issues w
   - `mushroom-title-card` / `mushroom-chips-card`
   - `.type-custom-bubble-card`
   - `hui-conditional-card`
-  - `custom-button-card`
+  - `hui-glance-card`
 - **Brittle Selectors**: Deep DOM traversal (e.g., `ha-card-picker $ ha-sub-page ...`) is extremely brittle and will break when HA updates its internal component structure. Use native CSS tokens whenever possible, and clearly document these selectors as high-maintenance items.
 
 ## 7. Devcontainer — Tracked Config Files (`.ha/`)
 
 The devcontainer mounts the entire project workspace at `/workspaces/${PROJECT_NAME}` inside the container, alongside the HA config dir at `/config` (mapped from `.devcontainer/.devconfig/`). This means HA can reference files anywhere in the project tree using absolute container paths.
 
-Two files that are important for development are git-tracked in `.ha/` rather than buried in the gitignored `.devconfig/`:
+The files that are important for development are git-tracked in `.ha/` rather than buried in the gitignored `.devconfig/`:
 
 | File | Tracked path | Container path | How HA loads it |
 | :-- | :-- | :-- | :-- |
 | Mock entities | `.ha/mock_package.yaml` | `/workspaces/${PROJECT_NAME}/.ha/mock_package.yaml` | `homeassistant.packages:` in `configuration.yaml` |
 | Test dashboard | `.ha/ui-theme-test.yaml` | `/workspaces/${PROJECT_NAME}/.ha/ui-theme-test.yaml` | Absolute `filename:` in the dashboard config |
+| Mock camera image | `.ha/mock_camera.png` | `/workspaces/${PROJECT_NAME}/.ha/mock_camera.png` | `local_file` camera `file_path` for View 6 (`camera.mock_camera`) |
+| Showcase devices | `.ha/showcase_package.yaml` | `/workspaces/${PROJECT_NAME}/.ha/showcase_package.yaml` | `homeassistant.packages:` in `configuration.yaml` |
+| Showcase dashboard | `.ha/ui-showcase.yaml` | `/workspaces/${PROJECT_NAME}/.ha/ui-showcase.yaml` | Absolute `filename:` in the dashboard config |
 
 ### Why `packages:` and not `template:`
 
@@ -152,7 +195,53 @@ HA's YAML `!include` tag resolves paths using Python's `os.path.join(current_dir
 
 ### `.devconfig/` remains gitignored
 
-`configuration.yaml` (the HA entry point) stays in `.devconfig/` — it cannot be relocated. Everything else that changes rapidly (database, `.storage/`, cache, generated files) also stays there and stays gitignored. Only the two authored files in `.ha/` are tracked.
+`configuration.yaml` (the HA entry point) stays in `.devconfig/` — it cannot be relocated. Everything else that changes rapidly (database, `.storage/`, cache, generated files) also stays there and stays gitignored. Only the authored files in `.ha/` are tracked.
+
+### Showcase dashboard and screenshots
+
+The Showcase dashboard is the source of the screenshots for the README and forum posts. It is separate from the test dashboard, so a change to a screenshot does not remove a test. `check_theme_ui.py` checks both dashboards and stops when either one is missing.
+
+A new or reset `.devconfig/` needs these lines in `configuration.yaml`, under the existing keys, and a Home Assistant restart:
+
+```yaml
+lovelace:
+  dashboards:
+    vdbt-showcase:
+      mode: yaml
+      title: Showcase
+      icon: mdi:home
+      show_in_sidebar: true
+      filename: /workspaces/very-dark-black-ha-theme/.ha/ui-showcase.yaml
+
+homeassistant:
+  packages:
+    showcase_mocks: !include /workspaces/very-dark-black-ha-theme/.ha/showcase_package.yaml
+```
+
+With the devcontainer running, `uv run .workbench/take_theme_screenshots.py` on the host saves seven images to a new folder, `.reports/screenshots/<date>-<time>/`. Image names limit the run, as in `uv run .workbench/take_theme_screenshots.py phones`. `--accent` sets the accent of the `single` image. The image `social` is the GitHub social preview, which is also uploaded by hand under Settings > General > Social preview. File names are the same in every run, so an image is put into use by copying it over the one in `.github/images/`. The script does not write there. The script and its tests are in `dev-workbench`.
+
+- **Fixed content**: Device values do not change, so a difference between two versions comes from the theme or from Home Assistant.
+- **Graphs**: The script supplies 24 hours of history in its own browser. The graphs are nearly flat when the dashboard is opened by hand.
+- **Entity prefix**: Every showcase entity ID starts with `vdbt_showcase_`. `check_theme_ui.py` opens the alphabetically first entity of each domain, and the prefix keeps its choice on the entities of `mock_package.yaml`.
+- **Accent on cards**: The dashboard sets `color: primary` on tiles and the main color on gauges. Without these card options, Home Assistant uses its own state colors.
+
+### View 6 setup after a devcontainer rebuild
+
+View 6 (`Custom Cards & Media`) and the to-do cards on the other views depend on cards and integrations stored in `.devconfig/`. A new or reset `.devconfig/` needs these steps:
+
+1. Install the six Marketplace cards: `card-mod`, `mushroom`, `bubble-card`, `button-card`, `mini-graph-card` and `apexcharts-card`.
+2. Create the placeholder `/config/www/bubble/bubble-modules.yaml`. Without it, Bubble Card logs a 404 error.
+3. Add the integrations below in **Settings → Devices & services**.
+4. Create the area `Environment` and assign the Met.no device to it. The View 6 area card uses `area: environment`.
+
+| Integration | Setting | Entity the dashboard expects |
+| :-- | :-- | :-- |
+| Met.no (`met`) | Home location | `weather.met_no` (rename the entity if HA assigns another ID) |
+| Local To-do (`local_todo`) | List name `Theme Test To-Do` | `todo.theme_test_to_do` |
+| Local Calendar (`local_calendar`) | Calendar name `Mock Calendar` | `calendar.mock_calendar` |
+| Local File (`local_file`) | File path `/workspaces/very-dark-black-ha-theme/.ha/mock_camera.png` | `camera.mock_camera` |
+
+The Energy dashboard preferences are also stored in `.devconfig/`. The `[1.4.3-dev8]` entry in `docs/changelog_local.md` lists the sources configured. The Gas and Water pages also need one device each: `sensor.mock_gas_boiler` and `sensor.mock_water_shower`.
 
 ---
 
@@ -210,7 +299,7 @@ When writing or editing the README, always use **always-color single-codepoint e
 
 **Why**: VS16 (U+FE0F, Variation Selector-16) is an invisible byte that forces emoji rendering. GitHub's anchor generator strips it when computing heading anchors, but Markdown tooling includes it in `href` values — causing Table of Contents links to 404. The problem is completely invisible in source editors.
 
-See root `CLAUDE.md` → "Shared Markdown Notes" for the full replacement table and a detection script.
+See `.shared/dev_std/agent_conventions.md` section 5 for the full replacement table and a detection script.
 
 ---
 
@@ -218,4 +307,12 @@ See root `CLAUDE.md` → "Shared Markdown Notes" for the full replacement table 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.13.0 | 2026-12-28 | Section 4: icon colors are defined once in the shared block, not per variant. Section 6: `hui-glance-card` added to the exclusions. Section 9: link to the emoji table corrected |
+| 1.12.0 | 2026-12-27 | Section 2: how theme files are loaded and what `frontend.reload_themes` reads |
+| 1.11.0 | 2026-12-27 | Section 3: state colors left at the Home Assistant default, and the icon or text on the active part of a selector as a known issue. Section 7: Showcase dashboard and screenshots |
+| 1.10.0 | 2026-12-25 | Section 5: a Category B token is added only when the main color is wrong for the item |
+| 1.9.0 | 2026-12-24 | Section 3: rule for text and icons on a fill, and the list of known issues that will not be fixed |
+| 1.8.0 | 2026-12-23 | Sections 2 and 5: `Black with White` defines its own main color of `#aaaaaa` after the shared block; added the Indentation Rule |
+| 1.7.0 | 2026-12-23 | Section 2: added the link to `black_with_white.md` |
+| 1.6.0 | 2026-12-22 | Section 7: added the View 6 setup steps for a new or reset `.devconfig/` |
 | 1.5.0 | 2026-10-26 | Version history started at 1.5.0; earlier changes were not recorded. Initialized version tracking table. |

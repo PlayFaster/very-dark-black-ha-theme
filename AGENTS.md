@@ -15,9 +15,10 @@ Available accent color variants: Blue, Cyan, Emerald, Green, Indigo, Orange, Pin
 ## Project Structure
 
 ```text
-themes/very_dark_black_ha_theme.yaml          ← The entire theme (single file, ~600 lines)
+themes/very_dark_black_ha_theme.yaml          ← The entire theme (single file, ~660 lines)
 docs/CAPABILITIES.md                          ← Architectural & functional capabilities dossier
 docs/DEVELOPMENT.md                           ← Critical dev reference: pitfalls & architecture
+docs/black_with_white.md                      ← Black with White: limits & change rules (read first)
 docs/change_ref_ha_v2026_4.md                 ← HA 2026.4 frontend migration notes
 docs/change_ref_ha_v2026_5.md                 ← HA 2026.5 Web Awesome component notes
 docs/change_ref_ha_v2026_6.md                 ← HA 2026.6 Web Awesome radio component notes
@@ -32,21 +33,24 @@ pyproject.toml                                ← Codespell and project tooling 
 .prettierignore                               ← Skips Markdown so markdownlint owns .md
 .validate/                                    ← Shared linter, prettier, and schema configs
 .vscode/                                      ← VS Code settings and validation tasks
-.github/workflows/validate.yaml               ← Reusable CI workflow caller
+.github/workflows/validate.yaml               ← Shared workflow caller: CI validation
 .ha/                                          ← GIT-TRACKED devcontainer config files
   mock_package.yaml                           ←   Mock entities (multi-domain HA package)
-  ui-theme-test.yaml                          ←   Theme test Lovelace dashboard (5 views)
+  ui-theme-test.yaml                          ←   Theme test Lovelace dashboard (6 views)
+  mock_camera.png                             ←   Image for the View 6 mock camera
+  showcase_package.yaml                       ←   Demo devices for the Showcase dashboard
+  ui-showcase.yaml                            ←   Showcase dashboard (3 views), source of the screenshots
 .devcontainer/.devconfig/                     ← GITIGNORED — runtime HA config dir
   configuration.yaml                          ←   Entry point; loads .ha/ files via packages
 ```
 
 No build system, no scripts, no dependencies to install. Changes are made directly to the YAML file and reloaded in Home Assistant via `frontend.reload_themes`.
 
-> **Note:** `.devcontainer/.devconfig/` is gitignored and never committed — it contains the HA database, `.storage/`, cache, and the `configuration.yaml` entry point. The two files that matter for development are git-tracked in `.ha/` and referenced from `configuration.yaml` at their absolute container paths (`/workspaces/${PROJECT_NAME}/.ha/`). `mock_package.yaml` is loaded via `homeassistant.packages:` (multi-domain entities, not just `template:`). `ui-theme-test.yaml` is a 5-view Lovelace dashboard (sections × 4, masonry × 1) referenced via its absolute container path in the dashboard config. See `docs/DEVELOPMENT.md` Section 7 for the full devcontainer tracked-config approach.
+> **Note:** `.devcontainer/.devconfig/` is gitignored and never committed — it contains the HA database, `.storage/`, cache, and the `configuration.yaml` entry point. The files that matter for development are git-tracked in `.ha/` and referenced at their absolute container paths (`/workspaces/${PROJECT_NAME}/.ha/`): `mock_package.yaml` and `ui-theme-test.yaml` from `configuration.yaml`, and `mock_camera.png` from the Local File integration. `mock_package.yaml` is loaded via `homeassistant.packages:` (multi-domain entities, not just `template:`). `ui-theme-test.yaml` is a 6-view Lovelace dashboard (sections × 5, masonry × 1) referenced via its absolute container path in the dashboard config. The Showcase dashboard (`ui-showcase.yaml`, `showcase_package.yaml`) is loaded the same way. `check_theme_ui.py` checks both dashboards and requires six and three views. See `docs/DEVELOPMENT.md` Section 7 for the full devcontainer tracked-config approach, the Showcase setup, the screenshot script (`.workbench/take_theme_screenshots.py`, host only) and the View 6 setup steps. `.notes/info/theme_validation.md` describes the complete validation process.
 
 ## Commands
 
-There are no Python tests for this project. Validation is handled by VS Code tasks (shared from the monorepo) and CI (shared GitHub Actions workflow).
+There are no Python tests for this project. Validation is handled by VS Code tasks (shared from the monorepo) and CI (shared GitHub Actions workflow). Attach no file to a theme release: HACS and the Marketplace install the theme from the repository.
 
 ### VS Code Tasks
 
@@ -64,6 +68,11 @@ Run via **Terminal → Run Task** inside the devcontainer:
 | `Codespell: Check (View Only)` | Spell check (config from root `pyproject.toml`)   |
 | `Zizmor: GitHub Actions Audit` | Security audit of `.github/` workflows            |
 | `Prettier: Check (View Only)`  | Prettier format check on json, yaml (`.md` skipped via `.prettierignore`) |
+| `Theme: Static Check`          | Checks theme variants, required tokens, `card-mod-theme` names, CSS braces and `.ha/` YAML; writes `.reports/theme_static.txt` |
+| `Theme: Token Sweep`           | Runs the token sweep on the installed frontend; writes `.reports/theme_token_sweep.txt` |
+| `Theme: Token Drift`           | Runs the token drift check on the installed frontend; writes `.reports/theme_token_drift.txt` |
+| `Theme: Token Preview Check`   | Reads the two saved token reports of the preview instance; writes `.reports/theme_token_preview.txt` |
+| `Theme: UI Check`              | Reports the verdict and age of the last host-side `check_theme_ui.py` runs (`.reports/theme_ui_check.txt` and `theme_ui_check_preview.txt`), and fails when a theme value changed after the run; it does not run the UI check itself |
 | **Validate Fast (Docs & Style)** | Runs fast doc and style checks in sequence       |
 | **Fix All Fast**               | Runs all auto-fix tasks and fast checks in sequence |
 
@@ -75,8 +84,8 @@ Tasks are run headlessly inside the devcontainer via `docker exec` using `python
 
 The single theme file uses YAML anchors/aliases to avoid duplication. The structure is strictly ordered — anchors must be defined before they are referenced. There are **two** top-level sections:
 
-- **Base theme — `Black with White` (`&base_logic`)**: All shared tokens: backgrounds, card surfaces, dialogs, borders, dividers, typography, icons, inputs, color scales, energy/graph colors, named colors (`red-color`, `cyan-color`, etc.), and the global `card-mod-card` CSS block. This mapping IS the `&base_logic` anchor. It is also a usable no-accent variant (white text and icons, HA semantic state colors, no `primary-color`). Internally it is organized into numbered subsections 1–20 (`# --- 1. Named Colors ---` … `# --- 20. Global Card-Mod ---`), including the 1b/1c/4b/13b lettered inserts referenced elsewhere in this file.
-- **Section B — Individual variants**: Each accent theme (e.g., `Black with Cyan`) extends the base via `<<: *base_logic` and only adds `primary-color`, `state-active-color`, and `card-mod-theme`. **Ten** variants, alphabetical to match the HA picker sort: Blue, Cyan, Emerald, Green, Indigo, Orange, Pink, Red, Silver, Violet. Orange additionally overrides `state-switch-active-color`, `state-plug-active-color`, and `state-binary_sensor-active-color` to Red (to avoid yellow-adjacent active states).
+- **Base theme — `Black with White` (`<<: &base_logic`)**: The shared tokens sit in a block inside it, indented four spaces: backgrounds, card surfaces, dialogs, borders, dividers, typography, icons, inputs, color scales, energy/graph colors, named colors (`red-color`, `cyan-color`, etc.), and the global `card-mod-card` CSS block. That block IS the `&base_logic` anchor. `Black with White` is also a usable no-accent variant (white text, gray icons, HA semantic state colors). After the block, indented two spaces, it defines its own `primary-color` (`#aaaaaa`), `accent-color` (`#e0e0e0`) and `chat-background-color-user` (`#444444`), which no other variant inherits. Internally it is organized into numbered subsections 1–20 (`# --- 1. Named Colors ---` … `# --- 20. Global Card-Mod ---`), including the 1b/1c/4b/13b lettered inserts referenced elsewhere in this file.
+- **Section B — Individual variants**: Each accent theme (e.g., `Black with Cyan`) extends the base via `<<: *base_logic` and only adds `primary-color`, `accent-color` (`var(--primary-color)`), `state-active-color`, and `card-mod-theme`. **Ten** variants, alphabetical to match the HA picker sort: Blue, Cyan, Emerald, Green, Indigo, Orange, Pink, Red, Silver, Violet. Orange additionally overrides `state-active-color`, `state-switch-active-color`, `state-plug-active-color`, and `state-binary_sensor-active-color` to Red (to avoid yellow-adjacent active states).
 
 Counting note: **ten** Section B variants, but **eleven** entries in the HA picker — the base anchor `Black with White` is itself a named theme and therefore appears alongside them. The README's "11 sub-themes" is the picker count and is correct; do not reconcile the two numbers by changing either.
 
@@ -105,9 +114,11 @@ These rules are enforced by Home Assistant's theme loader and will cause failure
 2. **All values must be strings** — never nest a dict inside a theme block; HA's config loader will crash on restart.
 3. **Anchors before aliases** — YAML is processed sequentially. An alias (`*acc_red`) must appear after its anchor (`&acc_red`) in the file.
 4. **No duplicate keys across anchor merges** — if a token is defined in the base anchor (`base_logic`), do NOT redefine it in any Section B variant, even with the same value. HA logs a warning per theme for every duplicate. Before adding a token to a variant, grep for it in the base anchor first.
-5. **Do not add `primary-color`, `state-active-color`, or `card-mod-theme` to the base anchor** — these vary per accent variant and belong only in Section B.
-6. **`card-mod-theme` must exactly match the HA picker name** — e.g. `"Black with Violet"` not `"Black Violet"`. Mismatch silently breaks card-mod theme profile tracking.
-7. **Quote any value containing `#`** — in YAML an unquoted value ends at a space followed by `#`; the rest becomes a comment. `ha-color-primary-05: hsl(from var(--primary-color, #aaaaaa) …)` silently loads as `hsl(from var(--primary-color,` — broken CSS on **every** theme in the file, not just the one being edited. Always write `"…"` around a value that contains a hex color inside a `var()` fallback. See YAML Standards below for how to detect it.
+5. **Do not add `primary-color`, `accent-color`, `state-active-color`, or `card-mod-theme` to the `&base_logic` block** — these vary per variant. They belong in Section B and, for `Black with White`, in its own lines after the block.
+6. **Indentation decides who receives a setting** — four spaces is the shared block, inherited by all eleven themes; two spaces is `Black with White` only. A shared setting typed with two spaces loads without a warning and is missing from the other ten. `Theme: Static Check` fails on it. A setting meant only for `Black with White` that the other ten do not define is also listed in `BASE_ONLY_KEYS` in `dev-workbench/workbench/check_theme_static.py`.
+7. **`card-mod-theme` must exactly match the HA picker name** — e.g. `"Black with Violet"` not `"Black Violet"`. Mismatch silently breaks card-mod theme profile tracking.
+8. **Quote any value containing `#`** — in YAML an unquoted value ends at a space followed by `#`; the rest becomes a comment. `ha-color-primary-05: hsl(from var(--primary-color, #aaaaaa) …)` silently loads as `hsl(from var(--primary-color,` — broken CSS on **every** theme in the file, not just the one being edited. Always write `"…"` around a value that contains a hex color inside a `var()` fallback. See YAML Standards below for how to detect it.
+9. **Read [`docs/black_with_white.md`](docs/black_with_white.md) in full before proposing any change to `Black with White` or `Black with Silver`**, or to a base key that reads `--primary-color`, `--accent-color` or `--state-active-color`. It lists the accepted limits, the rejected fixes and what must be shown first. This applies to reviews, triage, tasks and direct edits.
 
 ## YAML Standards (for linting)
 
@@ -118,7 +129,7 @@ Rules come from `.validate/.yamllint` (`extends: default`, with `document-start:
 - **No trailing whitespace** (still enforced by the `default` ruleset).
 - **Inline comments** need at least one space from content.
 
-### Detecting the `#` truncation trap (Critical Rule 7)
+### Detecting the `#` truncation trap (Critical Rule 8)
 
 `yamllint` reports one `missing starting space in comment` warning per affected line — it is parsing the discarded remainder as a comment. That is the signature:
 
@@ -145,10 +156,11 @@ A value ending in `,` is truncated. This occurred on 2026-08-02 and broke 20 tok
 | 2026.6+ | Web Awesome tokens: `ha-radio-group`, `ha-radio-option` |
 | 2026.7+ | Component behavior only — no token changes |
 | 2026.8+ | `ha-bottom-sheet-*` tokens (adaptive dialogs). `paper-item-icon-color` no longer referenced by the frontend; `state-icon-active-color` unused since 2022.12 (developer blog, 2022-12-07) |
+| 2027.1+ | `energy-heat-color` and `ha-resize-handle-active-color` |
 
 The `hsl(from ...)` relative color syntax used for the `ha-color-neutral-*` and `ha-color-primary-*` scales requires HA 2026.4+ and a modern browser.
 
-Verified against HA 2026.8.0b3 on 2026-08-02. Per-version notes are in `docs/change_ref_ha_v2026_*.md`.
+Verified against HA 2026.12.3 and the 2027.1 development version on 2026-12-27 (UI check, 0 issues on both). Per-version notes are in `docs/change_ref_ha_v2026_*.md`.
 
 ## Adding a New Accent Color Variant
 
@@ -161,6 +173,7 @@ Verified against HA 2026.8.0b3 on 2026-08-02. Per-version notes are in `docs/cha
      <<: *base_logic
      card-mod-theme: "Black with Lime"
      primary-color: *acc_lime
+     accent-color: var(--primary-color)
      state-active-color: var(--primary-color)
    ```
 
@@ -169,7 +182,7 @@ Verified against HA 2026.8.0b3 on 2026-08-02. Per-version notes are in `docs/cha
 `card-mod` (optional dependency) is used in the `card-mod-card` block in the base theme to inject global CSS. Key behaviors:
 
 - Forces all `ha-card` elements to a black background with the theme border.
-- Explicitly sets `background: transparent; border: none` for cards intended to be transparent: `hui-heading-card`, `mushroom-title-card`, `mushroom-chips-card`, `.type-custom-bubble-card`, `hui-conditional-card`, `custom-button-card`, `hui-glance-card`.
+- Explicitly sets `background: transparent; border: none` for cards intended to be transparent: `hui-heading-card`, `mushroom-title-card`, `mushroom-chips-card`, `.type-custom-bubble-card`, `hui-conditional-card`, `hui-glance-card`. `button-card` is not on the list: it keeps the default background and border, which mark the edge of a control on a black page.
 - Applies custom scrollbar styling and `-webkit-font-smoothing: antialiased`.
 - `card-mod-more-info` overrides dialog heading/surface text to pure white (needed for black backgrounds; standard themes don't require this).
 - References both native HA tokens (`var(--ha-card-background)`, `var(--divider-color)`) **and** the theme's own Neutral Ramp tokens (`var(--token-neutral-line-strong, #333333)`, `var(--token-neutral-deep, …)`, `var(--token-neutral-white, …)`). Theme-defined tokens in `card-mod` are a sanctioned pattern as of the Section 1c consolidation — always keep the literal `var()` fallback so the block still renders if a token is unset.
@@ -178,7 +191,7 @@ Avoid deep shadow-DOM selectors (e.g., `ha-card-picker $ ha-sub-page`) — they 
 
 ## Modern Token Migration Context
 
-HA is migrating from `paper-` / `mdc-` variables to **Web Awesome** (Shoelace/Lit) and **Material 3** tokens. When a UI element appears unstyled after an HA update, the likely cause is a renamed or new token. Reference themes used for comparison: [`Frosted Glass`](https://github.com/wessamlauf/homeassistant-frosted-glass-themes) and [`Graphite`](https://github.com/TilmanGriesel/graphite). `theme_review.md` reads both repositories online; the `.notes/ref_themes/` copies are dated 2026-06-27 history and are not a source.
+HA is migrating from `paper-` / `mdc-` variables to **Web Awesome** (Shoelace/Lit) and **Material 3** tokens. When a UI element appears unstyled after an HA update, the likely cause is a renamed or new token. Reference themes used for comparison: [`Frosted Glass`](https://github.com/wessamlauf/homeassistant-frosted-glass-themes) [`Graphite`](https://github.com/TilmanGriesel/graphite) and [`HA-LCARS`](https://github.com/th3jesta/ha-lcars). `theme_review.md` reads all three repositories online; the `.notes/ref_themes/` copies are dated 2026-06-27 history and are not a source.
 
 Token hierarchy for icons — all three are defined **once in the base anchor** (Section 4) as `var(--primary-color, #aaaaaa)`, so each variant picks up its own accent through the merge. Do **not** redefine them per variant: there is no "Section C", and duplicating a base key into a Section B variant violates Critical Rule 4 and makes HA log a duplicate-key warning for every theme in the file.
 
@@ -195,8 +208,8 @@ Keep all three (see Backward compatibility below), but when diagnosing an icon c
 **New token classification — always check before adding:**
 
 - **Category A** (hardcoded component default): add only if the default looks wrong on black.
-- **Category B** (component defaults to `var(--primary-color)`): add immediately to the base anchor using `var(--primary-color, #aaaaaa)`. On `Black with White`, `--primary-color` is unset → transparent → invisible. Do not wait for a visible failure — on the base theme it is invisible by definition.
-- **`:host` trap**: some components redeclare tokens internally via `:host { --token: var(--primary-color) }`, overriding any inherited value. These cannot be fixed without setting `primary-color` directly (which causes warnings — an absolute constraint). Document as permanent `Black with White` limitations.
+- **Category B** (component defaults to `var(--primary-color)`): add only when the main color is wrong for that item. Without the token the item shows the main color of the variant, which is `#aaaaaa` on `Black with White`. `Theme: Token Drift` lists these tokens as information.
+- **`:host` trap**: some components redeclare tokens internally via `:host { --token: var(--primary-color) }`, overriding any inherited value. Such a component follows `--primary-color`: the accent on the accent variants, `#aaaaaa` on `Black with White`.
 
 See `docs/DEVELOPMENT.md` Section 5 for full detail and examples.
 
@@ -225,7 +238,7 @@ For rapid visual iteration between restarts, trigger a theme reload without rest
 
 ### Switching themes — check the profile first
 
-`frontend.set_theme` sets the **backend default** only. An explicit theme selected in the user's HA profile **overrides it and the call is silently ignored** — the service still returns success. This is deliberate Home Assistant behavior: a backend action never overwrites a human's per-device choice. No service call clears it, and writing the value directly does not survive a reload.
+`frontend.set_theme` sets the **backend default** only. An explicit theme selected in the user's HA profile **overrides it and the call is silently ignored** — the service still returns success. This is deliberate Home Assistant behavior: a backend action never overwrites a user's own choice. Since Home Assistant 2026.2 that choice is saved to the user and applies on all of their devices; before, it applied to one browser. No service call clears it, and writing the value directly does not survive a reload.
 
 Before switching themes, check — and if a theme is set, ask the user to clear it (**Profile → Theme → X**, leaving _Use default theme_) rather than trying to work around it:
 
@@ -240,7 +253,7 @@ Two related traps: `frontend.set_theme` needs `"mode": "dark"` when a dark-mode 
 
 The shared prompt catalogue is listed in shared conventions §3 (`.shared/dev_std/agent_conventions.md`) — `devcon_run_gen.md` for arbitrary commands inside the devcontainer, `post_mod_process.md` for the SCOPE-driven validation pass. Container identity values (`CONTAINER_NAME`, `PROJECT_DIR`) are in `.devcontainer/.env`.
 
-One prompt is specific to this project: `.shared/prompts/theme_review.md`, the theme review. Its `SCOPE` selects the reference-theme read, the Home Assistant frontend issue and PR read, the live measurement, or all three (the default). The live measurement is a Playwright-based workflow for inspecting component shadow DOMs, reading `adoptedStyleSheets`, and cross-referencing against the theme YAML to detect invalid `var()` chains, dead tokens, and missing Category B overrides. Findings go to `.notes/info/theme_findings_register.md`, with source baselines in `.notes/info/theme_overview.md`, and are decided by `.shared/prompts/external_findings_triage.md`.
+One prompt is specific to this project: `.shared/prompts/theme_review.md`, the theme review. Its `SCOPE` selects the reference-theme read, the Home Assistant frontend issue and PR read, the live measurement, or all three (the default). `LIVE_TARGET` selects the instance on port 8123: `preview` (the default, `ha-beta-dev`) or `vdbt` (this devcontainer). For `live` and `all`, Step 0 stops unless that container holds the port and each gated validation report is less than 3 days old. The live measurement reads the target's gated UI lane report and token reports, then uses Playwright to inspect component shadow DOMs, read `adoptedStyleSheets` and cross-reference the theme YAML for invalid `var()` chains, dead tokens and missing Category B overrides. Findings go to `.notes/info/theme_findings_register.md`, with source baselines in `.notes/info/theme_overview.md`, and are decided by `.shared/prompts/external_findings_triage.md`.
 
 ## README Known Decisions
 
@@ -248,7 +261,9 @@ These are deliberate choices in `README.md`. Do not raise findings against them 
 
 - **"Sections" terminology** — "Sections" in the README means the HA Sections view type (introduced HA 2024.3). It is the standard term. Do not flag it as ambiguous.
 - **`Black with White` in picker** — `Black with White` appearing in the picker alongside the accent variants is a structural consequence of HA's theme architecture (the base anchor must be a named theme entry). It is intentionally treated as a usable no-accent variant, not flagged as an error or infrastructure artifact. Do not flag its presence or description as a limitation finding.
-- **Automate Theme Changes navigation table** — the scenario/trigger/jump-to table in the Automate Theme Changes section is intentional structure. Do not flag it as redundant or suggest removing it.
+- **Marketplace exclusion markers** — the `<!-- ha-marketplace:exclude-start -->` and `<!-- ha-marketplace:exclude-end -->` comments around the Marketplace / HACS and Manual Installation subsections hide those steps on the Marketplace page (Home Assistant 2026.12+), which has its own install button. The Installation heading, the `card-mod` step, the picker tip and Updating stay outside the markers because they apply to Marketplace readers. Do not remove or move the markers.
+- **Themes block and restart in the FAQ only** — the `frontend: themes:` block and the restart after adding it are in the FAQ entry "Theme does not appear in the picker", not in Installation, because new installations have included the block since Home Assistant 2022.11. The restart is kept as the one instruction that is safe on every version. Do not flag it as unnecessary or propose moving the block back. The evidence is in `.notes/info/theme_loading.md`.
+- **Automations for Theme Changes navigation table** — the scenario/trigger/jump-to table in the Automations for Theme Changes section is intentional structure. Do not flag it as redundant or suggest removing it.
 - **card-mod documentation — deliberately omitted** — the theme lists card-mod as optional but includes no limitations section, no visual comparison, and no "without card-mod" caveats. This is intentional: the visual difference on modern HA is not perceptible. Do not flag the absence of card-mod limitation content as a missing information finding (2a), and do not flag any card-mod-adjacent wording as suggesting features are "inactive" or broken without it.
 
 ## Shared Conventions

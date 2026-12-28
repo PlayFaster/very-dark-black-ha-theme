@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   validate:
-    # Branch @main — update SHA after pushing .github changes v2.0.18
-    uses: PlayFaster/.github/.github/workflows/validate.yaml@3fa39cf50bc340fec24e709a1910e17ef6aa1071
+    # Branch @main — update SHA after pushing .github changes v2.0.25
+    uses: PlayFaster/.github/.github/workflows/validate.yaml@cfd2e25124a6a48826c51904feb651c736357754
     with:
       category: theme

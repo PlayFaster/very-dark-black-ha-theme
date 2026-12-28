@@ -10,7 +10,7 @@
 
 ---
 
-A Home Assistant dark mode theme that provides black or very dark backgrounds wherever possible along with a choice of primary colors.
+A Home Assistant dark mode theme that provides black or very dark backgrounds wherever possible along with a choice of accent colors.
 
 > [!NOTE]
 >
@@ -20,6 +20,14 @@ A Home Assistant dark mode theme that provides black or very dark backgrounds wh
 >   - **Black Backgrounds Everywhere** — Pure black background applied everywhere possible.
 >   - **A Clean Plain Look** — Black, white and an accent color are what you get on most views.
 >   - **Accent Colors** — A choice of bold accent colors, so it's not just monochrome.
+
+![Home Assistant dashboard in Black with Violet](.github/images/vdbt_showcase_single.png)
+
+_One theme, one accent: what you get by default (selection-violet)._
+
+⭐ **Enjoying the Very Dark Black Theme?** A star on [GitHub](https://github.com/PlayFaster/very-dark-black-ha-theme) is a simple way to say thanks, and it helps other Home Assistant users find it.
+
+---
 
 ## 📋 Table of Contents
 
@@ -39,10 +47,13 @@ A Home Assistant dark mode theme that provides black or very dark backgrounds wh
   - [📝 Maintenance Status](#-maintenance-status)
   - [🤝 Contributors \& Acknowledgements](#-contributors--acknowledgements)
   - [📄 License](#-license)
+  - [🧩 Other Home Assistant Projects by PlayFaster](#-other-home-assistant-projects-by-playfaster)
+
+---
 
 ## ✅ Features
 
-This is a straightforward theme focused on providing a very dark mode look. It's designed to be clean and simple, with a choice of primary colors.
+This is a straightforward theme focused on providing a very dark mode look. It's designed to be clean and simple, with a choice of accent colors.
 
 - **Black Backgrounds**: Black background applied everywhere possible.
 - **Accent Color Choice**: 11 sub-themes with different accent colors.
@@ -54,21 +65,43 @@ This is a straightforward theme focused on providing a very dark mode look. It's
   - 🟠 Orange
   - 🩷 Pink
   - 🔴 Red
-  - 🔘 Silver (Monochrome)
+  - 🔘 Silver (Monochrome, brighter)
   - 🟣 Violet
-  - ⚪ White (Very Monochrome)
+  - ⚪ White (Monochrome, softer)
+
+### Contrast and Readability
+
+Very dark should not mean hard to read. Backgrounds stay black or very dark, while text, icons, borders and controls are checked and adjusted to stay visible against them.
+
+This is ongoing work, because Home Assistant changes regularly. If any text or item is hard to see, please [open an issue](https://github.com/PlayFaster/very-dark-black-ha-theme/issues), with a screenshot if possible.
+
+---
 
 ## 📸 Screenshots
 
-### Themed Cards (all themes compared)
+### Several Accents Together
 
-![Mixed Theme Sections](.github/images/vdbt_preview_all_themes_grid1.png)
+![Dashboard with a different accent color in each section](.github/images/vdbt_showcase_dashboard.png)
 
-### Theme Selection
+_Optional: a different accent for each section, using a Home Assistant feature. See [Apply to Individual Dashboard Views or Sections](#apply-to-individual-dashboard-views-or-sections)._
 
-| Theme Select Green | Theme Select Violet |
-| :-: | :-: |
-| ![Theme Select Green](.github/images/vdbt_preview_theme_select_green.png) | ![Theme Select Violet](.github/images/vdbt_preview_theme_select_violet_2.png) |
+### All Accent Colors
+
+![The same two cards in every accent color](.github/images/vdbt_showcase_accents.png)
+
+### On a Phone
+
+![Phone dashboards in Black with Orange, Black with Green and Black with Pink](.github/images/vdbt_showcase_phones.png)
+
+### Home Assistant Settings
+
+![Home Assistant Settings page in Black with Violet](.github/images/vdbt_showcase_settings.png)
+
+> [!NOTE]
+>
+> Lights and some other cards use Home Assistant's own colors by default. The cards shown here are set to use the accent color.
+
+---
 
 ## 🔧 Compatibility & Requirements
 
@@ -89,58 +122,44 @@ To ensure all features (like custom scrollbars and border removals) work correct
 | **Home Assistant** | `2022.11.0` | Required for `ha-card` border variables. |
 | **card-mod** | `3.0.0` | Optional but recommended for theme-level CSS injection |
 
-The theme is fully usable from HA 2022.11 onwards. Newer versions have additional refinements:
-
-- **2022.11+** — Core dark backgrounds, cards, sidebar, and text
-- **2025.1+** — Inputs, dialogs, and modern card layouts
-- **2026.4+** — Dynamic HSL color scales (2024 or later: Chrome/Edge 119+, Safari 16.4+, Firefox 128+; on older browsers only these scales fall back, the theme is otherwise unaffected)
-- **2026.5+** — More Web Awesome tokens for `ha-switch`, `ha-checkbox` and `ha-progress-bar`.
-- **2026.6+** — Web Awesome radio button tokens for `ha-radio-group` and `ha-radio-option`.
-
----
+The theme works on Home Assistant 2022.11 and later. Styling for newer controls takes effect once your Home Assistant version includes them. Some accent color shades also need a browser from 2024 or later (Chrome/Edge 119+, Safari 16.4+, Firefox 128+). The rest of the theme works on older browsers.
 
 </details>
 
-<br>
+---
 
 ## 🎯 Use Cases
 
 **Visual Appeal** — The primary use case is that you like the appearance as your overall/main theme, but there are other ways to use it as well:
 
 - **Color-coded views and sections** — Apply different accent colors to individual dashboard **views** (full screen) or **sections** (part of the screen) to visually separate areas of your home at a glance — for example, Cyan for climate, Orange for lighting, Red for security. See [Apply to Individual Dashboard Views or Sections](#apply-to-individual-dashboard-views-or-sections).
-- **Automated theme switching** — Use the startup automation pattern in the [Automate Theme Changes](#-automations-for-theme-changes) section to switch accent colors based on time of day or presence.
-- **Startup indicator** — Set **Orange** (or any accent) at boot so every glance at the dashboard confirms Home Assistant is still initializing. An automation switches back to your normal theme after two minutes once startup is complete. See [Automate Theme Changes](#-automations-for-theme-changes).
-- **Visual alert highlight** — Trigger **Red** automatically when an alert condition fires (motion, smoke, door contact, etc.) so the entire UI signals the alert state at a glance. Restore your normal theme when the condition clears. See [Automate Theme Changes](#-automations-for-theme-changes).
-- **Minimal monochrome setup** — Choose **Silver** or **White** for a clean, color-neutral control panel that stays out of the way. **Violet** or **Indigo** work well for a subtle accent that reads neutral rather than bold.
+- **Automated theme switching** — Use the startup automation pattern in the [Automations for Theme Changes](#-automations-for-theme-changes) section to switch accent colors based on time of day or presence.
+- **Startup indicator** — Set **Orange** (or any accent) at boot so every glance at the dashboard confirms Home Assistant is still initializing. An automation switches back to your normal theme after two minutes once startup is complete. See [Automations for Theme Changes](#-automations-for-theme-changes).
+- **Visual alert highlight** — Trigger **Red** automatically when an alert condition fires (motion, smoke, door contact, etc.) so the entire UI signals the alert state at a glance. Restore your normal theme when the condition clears. See [Automations for Theme Changes](#-automations-for-theme-changes).
+- **Minimal monochrome setup** — Choose **Silver** or **White** for a clean, color-neutral control panel that stays out of the way. **Indigo** works well for a subtle accent that reads neutral rather than bold.
 - **OLED and power-saving displays** — Pure black backgrounds draw no power on OLED panels, making this ideal for wall-mounted tablets or phones used as HA dashboards.
-- **Pairing with popular custom cards** — The theme explicitly sets transparent backgrounds for Mushroom, Bubble, and other widely-used custom card types, giving a seamless look on black dashboards.
+- **Pairing with popular custom cards** — The theme explicitly sets transparent backgrounds for Mushroom title and chips cards and for Bubble cards, giving a seamless look on black dashboards.
+
+---
 
 ## 📥 Installation
 
-> [!NOTE]
->
-> **Do the prerequisites first.** If you need to add the `frontend:` block below to `configuration.yaml`, add it and restart Home Assistant **before** downloading the theme — a `frontend.reload_themes` call will not pick up a `configuration.yaml` change, and the theme will not appear in the picker.
+### Optional: Install card-mod
 
-### Prerequisites: Enable themes and install card-mod
+`card-mod` is optional but recommended. Install it via **Marketplace** (or [HACS](https://hacs.xyz/) on HA before 2026.11) or per the instructions on its [GitHub page](https://github.com/thomasloven/lovelace-card-mod "card-mod").
 
-1. [_Optional_ but recommended] Install `card-mod` via **Marketplace** (or [HACS](https://hacs.xyz/) on HA < 2026.11) or per the instructions on its [GitHub page](https://github.com/thomasloven/lovelace-card-mod "card-mod").
-
-2. [**Mandatory**] Add the following to your `configuration.yaml` file if not present (HA restart required):
-
-```yaml
-frontend:
-  themes: !include_dir_merge_named themes
-```
+<!-- ha-marketplace:exclude-start -->
 
 ### ✨ Marketplace / HACS (Recommended)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=PlayFaster&repository=very-dark-black-ha-theme&category=theme)
 
-Use the **shortcut badge** above, then click **Download** — or just …
-
-1. Open **Settings > Marketplace** in Home Assistant (or **HACS** on HA < 2026.11) and search for **Very Dark Black HA Theme**
-2. Click into _Very Dark Black HA Theme_ and then click **Download** (bottom right)
-3. Run the `frontend.reload_themes` action (Restart Home Assistant if `configuration.yaml` changes were made).
+- **Marketplace (Home Assistant 2026.11+):**
+  1. Open **Settings > Marketplace** (or use the **shortcut badge** above), search for **Very Dark Black HA Theme**, and click **Install** (then **Install** in the version dialog).
+  2. Themes reload automatically.
+- **HACS (Home Assistant before 2026.11):**
+  1. Open **HACS** (or use the **shortcut badge** above), search for **Very Dark Black HA Theme**, and click **Download**.
+  2. Run the `frontend.reload_themes` action.
 
 ### 💾 Manual Installation
 
@@ -151,13 +170,19 @@ Use the **shortcut badge** above, then click **Download** — or just …
 </summary><br>
 
 1. Under the Home Assistant `config` folder, create a new folder named `themes` (if it does not already exist).
-2. Download `very_dark_black_ha_theme.yaml` from the [latest release](https://github.com/PlayFaster/very-dark-black-ha-theme/releases) and copy it directly into that folder — not into a sub-folder.
-3. Run the `frontend.reload_themes` action (Restart Home Assistant if `configuration.yaml` changes were made).
+2. Download `very_dark_black_ha_theme.yaml` from the [latest release](https://github.com/PlayFaster/very-dark-black-ha-theme/releases) and copy it into that folder.
+3. Run the `frontend.reload_themes` action.
 
 ---
 
 </details>
 <br>
+
+<!-- ha-marketplace:exclude-end -->
+
+> [!TIP]
+>
+> **Theme not in the picker?** See [Theme does not appear in the picker](#theme-does-not-appear-in-the-picker).
 
 ### 🔄 Updating
 
@@ -169,23 +194,25 @@ Standard Marketplace / HACS Theme update behavior:
 &nbsp; &nbsp; ➕ &nbsp; &nbsp; Click to Expand for Details:
 </summary><br>
 
-- New releases show up in **Settings > Updates** / **Marketplace** (or **HACS** on HA < 2026.11) as normal. Update there, then run the `frontend.reload_themes` action.
+- **Marketplace (Home Assistant 2026.11+):** New releases appear under **Settings > Updates**; update there (themes reload automatically).
+- **HACS (Home Assistant < 2026.11):** New releases appear in **HACS**; update there, then run the `frontend.reload_themes` action.
 - For manual updates, follow the procedure from [Manual Installation](#-manual-installation) above, overwrite the existing theme file with the new one, then run the `frontend.reload_themes` action.
 
----
-
 </details>
-<br>
+
+---
 
 ## 🪄 Apply Theme
 
 ### Manual Control
 
-- **Change System Theme**: Go to your [Profile General](https://my.home-assistant.io/redirect/profile) tab (bottom left of screen) and change Theme under **_User preferences_**.
+- **Change System Theme**: Go to your [Profile General](https://my.home-assistant.io/redirect/profile) page (1, bottom left of screen) and choose a theme under **_Theme_** (2). On older Home Assistant versions, this setting is under **_User preferences_**.
+
+![Theme picker on the Home Assistant profile page](.github/images/vdbt_showcase_theme_picker.png)
 
 ### Via Automation
 
-- **Automated Changes**: Using the `frontend.set_theme` action and automations or scripts, you can change themes based on triggers and conditions. See the [Automations for Theme Changes](#-automations-for-theme-changes) section, and note the requirement that you keep **"Use default theme"** selected in the UI. This means that Manual and Automation control are mutually exclusive.
+- **Automated Changes**: Using the `frontend.set_theme` action and automations or scripts, you can change themes based on triggers and conditions. This only works while **"Use default theme"** is selected in your profile. See [Automations for Theme Changes](#-automations-for-theme-changes).
 
 ### Apply to Individual Dashboard Views or Sections
 
@@ -199,6 +226,8 @@ To apply a theme to a view or section, from any custom dashboard view click the 
 
 - **View**: Use the pencil icon for the specific view (**_second_** row) and you will find a Theme selector in the options.
 - **Section**: Use the **three dots** (⋮) at the top right of the specific Section, then **_Edit_** and you will find a Theme selector at the end of the options.
+
+---
 
 ## 💡 Automations for Theme Changes
 
@@ -214,10 +243,12 @@ You can use a Home Assistant automation to change the system theme at startup, o
 
 > [!IMPORTANT]
 >
-> In the [Profile General](https://my.home-assistant.io/redirect/profile) screen, you **must** keep **"Use default theme"** selected under _User preferences_ > _Theme settings_.
+> To let an automation change your theme, go to your [Profile General](https://my.home-assistant.io/redirect/profile) screen and set _Theme_ to **"Use default theme"**. On older Home Assistant versions, this setting is under _User preferences_.
 >
-> - Theme automating works by having the System Theme set to **"Use default theme"** and then using an Automation `action:` to _change_ the default theme.
-> - If you manually select a specific theme in your profile, the automation will not be able to override it.
+> - **Why this matters**: A theme you choose in your profile always takes priority, so an automation cannot change it.
+> - **Other users**: The automation changes the theme for everyone who has **"Use default theme"** selected. Each person needs this setting in their own profile.
+
+In the examples below, replace the theme names with your own choices. `Black with Cyan` stands for your normal theme.
 
 ### 🟠 Set Theme at Startup
 
@@ -251,7 +282,7 @@ mode: single
 
 <details>
 
-<summary> &nbsp; &nbsp; Example automation for a **startup indicator** that signals Home Assistant is initializing, then switches back to your normal theme after 2 minutes:<br>
+<summary> &nbsp; &nbsp; Example automation for a <b>startup indicator</b> that signals Home Assistant is initializing, then switches back to your normal theme after 2 minutes:<br>
 &nbsp; &nbsp; &nbsp; &nbsp; ➕ &nbsp; Click to Expand for Automation Detail:
 </summary><br>
 
@@ -285,7 +316,7 @@ mode: single
 
 <details>
 
-<summary> &nbsp; &nbsp; Example automation for a **visual alert** that switches to Red when a condition fires and restores your normal theme when it clears:<br>
+<summary> &nbsp; &nbsp; Example automation for a <b>visual alert</b> that switches to Red when a condition fires and restores your normal theme when it clears:<br>
 &nbsp; &nbsp; &nbsp; &nbsp; ➕ &nbsp; Click to Expand for Automation Detail:
 </summary><br>
 
@@ -327,21 +358,23 @@ actions:
 mode: single
 ```
 
-Replace `binary_sensor.your_alert_sensor` with any entity that signals your alert condition (motion sensor, smoke detector, door contact, etc.) and replace `Black with Cyan` in both automations with your preferred default theme.
-
----
+Replace `binary_sensor.your_alert_sensor` with any entity that signals your alert condition (motion sensor, smoke detector, door contact, etc.).
 
 </details>
+
+---
 
 ## 🔩 Under the Hood - Technical Architecture
 
 For technical details on the YAML standards, logic, and various display element tokens used in this theme, see the [Development Reference](docs/DEVELOPMENT.md). It covers the 2-section YAML anchor structure used to share tokens across accent variants without duplication, the full list of HA display element tokens targeted, card-mod CSS injection details, and guidance for adding new accent color variants.
 
+---
+
 ## ❓ FAQ & Troubleshooting
 
 ### 🔧 Installation & Setup
 
-#### **Theme fails to apply**
+#### **Theme does not appear in the picker**
 
 <details>
 
@@ -349,8 +382,16 @@ For technical details on the YAML standards, logic, and various display element 
 &nbsp; &nbsp; ➕ &nbsp; &nbsp; Click to Expand for Details:
 </summary><br>
 
-- Ensure that you have followed the [Installation](#-installation) instructions above.
-- If you had to add the `themes:` block to `configuration.yaml`, a full Home Assistant restart is required; `frontend.reload_themes` alone is not enough in that case.
+1. Run the `frontend.reload_themes` action, then refresh your browser.
+2. Check that `configuration.yaml` contains the block below. Home Assistant has included it in new installations since 2022.11. Older installations, or an edited file, may not have it.
+
+   ```yaml
+   frontend:
+     themes: !include_dir_merge_named themes
+   ```
+
+3. If you had to add the block, restart Home Assistant.
+4. If you installed manually, check that `very_dark_black_ha_theme.yaml` is in the `config/themes/` folder.
 
 ---
 
@@ -370,24 +411,6 @@ For technical details on the YAML standards, logic, and various display element 
 - To check or modify this for views or sections, see [Apply Theme](#-apply-theme) above.
 - If one element has a different (unexpected) theme, it may be a theme or color setting inside the individual card:
   - To check use the pencil icon (top right), then click into the specific card and look for theme and/or color options in the settings.
-
----
-
-</details>
-
-<br>
-
-#### **Theme does not appear in the picker after installation**
-
-<details>
-
-<summary>
-&nbsp; &nbsp; ➕ &nbsp; &nbsp; Click to Expand for Details:
-</summary><br>
-
-- Confirm that the `frontend.reload_themes` action has been run (or Home Assistant restarted) after installation.
-- If using manual installation, check that the YAML file is directly inside the `config/themes/` folder — not in a sub-folder.
-- If you had to add the `themes:` block to `configuration.yaml`, a full Home Assistant restart is required; `frontend.reload_themes` alone is not enough in that case.
 
 ---
 
@@ -425,11 +448,9 @@ For technical details on the YAML standards, logic, and various display element 
 - Home Assistant occasionally renames or adds CSS tokens when it updates its frontend components. If a UI element loses its styling after an HA update, it is likely a new or renamed token that the theme has not yet been updated to cover.
 - Check the [GitHub repository](https://github.com/PlayFaster/very-dark-black-ha-theme) for a recent release addressing the update, or open an issue there.
 
----
-
 </details>
 
-<br>
+---
 
 ## ❗ Known Limitations / ❔ What's Missing?
 
@@ -439,15 +460,14 @@ For technical details on the YAML standards, logic, and various display element 
 &nbsp; &nbsp; ➕ &nbsp; &nbsp; Click to Expand for Details:
 </summary><br>
 
-- **Color Picker**: The theme has eleven pre-defined accent colors available, but there is no option to select your own accent color to work with the theme. To my knowledge, this functionality is not available within the Home Assistant basic theme file, it would require an additional script or custom component, so it is not in scope for this project.
-- **Light Theme**: The theme works in "Light" mode, but still applies the Very Dark Black theme, a dark mode theme. This is deliberate, this is not a light mode theme.
-- **Base Themes in Picker**: The base (anchor) theme `Black with White` appears in the picker alongside the accent variants. This is a known limitation of the Home Assistant theme file structure: building accent variants from a shared base requires that base to be a named theme entry, which makes it selectable. There are no plans to change this behavior — "Fixing" this either results in log warnings/errors or a huge theme file that becomes difficult to maintain. `Black with White` is a fully functional minimalist dark theme and intentionally treated as a variant in its own right.
-
----
+- **Color Picker**: The theme has eleven pre-defined accent colors, and there is no option to select your own. Home Assistant's _Custom colors_ setting is not available with this theme, because the theme sets both colors.
+- **Light Theme**: The theme works in "Light" mode, but still applies the Very Dark Black theme, a dark mode theme. This is deliberate. This is not a light mode theme.
+- **Contrast on Some Items**: A few white icons and labels have less contrast than ideal, mainly in `Black with Silver` and `Black with White`. This is a deliberate decision. Home Assistant uses the same color settings in several places, and the fixes tested made other text or icons harder to read, or hid whether a device was on or off.
+- **Home Assistant's Own Colors**: Some colors show what a device is doing, so the theme leaves them alone. Examples are heating and cooling on a thermostat, and the yellow/amber icon of a switch that is on (red in `Black with Orange`).
 
 </details>
 
-<br>
+---
 
 ## ❌ Removal
 
@@ -461,25 +481,22 @@ To remove the theme from Home Assistant:
 
 First, set a different theme:
 
-- Go to your [Profile General](https://my.home-assistant.io/redirect/profile) tab (bottom left of screen) and change Theme under User preferences.
+- Go to your [Profile General](https://my.home-assistant.io/redirect/profile) page (bottom left of screen) and choose a different theme under **_Theme_**. On older Home Assistant versions, this setting is under **_User preferences_**.
 
-If you installed manually:
+Then remove the theme the same way you installed it:
 
-- Under the Home Assistant `config/themes` folder, delete the `very_dark_black_ha_theme.yaml` file.
-- Run the `frontend.reload_themes` action (or restart Home Assistant) to clear the theme from the picker
-
-If you installed via Marketplace or HACS:
-
-1. Go to **Settings > Marketplace** (or **HACS** on HA < 2026.11).
-2. Find **Very Dark Black HA Theme** and click into it.
-3. Click the **three dots** (⋮) at the top right and select **Remove**.
-4. Run the `frontend.reload_themes` action (or restart Home Assistant) to clear the theme from the picker.
-
----
+- **Marketplace (Home Assistant 2026.11+):**
+  1. Go to **Settings > Marketplace**, open **Very Dark Black HA Theme**, click the **three dots** (⋮) at the top right, and select **Uninstall**.
+- **HACS (Home Assistant < 2026.11):**
+  1. Go to **HACS**, open **Very Dark Black HA Theme**, click the **three dots** (⋮) at the top right, and select **Remove**.
+  2. Run the `frontend.reload_themes` action (or restart Home Assistant) to clear the theme from the picker.
+- **Manual installation:**
+  1. Under the Home Assistant `config/themes` folder, delete the `very_dark_black_ha_theme.yaml` file.
+  2. Run the `frontend.reload_themes` action (or restart Home Assistant) to clear the theme from the picker.
 
 </details>
 
-<br>
+---
 
 ## 📝 Maintenance Status
 
@@ -491,6 +508,8 @@ This is a **personal project**. Support and updates are provided on a **"best-ef
 - Two things can put it out of step: a passage this document missed during a revision, or a Home Assistant screen or setting that has been renamed or moved since it was written.
 - If you find either, please [open an issue](https://github.com/PlayFaster/very-dark-black-ha-theme/issues). It will be corrected.
 
+---
+
 ## 🤝 Contributors & Acknowledgements
 
 - 🙏 Inspired by these excellent themes - thank you!
@@ -499,6 +518,8 @@ This is a **personal project**. Support and updates are provided on a **"best-ef
 - 🙏 Made possible by @thomasloven and the [`card-mod`](https://github.com/thomasloven/lovelace-card-mod) contributors.
 
 - 🤖 This project was developed with the assistance of AI to ensure code quality and adherence to best practices.
+
+---
 
 ## 📄 License
 
@@ -509,3 +530,14 @@ This project is licensed under the terms of the MIT License. For more details, s
 ---
 
 💬 **Questions or Issues?** Visit the [GitHub repository](https://github.com/PlayFaster/very-dark-black-ha-theme).
+
+---
+
+## 🧩 Other Home Assistant Projects by PlayFaster
+
+| Project | Description |
+| :--- | :--- |
+| [Huawei Router 5G Monitor](https://github.com/PlayFaster/ha-huawei-router-5g-monitor) | 5G/LTE signal stats, data projections, connected clients, and SMS management |
+| [ZTE Router 5G Monitor](https://github.com/PlayFaster/ha-zte-router-5g-monitor) | 5G/LTE signal stats (RSRP, SINR, SNR), data projections, and SMS management for ZTE CPEs |
+| [WiFi SSID Monitor](https://github.com/PlayFaster/ha-wifi-ssid-monitor) | Nearby WiFi SSID scanner, rogue AP alerts, and smart-device setup AP detection |
+| [Very Dark Black HA Theme](https://github.com/PlayFaster/very-dark-black-ha-theme) | **[THIS REPO]** Pure-black / AMOLED dark mode theme with bold accent color variants |

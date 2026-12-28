@@ -2,11 +2,47 @@
 
 All notable changes to this project will be documented in this file.
 
+⭐ **Enjoying the Very Dark Black Theme?** A star on [GitHub](https://github.com/PlayFaster/very-dark-black-ha-theme) is a simple way to say thanks, and it helps other Home Assistant users find it.
+
+## [1.4.3] - 2026-12-28 - Release: Contrast Fixes, Surface Outlines, and Refreshed README
+
+### Summary
+
+- **Easier-to-Read Text and Icons**: Fixes the missing main color on **Black with White**, and faint text on badges, buttons and chat bubbles in the two monochrome variants. Selected list rows and unlocked lock icons are clearer in all variants.
+- **Clearer Edges**: Adds thin gray outlines to dialogs, drawers and tooltips, softens input underlines, and adds two colors for Home Assistant `2027.1`.
+- **README**: Shorter install steps, separate removal instructions and new screenshots.
+
+### Fixed
+
+- **Black with White main color** *(refines Black with White, introduced in 1.3.8)*: `Black with White` now has its own main color, a soft gray. Twelve theme settings that depend on it had no value before (`primary-color: "#aaaaaa"`, `accent-color: "#e0e0e0"`).
+- **Text and icons on light-accent fills**: Switches foreground text on the sidebar Settings badge and filled buttons to black when the background is light (`Black with White` and `Black with Silver`), leaving the other nine variants white (`text-accent-color`, `ha-color-on-primary-loud`).
+- **Assist chat bubble readability**: Sets the user message bubble to `#444444` on `Black with Silver`, where white text on light gray had a contrast of 1.3:1. `Black with White` uses the same color to suit its new main color (`chat-background-color-user`).
+- **Selected list row contrast**: Darkens the active row fill in dialogs and the automation editor "By type" list so text meets at least 4.7:1 contrast across all 11 variants (`ha-color-fill-primary-normal-active`).
+- **Unlocked lock icon contrast** *(refines Lock entity colors, introduced in 1.4.0)*: Adjusts the unlocked, locking, unlocking, and open lock states from `#a8a8a8` to `#949494` so the white More Info icon meets 3:1 contrast (`state-lock-unlocked-color`).
+
+### Added
+
+- **Dialog, drawer, and tooltip outlines**: Adds a 1px `#333333` outline so floating surfaces stand out clearly against pure black. Toasts, pop-up panels, floating buttons and the energy date bar gain the same outline (`ha-tooltip-box-shadow`, `dialog-box-shadow`, `ha-box-shadow-l`).
+- **Softer idle input edges**: Replaces near-white idle input, picker, and textarea underlines with `#444444` to match checkboxes and radio buttons (`ha-color-border-neutral-loud`).
+- **Home Assistant `2027.1` colors**: Sets the energy heat source to pink (`energy-heat-color: "#ec4899"`) and sets the active resize handle explicitly to the variant accent (`ha-resize-handle-active-color`).
+
+### Changed
+
+- **Installation and removal steps**: Moves the `configuration.yaml` check and the restart note into the FAQ, and separates removal instructions for Marketplace, HACS and manual installs. The install steps are hidden on the Marketplace page, which has its own install button (`ha-marketplace:exclude`).
+- **README content**: Adds a **Contrast and Readability** section, shortens the compatibility section, and explains that automated theme changes need "Use default theme" in each user's profile. The monochrome variants are now labeled `Silver (Monochrome, brighter)` and `White (Monochrome, softer)`.
+- **Screenshots & social preview**: Replaces README preview images and the social preview with reproducible captures from a dedicated Showcase dashboard.
+
+### Under the hood
+
+- **Automated theme validation**: Expanded the test dashboard to cover every tile control category and added a separate Showcase dashboard; `check_theme_ui` passed `55` pages with `0` issues on both Home Assistant `2026.12.3` and the `2027.1` development build.
+- **Dead selector cleanup**: Removed the unused `:host(custom-button-card) ha-card` rule from `card-mod-card` (no visual change; `button-card` keeps its black background and border).
+- **HA `2026.12` compatibility**: Audited `2026.12` frontend changes (`mwc-list` removal); no theme token changes were required.
+
 ## [1.4.2] - 2026-11-14 - Release: Unknown Picker Contrast Fix and Marketplace Docs
 
 ### Summary
 
-- **Fix missing dropdown visibility**: Fixes dropdowns and action pickers (such as a renamed or deleted automation action) that previously showed light grey text on a near-white background.
+- **Unknown picker contrast**: Fixes dropdowns and action pickers (such as a renamed or deleted automation action) that previously showed light grey text on a near-white background.
 - **Marketplace and HACS**: Updates the README for Home Assistant `2026.11` Marketplace (retaining HACS instructions for older versions) and refreshes the theme-picker screenshots for the redesigned Profile page.
 
 ### Fixed
@@ -20,7 +56,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - **Marketplace installation & alert example**: Updated `README.md` to lead with **Settings > Marketplace** on Home Assistant `2026.11+` while keeping HACS instructions for `< 2026.11`, and added `from: "off"` / `from: "on"` state guards to the `Visual Alert - Theme` automation example.
-- **Theme-picker screenshots**: Updated the Blue, Green, and Violet selection previews to show the new theme picker on the redesigned Home Assistant Profile page.
+- **Theme-picker screenshots**: Updated the Green and Violet selection previews to show the new theme picker on the redesigned Home Assistant Profile page.
 
 ## [1.4.1] - 2026-08-02 - Visible Controls on the No-Accent Theme
 
@@ -296,6 +332,7 @@ Entry structure — headers, titles, category headings and the split between thi
 ---
 
 - [Changelog](#changelog)
+  - [\[1.4.3\] - 2026-12-28 - Release: Contrast Fixes, Surface Outlines, and Refreshed README](#143---2026-12-28---release-contrast-fixes-surface-outlines-and-refreshed-readme)
   - [\[1.4.2\] - 2026-11-14 - Release: Unknown Picker Contrast Fix and Marketplace Docs](#142---2026-11-14---release-unknown-picker-contrast-fix-and-marketplace-docs)
   - [\[1.4.1\] - 2026-08-02 - Visible Controls on the No-Accent Theme](#141---2026-08-02---visible-controls-on-the-no-accent-theme)
   - [\[1.4.0\] - 2026-07-04 - Release - Eleven Theme Variants; Violet and Pink Renamed](#140---2026-07-04---release---eleven-theme-variants-violet-and-pink-renamed)

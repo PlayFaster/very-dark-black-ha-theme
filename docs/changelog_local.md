@@ -13,10 +13,34 @@ All changes to this project will be documented in this file. This is the detaile
 > 3. **Voice & Register**: Direct, objective systems engineering prose (US spelling).
 > 4. **Granular Bumps Invariance**: Dependency updates must use individual bullets (`- **Validate Bump**: Update <pkg> from <v1> to <v2>`). Never collapse or summarize multiple bumps into one prose sentence.
 > 5. **Standard Headings Only (`CF-201`)**: Open with `### Summary`, then use only: Added, Changed, Fixed, Removed, Security, Deprecated, Bumps, Tests, Verified, Notes, Documentation, Deferred, Declined, Known, Records. Never invent synonyms.
+> 6. **Problem-First Summary (`CF-203`)**: The `### Summary` opens with what was wrong or missing and why the change was made, then what changed. A bump-only entry or a release entry (`Release:` or `Release -` in its title) is excepted.
 
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3\] - 2026-12-28 - Release: Contrast Fixes, Surface Outlines, and Refreshed README](#143---2026-12-28---release-contrast-fixes-surface-outlines-and-refreshed-readme)
+  - [\[1.4.3-dev22\] - 2026-12-28 - Release Preparation: Theme File Header, CI Pin and Documentation](#143-dev22---2026-12-28---release-preparation-theme-file-header-ci-pin-and-documentation)
+  - [\[1.4.3-dev21\] - 2026-12-27 - README: Shorter Installation Steps and Review Corrections](#143-dev21---2026-12-27---readme-shorter-installation-steps-and-review-corrections)
+  - [\[1.4.3-dev20\] - 2026-12-27 - Screenshots: Social Preview Created by the Script](#143-dev20---2026-12-27---screenshots-social-preview-created-by-the-script)
+  - [\[1.4.3-dev19\] - 2026-12-27 - Devcontainer: Showcase Dashboard and Wider Test Coverage](#143-dev19---2026-12-27---devcontainer-showcase-dashboard-and-wider-test-coverage)
+  - [\[1.4.3-dev18\] - 2026-12-26 - Changelog: Seven Version Bumps Recorded](#143-dev18---2026-12-26---changelog-seven-version-bumps-recorded)
+  - [\[1.4.3-dev17\] - 2026-12-25 - Theme Rule: Category B Tokens Added Only When the Main Color Is Wrong](#143-dev17---2026-12-25---theme-rule-category-b-tokens-added-only-when-the-main-color-is-wrong)
+  - [\[1.4.3-dev16\] - 2026-12-24 - Theme Colors: Readable Selected Rows and Unlocked Lock Icon](#143-dev16---2026-12-24---theme-colors-readable-selected-rows-and-unlocked-lock-icon)
+  - [\[1.4.3-dev15\] - 2026-12-24 - Theme Colors: Readable Assist Chat on Black with Silver](#143-dev15---2026-12-24---theme-colors-readable-assist-chat-on-black-with-silver)
+  - [\[1.4.3-dev14\] - 2026-12-24 - Card Styling and README: Dead button-card Selector Removed, Install Steps Hidden on the Marketplace Page](#143-dev14---2026-12-24---card-styling-and-readme-dead-button-card-selector-removed-install-steps-hidden-on-the-marketplace-page)
+  - [\[1.4.3-dev13\] - 2026-12-23 - Theme Tokens and Release Workflow: Surface Outlines, Gray Input Edges, 2027.1 Colors and No Release Asset](#143-dev13---2026-12-23---theme-tokens-and-release-workflow-surface-outlines-gray-input-edges-20271-colors-and-no-release-asset)
+  - [\[1.4.3-dev12\] - 2026-12-23 - Theme Colors: Black with White Main Color and Readable Text on Light Accents](#143-dev12---2026-12-23---theme-colors-black-with-white-main-color-and-readable-text-on-light-accents)
+  - [\[1.4.3-dev11\] - 2026-12-23 - Release Workflow: Theme YAML Attached to Each Release](#143-dev11---2026-12-23---release-workflow-theme-yaml-attached-to-each-release)
+  - [\[1.4.3-dev10\] - 2026-12-23 - Black with White Reference: Limits, Rejected Fixes and Change Rules](#143-dev10---2026-12-23---black-with-white-reference-limits-rejected-fixes-and-change-rules)
+  - [\[1.4.3-dev9\] - 2026-12-22 - Test Dashboard, Tooling \& Docs: View 6 Verification, Token Tasks, Bumps, and README Star Callout](#143-dev9---2026-12-22---test-dashboard-tooling--docs-view-6-verification-token-tasks-bumps-and-readme-star-callout)
+  - [\[1.4.3-dev8\] - 2026-12-19 - Test Dashboard \& Devcontainer Setup: Area/Calendar Cards, Marketplace Parity, and Resource Cleanup](#143-dev8---2026-12-19---test-dashboard--devcontainer-setup-areacalendar-cards-marketplace-parity-and-resource-cleanup)
+  - [\[1.4.3-dev7\] - 2026-12-18 - Review and Triage Process: Maintenance Session Reference Document](#143-dev7---2026-12-18---review-and-triage-process-maintenance-session-reference-document)
+  - [\[1.4.3-dev6\] - 2026-12-18 - Reference Sources \& Docs: HA LCARS Added to Theme Review Tracker and DEVELOPMENT.md Synced](#143-dev6---2026-12-18---reference-sources--docs-ha-lcars-added-to-theme-review-tracker-and-developmentmd-synced)
+  - [\[1.4.3-dev5\] - 2026-12-18 - Test Fixtures \& Dashboard: Energy Sensors, Price Helpers, and Expanded Card Coverage](#143-dev5---2026-12-18---test-fixtures--dashboard-energy-sensors-price-helpers-and-expanded-card-coverage)
+  - [\[1.4.3-dev4\] - 2026-12-18 - Test Dashboard \& Devcontainer Validation: View 6 Custom Cards, Synced Theme Checks, and Follow-Up Task](#143-dev4---2026-12-18---test-dashboard--devcontainer-validation-view-6-custom-cards-synced-theme-checks-and-follow-up-task)
+  - [\[1.4.3-dev3\] - 2026-12-16 - Test Fixture \& Devcontainer Tooling: Weather Template Keys, Config Cleanup, and Ruff Skip Stubs](#143-dev3---2026-12-16---test-fixture--devcontainer-tooling-weather-template-keys-config-cleanup-and-ruff-skip-stubs)
+  - [\[1.4.3-dev2\] - 2026-12-16 - Compatibility, Docs \& Tooling: HA 2026.12 Audit, README Updates, and Shared Validation Sync](#143-dev2---2026-12-16---compatibility-docs--tooling-ha-202612-audit-readme-updates-and-shared-validation-sync)
+  - [\[1.4.3-dev1\] - 2026-11-14 - Docs \& Changelogs: Line Citations, Orange Override Note, and Screenshot Scope Aligned](#143-dev1---2026-11-14---docs--changelogs-line-citations-orange-override-note-and-screenshot-scope-aligned)
   - [\[1.4.2\] - 2026-11-14 - Release: Unknown Picker Contrast Fix and Marketplace Docs](#142---2026-11-14---release-unknown-picker-contrast-fix-and-marketplace-docs)
   - [\[1.4.2-dev12\] - 2026-11-14 - Docs, Screenshots \& Test Fixture: README Fixes, Profile Picker Screenshots, and Broken-State Checker](#142-dev12---2026-11-14---docs-screenshots--test-fixture-readme-fixes-profile-picker-screenshots-and-broken-state-checker)
   - [\[1.4.2-dev11\] - 2026-11-14 - Theme \& Test Dashboard: Quiet Status Fills and Broken View Added](#142-dev11---2026-11-14---theme--test-dashboard-quiet-status-fills-and-broken-view-added)
@@ -90,11 +114,581 @@ All changes to this project will be documented in this file. This is the detaile
 
 ---
 
+## [1.4.3] - 2026-12-28 - Release: Contrast Fixes, Surface Outlines, and Refreshed README
+
+### Summary
+
+- **Easier-to-Read Text and Icons**: Fixes the missing main color on **Black with White**, and faint text on badges, buttons and chat bubbles in the two monochrome variants. Selected list rows and unlocked lock icons are clearer in all variants.
+- **Clearer Edges**: Adds thin gray outlines to dialogs, drawers and tooltips, softens input underlines, and adds two colors for Home Assistant `2027.1`.
+- **README**: Shorter install steps, separate removal instructions and new screenshots.
+
+### Fixed
+
+- **Black with White main color** *(refines Black with White, introduced in 1.3.8)*: `Black with White` now has its own main color, a soft gray. Twelve theme settings that depend on it had no value before (`primary-color: "#aaaaaa"`, `accent-color: "#e0e0e0"`).
+- **Text and icons on light-accent fills**: Switches foreground text on the sidebar Settings badge and filled buttons to black when the background is light (`Black with White` and `Black with Silver`), leaving the other nine variants white (`text-accent-color`, `ha-color-on-primary-loud`).
+- **Assist chat bubble readability**: Sets the user message bubble to `#444444` on `Black with Silver`, where white text on light gray had a contrast of 1.3:1. `Black with White` uses the same color to suit its new main color (`chat-background-color-user`).
+- **Selected list row contrast**: Darkens the active row fill in dialogs and the automation editor "By type" list so text meets at least 4.7:1 contrast across all 11 variants (`ha-color-fill-primary-normal-active`).
+- **Unlocked lock icon contrast** *(refines Lock entity colors, introduced in 1.4.0)*: Adjusts the unlocked, locking, unlocking, and open lock states from `#a8a8a8` to `#949494` so the white More Info icon meets 3:1 contrast (`state-lock-unlocked-color`).
+
+### Added
+
+- **Dialog, drawer, and tooltip outlines**: Adds a 1px `#333333` outline so floating surfaces stand out clearly against pure black. Toasts, pop-up panels, floating buttons and the energy date bar gain the same outline (`ha-tooltip-box-shadow`, `dialog-box-shadow`, `ha-box-shadow-l`).
+- **Softer idle input edges**: Replaces near-white idle input, picker, and textarea underlines with `#444444` to match checkboxes and radio buttons (`ha-color-border-neutral-loud`).
+- **Home Assistant `2027.1` colors**: Sets the energy heat source to pink (`energy-heat-color: "#ec4899"`) and sets the active resize handle explicitly to the variant accent (`ha-resize-handle-active-color`).
+
+### Changed
+
+- **Installation and removal steps**: Moves the `configuration.yaml` check and the restart note into the FAQ, and separates removal instructions for Marketplace, HACS and manual installs. The install steps are hidden on the Marketplace page, which has its own install button (`ha-marketplace:exclude`).
+- **README content**: Adds a **Contrast and Readability** section, shortens the compatibility section, and explains that automated theme changes need "Use default theme" in each user's profile. The monochrome variants are now labeled `Silver (Monochrome, brighter)` and `White (Monochrome, softer)`.
+- **Screenshots & social preview**: Replaces README preview images and the social preview with reproducible captures from a dedicated Showcase dashboard.
+
+### Under the hood
+
+- **Automated theme validation**: Expanded the test dashboard to cover every tile control category and added a separate Showcase dashboard; `check_theme_ui` passed `55` pages with `0` issues on both Home Assistant `2026.12.3` and the `2027.1` development build.
+- **Dead selector cleanup**: Removed the unused `:host(custom-button-card) ha-card` rule from `card-mod-card` (no visual change; `button-card` keeps its black background and border).
+- **HA `2026.12` compatibility**: Audited `2026.12` frontend changes (`mwc-list` removal); no theme token changes were required.
+
+## [1.4.3-dev22] - 2026-12-28 - Release Preparation: Theme File Header, CI Pin and Documentation
+
+### Summary
+
+The theme file header named the wrong Home Assistant versions, and several documents still described the theme as it was before `1.4.3`. The header and the documents are corrected, and the public release entry is written. No theme setting changed.
+
+### Changed
+
+- **Theme file header (`themes/very_dark_black_ha_theme.yaml`)**: The supported Home Assistant versions are now "2022.11 and later", the same as `README.md` and `hacs.json`. The date is updated from 2026-07-04. Only comments changed, so the theme values are the same.
+- **CI Bump**: Update `PlayFaster/.github` from `v2.0.24` to `v2.0.25` in `.github/workflows/validate.yaml`, committed with `[1.4.3-dev19]`.
+
+### Documentation
+
+- **Public changelog (`CHANGELOG.md`)**: Added the `[1.4.3]` release entry.
+- **Capabilities (`docs/CAPABILITIES.md`)**: Updated to `1.4.3`. `button-card` is removed from the transparent cards, and the number of quoted color values is corrected from 20 to 39.
+- **Agent instructions (`AGENTS.md`)**: A theme chosen in a profile applies to the user on all of their devices since Home Assistant 2026.2, not to one device. Added the three `Theme: Token` tasks and the 2027.1 colors, and updated the last verified versions.
+- **Development reference (`docs/DEVELOPMENT.md` 1.13.0)**: Icon colors are defined once in the shared block. The text advised defining them in each variant, which logs duplicate key warnings. Added the glance card to the transparent cards and corrected the link to the emoji table.
+- **Compatibility ledger (`docs/ha_compatibility.md` 1.2.1)**: Updated the YAML line references.
+- **Project structure (`.notes/proj_structure.md` 1.0.12)**: Added the Showcase files and three notes, and corrected the main color of `Black with White` and the line-length rule.
+- **Internal notes (`.notes/`)**: `theme_setting_options.md` and `theme_loading.md` separate a theme switch, which takes effect at once, from an edit of the stored default theme file, which needs a restart. The completed `v1.4.3` build order is removed from `todo.md`.
+
+---
+
+## [1.4.3-dev21] - 2026-12-27 - README: Shorter Installation Steps and Review Corrections
+
+### Summary
+
+The install steps asked every reader to check `configuration.yaml` for the `frontend: themes:` block and to restart Home Assistant. New installations have contained the block since Home Assistant 2022.11, the minimum version of the theme. Both instructions are now in one FAQ entry.
+
+### Documentation
+
+- **Installation (`README.md`)**: The block, the restart and the sub-folder warning are removed from the install steps. The first step is the optional `card-mod`, and a tip after the steps links to the FAQ entry.
+- **FAQ (`README.md`)**: "Theme does not appear in the picker" is the first entry and holds the reload, the block, the restart and the file location. "Theme fails to apply" is removed, because it repeated the same advice.
+- **Automated switching (`README.md`)**: The setup text explains that a theme chosen in a profile takes priority, and that each user needs "Use default theme" selected.
+- **Profile page (`README.md`)**: The automation setup and Removal sections name the "Theme" setting, and "User preferences" for older Home Assistant versions.
+- **Removal (`README.md`)**: Marketplace, HACS and manual removal are three separate entries.
+- **Compatibility (`README.md`)**: A short statement of the Home Assistant and browser versions replaces the list of additions per version. The additions are recorded in `docs/CAPABILITIES.md` Section 3.1.
+- **Automation examples (`README.md`)**: The advice to replace the theme names is above the examples, and bold text in two summaries is shown as bold.
+- **Known limitations (`README.md`)**: The Color Picker entry states that the "Custom colors" setting is not available, because the theme sets both colors. "Base Themes in Picker" is removed, because `Black with White` is a full variant. New entries cover the state colors left at the Home Assistant default and the accepted contrast limits.
+- **Wording and layout (`README.md`)**: "Accent colors" replaces "primary colors", links to the automation section use its title, Violet is no longer described as subtle, and a line separates all main sections.
+- **Project list (`README.md`)**: UniFi Network Monitor is removed.
+- **Theme loading (`docs/DEVELOPMENT.md` Section 2, `.notes/info/theme_loading.md`)**: Record how theme files are loaded, what `frontend.reload_themes` reads, the related Home Assistant pull requests, the tests and the instructions of 19 other themes.
+- **README decisions (`AGENTS.md`)**: The block and the restart belong in the FAQ only.
+
+---
+
+## [1.4.3-dev20] - 2026-12-27 - Screenshots: Social Preview Created by the Script
+
+### Summary
+
+The social preview image was put together outside the screenshot script, so it could not be made again after a change to the theme. The script now creates it with the other images.
+
+### Documentation
+
+- **Screenshots (`docs/DEVELOPMENT.md` Section 7)**: The script saves seven images. The new image `social` is `vdbt_social_preview.png`, which is copied by hand like the others and also uploaded in the GitHub settings. The script change is in `dev-workbench` v394.
+
+### Verified
+
+- **Screenshot script**: A full run gives the same seven images as `.github/images/`, apart from the times on the graphs.
+
+---
+
+## [1.4.3-dev19] - 2026-12-27 - Devcontainer: Showcase Dashboard and Wider Test Coverage
+
+### Summary
+
+The README screenshots showed no complete dashboard, and there was no way to take the same picture again on a later version. A separate Showcase dashboard with its own demo devices is now the source of the screenshots. A comparison with Home Assistant's own list of cards also showed that the test dashboard used 4 of 53 tile controls, and that its brightness sliders never appeared because the test light cannot be dimmed. The test dashboard now has one example of each kind of control. The README uses the new images. The theme values are not changed.
+
+### Added
+
+- **Showcase dashboard (`.ha/ui-showcase.yaml`)**: Three views: a dashboard with four accents, a grid of all accents, and a dashboard in the selected accent with a list of switches. No view uses the large thermostat dial, because its heating color does not follow the accent. It is separate from `.ha/ui-theme-test.yaml`, so a change to a screenshot does not remove a test.
+- **Showcase devices (`.ha/showcase_package.yaml`)**: 25 entities with fixed values, so a difference between two sets of screenshots comes from the theme or from Home Assistant. Each entity ID starts with `vdbt_showcase_`.
+- **Tile controls (`.ha/ui-theme-test.yaml`, View 2)**: Tiles in the accent color with light color, selector, toggle, fan speed, media, lock, timer, graph, gauge and forecast controls. Two controls and one badge are new in Home Assistant 2027.1 and show an error on older releases.
+- **Everyday cards (`.ha/ui-theme-test.yaml`, Views 2 and 6)**: Light, humidifier, statistic, clock, date, shortcut, distribution, toggle group and picture elements cards, a shortcut badge and a heading button.
+- **Test devices (`.ha/mock_package.yaml`)**: A color light, a fan with speeds, a humidifier, a weather entity with a forecast, and a gas and a water device for the Energy pages.
+
+### Fixed
+
+- **Brightness sliders (`.ha/ui-theme-test.yaml`)**: The three "Light + Brightness" tiles use the new color light, so the slider appears and is tested.
+
+### Documentation
+
+- **README (`README.md`, `.github/images/`)**: A dashboard in one accent is shown near the top, followed by mixed accents, all accents, phones and Settings under Screenshots, and the theme picker under Apply Theme. A new "Contrast and Readability" section states the approach and asks for reports of hard-to-read items.
+- **Social preview (`.github/images/vdbt_social_preview.png`)**: Shows three phones in three accents with different cards, and names the Marketplace instead of HACS.
+- **Validation guide (`.notes/info/theme_validation.md`)**: Describes every script, task, report and prompt that validates the theme, what each does not cover, and how to add a card, device or page.
+- **Setup (`docs/DEVELOPMENT.md` Section 7)**: Lists the `configuration.yaml` lines for the Showcase, how to take the screenshots, and the Energy devices.
+- **State colors (`docs/DEVELOPMENT.md` Section 3)**: Thermostat modes and the icon of an active switch keep the Home Assistant colors. The thermostat decision was reviewed and confirmed.
+- **Accepted limit (`docs/DEVELOPMENT.md` Section 3, `docs/black_with_white.md` Section 5)**: The icon or text on the active part of a toggle or selector is faint in `Black with White` and `Black with Silver`, because Home Assistant draws it in fixed white. It has the same cause as the accepted padlock icon.
+
+### Verified
+
+- **Theme UI check**: Passed on Home Assistant 2026.12.3 and on the 2027.1 development version, with 55 pages and 0 issues on each. The checker changes are in `dev-workbench` v394.
+
+---
+
+## [1.4.3-dev18] - 2026-12-26 - Changelog: Seven Version Bumps Recorded
+
+### Summary
+
+Seven version bumps were committed with `[1.4.3-dev4]`, `[1.4.3-dev14]` and `[1.4.3-dev17]`, but no entry recorded them. A maintainer could not tell from this file when a tool version changed. The bumps are listed here, each with the version it was committed with, and the earlier entries stay as written.
+
+### Bumps
+
+- **Validate Bump**: Update `hypothesis` from `6.175.0` to `6.177.1` (`.validate/version_matrix.json`), committed with `[1.4.3-dev4]`.
+- **Validate Bump**: Update `mypy` from `2.4.1` to `2.5.0` (`.validate/version_matrix.json`), committed with `[1.4.3-dev4]`.
+- **Validate Bump**: Update `ruff` from `0.17.6` to `0.17.7` (`.validate/version_matrix.json`, `.validate/pyproject_common.toml` `required-version`), committed with `[1.4.3-dev4]`.
+- **CI Bump**: Update `PlayFaster/.github` from `v2.0.22` to `v2.0.24` in `.github/workflows/validate.yaml`, committed with `[1.4.3-dev14]`.
+- **Validate Bump**: Update `hypothesis` from `6.177.3` to `6.177.5` (`.validate/version_matrix.json`), committed with `[1.4.3-dev14]`.
+- **Validate Bump**: Update `hypothesis` from `6.177.5` to `6.179.0` (`.validate/version_matrix.json`), committed with `[1.4.3-dev17]`.
+- **Validate Bump**: Update `ruff` from `0.17.7` to `0.17.8` (`.validate/version_matrix.json`, `.validate/pyproject_common.toml` `required-version`), committed with `[1.4.3-dev17]`.
+
+---
+
+## [1.4.3-dev17] - 2026-12-25 - Theme Rule: Category B Tokens Added Only When the Main Color Is Wrong
+
+### Summary
+
+The theme rule said to add every token that defaults to the main color, and `Theme: Token Drift` failed on 12 of them although each item already showed the right color. The rule now adds such a token only when the main color is wrong for the item. The theme checks in `dev-workbench` v386 follow the same rule. No theme setting changed.
+
+### Changed
+
+- **Category B rule (`AGENTS.md`, `docs/DEVELOPMENT.md` section 5)**: A token that defaults to `var(--primary-color)` is added only when the main color is wrong for that item.
+- **Saved results**: `Theme: UI Check` and `Theme: Token Preview Check` fail when a theme value changed after the saved run. A changed comment does not expire a result. `.vscode/tasks.json` passes the theme file to both checks.
+
+### Documentation
+
+- **Accepted limits (`docs/black_with_white.md` section 5)**: White text and icons on the main color of Cyan, Green and Orange are recorded as accepted. The section names the constant that the UI check reads.
+
+---
+
+## [1.4.3-dev16] - 2026-12-24 - Theme Colors: Readable Selected Rows and Unlocked Lock Icon
+
+### Summary
+
+The text of a selected list row had a contrast of 2.4:1 to 3.7:1, and the white icon of an unlocked lock in More Info had 2.4:1. Both now reach the minimum for their type on all eleven variants: 4.5:1 for text and 3:1 for icons. Three other low-contrast items have no fix without a side effect and are recorded as known issues.
+
+### Fixed
+
+- **Selected list row**: `ha-color-fill-primary-normal-active` changes from `var(--ha-color-primary-30)` to `hsl(from var(--primary-color, #aaaaaa) h s calc(l * 0.45))`. This is the background of the selected row in the Add Integration dialog and in the "By type" list of the automation editor. The text has a contrast of 4.70:1 to 6.22:1.
+- **Unlocked lock icon**: `state-lock-unlocked-color` changes from `var(--secondary-text-color)` (`#a8a8a8`) to `#949494`. The locking, unlocking and open colors read `var(--state-lock-unlocked-color)`. The white icon has a contrast of 3.03:1 in the four states.
+
+### Documentation
+
+- **`docs/DEVELOPMENT.md` 1.9.0**: Section 3 has the rule for text and icons on a fill, and the list of known issues that will not be fixed.
+- **`docs/black_with_white.md` 1.3.0**: Sections 5 and 7 record the toggle helper and locked lock icons.
+- **`docs/CAPABILITIES.md`**: Section 3.2 records both colors.
+
+### Verified
+
+- **Installed theme, Home Assistant `2026.12.3`**: The selected row "All brands" and the four lock states were measured on all eleven variants after a theme reload. The reload logs no warning.
+- **Installed theme, all pages**: Text, icon and border contrast on the same 49 pages, two widths and eleven variants, before and after the change. No new low-contrast item comes from the theme.
+- **UI check**: `0` issues on Home Assistant `2026.12.3`. It was not run again on the `2027.1` development version.
+- **`Validate All`**: Passes except `Theme: Token Drift` and `Theme: Token Preview Check`. Both also failed before this change, and the queued theme validation task corrects them.
+- **Page comparison before the change**: 49 pages at 1440 and 390 pixels wide, on all eleven variants, with the candidate values applied in the browser only. The lock candidate was `#767676`. The lock tile on the test dashboard was the only element that changed. The final `#949494` was then measured in the lock dialog and on that tile.
+- **Lock tile icon**: 6.92:1 on black. It was 8.83:1.
+- **Pressed button with a tinted fill**: Uses the selected-row color and is darker than before while pressed. It stays different from the hover color.
+- **Automation editor, "By target" list**: The selected row uses another color and is unchanged.
+- **Home Assistant `2027.1` development version**: Compared in source only. The selected-row and neutral fill tokens have the same uses as in `2026.12.3`, apart from one renamed selector. The lock colors were not compared.
+
+### Declined
+
+- **Selected row at 50% of the main color lightness**: The text reaches 4.11:1 on the lowest variant, below 4.5:1.
+- **Selected row at 40%**: Identical to the hover color, so a pressed button shows no change.
+- **Unlocked lock at `#767676`**: 4.54:1 for the icon, but the lock tile icon on dashboards drops to 4.6:1.
+
+### Known
+
+- **"Disabled" label in the automation editor**: White on `#dadada`, 1.4:1, on all eleven variants. The label background is `ha-color-fill-neutral-loud-resting`, which Home Assistant also uses for icons on the integration pages. `#767676` gives the label 4.54:1 and dims the icons from 15.0:1 to 4.6:1. `#949494` gives the label 3.03:1, below the minimum for text. The text color, `ha-color-on-neutral-loud`, is also the text color of toast messages on a dark background. Not fixed.
+- **Power icon of an active toggle helper in More Info**: White on `#e0e0e0`, 1.32:1, on `Black with Silver`. Home Assistant draws the icon in fixed `#fff`. With `state-active-color` at `#8a8a8a` the icon reaches 3.45:1, and active icons drop from `#e0e0e0` to a gray close to the inactive `#9e9e9e`. `Black with White` has 1.63:1 on Home Assistant's amber, the same as the default theme. Not fixed.
+- **Padlock icon of a locked lock in More Info**: White on the main color, 1.32:1 on `Black with Silver` and 2.32:1 on `Black with White`. The lightest gray that gives the icon 3:1 is `#949494`, the color of an unlocked lock. This follows from the color values and was not tried in the browser. Not fixed.
+
+## [1.4.3-dev15] - 2026-12-24 - Theme Colors: Readable Assist Chat on Black with Silver
+
+### Summary
+
+On `Black with Silver`, the user's own messages in the Assist chat were white text on `#e0e0e0`, with a contrast of 1.3:1. The chat bubble is now `#444444`, as on `Black with White`. The other variants are unchanged.
+
+### Fixed
+
+- **`Black with Silver` chat bubble**: Added `chat-background-color-user: "#444444"`.
+
+### Documentation
+
+- **`docs/black_with_white.md` 1.2.0**: Records the setting on `Black with Silver`.
+- **`docs/CAPABILITIES.md`**: YAML line reference updated.
+
+### Verified
+
+- **Chat bubble, Home Assistant `2026.12.3`**: White text on `rgb(68, 68, 68)` on `Black with Silver`, with a contrast of 9.7:1. It was 1.3:1. The other ten variants measure the same as before. The themes reload without a warning.
+
+## [1.4.3-dev14] - 2026-12-24 - Card Styling and README: Dead button-card Selector Removed, Install Steps Hidden on the Marketplace Page
+
+### Summary
+
+The card-mod rule for transparent cards named `custom-button-card`, an element that does not exist, and the theme documents and the UI check described button cards as transparent. The selector is removed. Button cards keep their black background and border, so nothing changes on screen.
+
+The Marketplace page of the theme repeated the installation steps below its own install button. Those README sections are now marked as hidden there. GitHub still shows them.
+
+### Changed
+
+- **`README.md` installation sections**: `ha-marketplace:exclude` markers around the Marketplace / HACS and Manual Installation subsections. Home Assistant 2026.12 and later hides the marked text on the Marketplace page. Prerequisites and Updating stay visible.
+
+### Fixed
+
+- **README link check (`.validate/.mlc_config.json`)**: Synced from `dev-workbench` `v383`. Status 429 (too many requests) counts as a working link. The `v1.4.3-dev13` run on GitHub failed because `github.com` answered the Last Commit badge link with 429.
+
+### Removed
+
+- **`:host(custom-button-card) ha-card` (Section 20, `card-mod-card`)**: The card registers as `button-card`, so the selector matched nothing. It is not corrected, because a matching selector would remove the border and any background image set by the user.
+
+### Documentation
+
+- **`README.md`**: The custom card use case names the cards with a transparent background: Mushroom title and chips cards, and Bubble cards.
+- **`AGENTS.md`**: `custom-button-card` removed from the transparent card list, with the reason button cards keep a border. The exclusion markers are recorded under README Known Decisions.
+- **`docs/DEVELOPMENT.md`**: `custom-button-card` removed from the exclusion list.
+- **`docs/CAPABILITIES.md`**: YAML line references updated.
+
+### Verified
+
+- **Cards, Home Assistant `2026.12.3`**: Background, border and shadow of every card on `theme-test/0` and `theme-test/5` are identical before and after, on `Black with White` and `Black with Orange`. The button card stays `rgb(0, 0, 0)` with a 1px border.
+- **Cards, Home Assistant `2027.1.0.dev202612210216`**: The button card has the same background and border. Mushroom title and chips cards and Bubble cards are transparent.
+- **UI check**: `0` issues on both versions; `1` before (`opaque_custom_card`). `dev-workbench` `v384` corrects the expectation.
+- **Exclusion markers**: The marker function of the Home Assistant `2026.12.3` and `2027.1.0.dev202612210216` frontends, run on this `README.md`, hides the two subsections and nothing else.
+
+### Known
+
+- **Marketplace page**: The published page is not checked. It reads the README from GitHub and shows the result after the release.
+- **Manual Installation link**: The Updating section links to Manual Installation, which is hidden on the Marketplace page. The link has no effect there and works on GitHub.
+
+## [1.4.3-dev13] - 2026-12-23 - Theme Tokens and Release Workflow: Surface Outlines, Gray Input Edges, 2027.1 Colors and No Release Asset
+
+### Summary
+
+Dialogs, the mobile side drawer and tooltips had no visible edge on a black page, and idle input fields had a near-white underline. Dialogs, drawers and tooltips now have a 1px `#333333` outline, and idle inputs use the `#444444` of checkboxes and radio buttons. The heat energy source and the resize handle of Home Assistant 2027.1 take theme colors.
+
+The release workflow added in `v1.4.3-dev11` is removed before its first run. The Home Assistant Marketplace never requests the YAML file it would have attached. HACS cannot run on Home Assistant 2026.11 or later, so the download count would have missed most installs.
+
+### Added
+
+- **`ha-tooltip-box-shadow`**: A 1px `#333333` outline around tooltips.
+- **`ha-color-border-neutral-loud`**: `#444444` for idle input, picker and textarea underlines, outlined Web Awesome buttons, and the connectors of paths not taken in automation traces.
+- **`energy-heat-color`**: `#ec4899` (`acc_pink`) in place of the Home Assistant default `#e65100`, which is close to the solar color.
+- **`ha-resize-handle-active-color`**: `var(--primary-color, #aaaaaa)`, the same color as the Home Assistant default, set explicitly.
+
+### Changed
+
+- **`dialog-box-shadow` and `ha-box-shadow-l`**: Changed from `none` to a 1px `#333333` outline. The second also reaches side drawers, toasts, pop-up panels, floating buttons and the energy date bar.
+
+### Removed
+
+- **Release workflow (`.github/workflows/release.yaml`)**: Deleted. It called the theme mode of the shared `release.yaml`, which `PlayFaster/.github` `v2.0.23` removes. HACS and the Marketplace install the theme from the repository, as in `v1.4.2`.
+
+### Documentation
+
+- **`docs/CAPABILITIES.md`**: Describes the outlines and the input edge color, removes the workflow, and updates the YAML line references.
+- **`docs/ha_compatibility.md` 1.2.0**: Input edge token and the two 2027.1 tokens added.
+- **`AGENTS.md`**: Removes the workflow and states that a theme release carries no attached file.
+
+### Verified
+
+- **Outlines, Home Assistant `2026.12.3`**: Computed shadow `none` before and `rgb(51, 51, 51) 0px 0px 0px 1px` after on a dialog, the mobile side drawer, a tooltip and the energy date picker, on `Black with White` and `Black with Orange`. The date picker keeps its gray border, and the outline outside it is not distracting.
+- **Input edges, Home Assistant `2026.12.3`**: Idle underlines `hsl(0 0% 95.5%)` before and `rgb(68, 68, 68)` after on `/config/general` and `theme-test/2`. A textarea has the same underline, an outlined button keeps its edge, and the focus line stays in the main color. A trace with a path not taken and a disabled step stays readable.
+- **2027.1 colors, Home Assistant `2027.1.0.dev202612210216`**: A heat source shows `#ec4899` in the energy table. The resize handle shows `#aaaaaa` on `Black with White` and `#ff9800` on `Black with Orange` while the pointer is on it. The heat source was simulated in the browser.
+
+### Declined
+
+- **Zip asset**: A zip with `zip_release: true` would count Marketplace installs, but each install would then depend on the GitHub API and have no fallback to the repository.
+
+### Notes
+
+- **Login page**: Home Assistant does not apply the theme before sign-in, so the login fields keep the Home Assistant colors.
+
+## [1.4.3-dev12] - 2026-12-23 - Theme Colors: Black with White Main Color and Readable Text on Light Accents
+
+### Summary
+
+`Black with White` had no main color, because `--primary-color` and `ha-color-primary-40` referred to each other and the browser discarded both. On `Black with White` and `Black with Silver`, the count on the sidebar Settings badge and the icon on filled buttons were white on light gray, with a contrast of 1.3:1 to 1.4:1. `Black with White` now has a main color of `#aaaaaa`, and both variants show black text on these elements. The other nine variants keep their colors.
+
+### Added
+
+- **`Black with White` own settings**: `primary-color: "#aaaaaa"`, `accent-color: "#e0e0e0"` and `chat-background-color-user: "#444444"`, defined after the shared block. The other ten variants do not inherit them. White text on `#aaaaaa` has a contrast of 2.3:1, so the chat bubble is darker.
+- **`text-accent-color` and `ha-color-on-primary-loud`**: Black where the lightness of the background is above 65%, white below it. They color the sidebar badge and filled buttons.
+
+### Changed
+
+- **`&base_logic` anchor**: Holds the shared settings in a block inside `Black with White` (`<<: &base_logic`) instead of being the whole variant. The shared lines gain two spaces of indentation and keep their values. The number and names of the themes do not change.
+- **`accent-color`**: Moved out of the shared block. The ten accent variants define it as `var(--primary-color)`, so their resolved color does not change.
+
+### Fixed
+
+- **Main color loop**: A literal `primary-color` on `Black with White` ends the loop. Twelve shared keys that read `var(--primary-color)` without a fallback gain a value on that variant.
+
+### Documentation
+
+- **`README.md`**: Variant labels changed to `Silver (Monochrome, brighter)` and `White (Monochrome, softer)`.
+- **`AGENTS.md`, `docs/DEVELOPMENT.md` 1.8.0, `docs/CAPABILITIES.md`**: Describe the shared block, the settings of `Black with White` and the indentation rule. The `:host` cases are no longer a limitation of that variant.
+- **`docs/black_with_white.md` 1.1.0**: Both fixes marked as built, and the rejected helper key recorded.
+
+### Verified
+
+- **Load and static check**: Home Assistant `2026.12.3` restarted with no theme or duplicate-key warning, 11 themes loaded, and `Theme Static: PASSED`. The static check now fails on a shared setting with the wrong indentation (`dev-workbench` `[v382]`).
+- **Color comparison**: Computed colors of every element on six dashboard views and three settings pages, for all eleven variants, before and after. The ten accent variants show no change from the theme, apart from the black text on `Black with Silver`. The remaining differences are weather forecast icons and one map control, which vary between runs.
+- **Badge, buttons and chat**: The badge text is black on `Black with White` and `Black with Silver` and white on the other nine, with the sidebar expanded and collapsed. The Assist chat bubble is `#444444` on `Black with White` and the accent color on the other ten.
+
+### Known
+
+- **Contrast on `Black with White`**: White text on today's date in the calendar and on the Entities filter count is 2.3:1. It was readable before, because those backgrounds were transparent. `Black with Silver` stays at 1.3:1 on both. These are accepted limits in `docs/black_with_white.md`.
+
+## [1.4.3-dev11] - 2026-12-23 - Release Workflow: Theme YAML Attached to Each Release
+
+### Summary
+
+Theme releases carried no asset, so GitHub recorded no downloads and HACS showed no download count for the theme. A release workflow now attaches `very_dark_black_ha_theme.yaml` to each published release. HACS installs that asset into the same folder as before. The count starts with `v1.4.3`.
+
+### Added
+
+- **Release workflow (`.github/workflows/release.yaml`)**: Calls the shared `release.yaml` of `PlayFaster/.github` with `category: theme` when a release is published. The shared job reads the file name from `hacs.json`.
+
+### Bumps
+
+- **CI Bump**: Update `PlayFaster/.github` from `v2.0.21` to `v2.0.22` in `.github/workflows/validate.yaml`.
+
+### Documentation
+
+- **`AGENTS.md`**: Added the workflow to the file tree, and the rule that a release carries no other asset.
+- **`docs/CAPABILITIES.md`**: Added the workflow and corrected the shared workflow version.
+
+### Known
+
+- **First run**: The workflow runs for the first time when `v1.4.3` is published. When an upload fails, HACS installs from the repository tree, and the job can be re-run.
+
+## [1.4.3-dev10] - 2026-12-23 - Black with White Reference: Limits, Rejected Fixes and Change Rules
+
+### Summary
+
+The reasons `Black with White` differs from the other variants were spread over several documents, and the limits it shares with `Black with Silver` were not recorded. Work on one variant issue led to several more. This entry adds one reference document, linked from the places where such work starts.
+
+### Documentation
+
+- **`docs/black_with_white.md` 1.0.0**: Records the position of the variant, the main color loop and its planned fix, the accepted limits with measured contrast, the rejected fixes, and five conditions for proposing a change.
+- **Links**: `AGENTS.md` (Critical Rule 8 and the file tree), `docs/DEVELOPMENT.md` 1.7.0 section 2, and `docs/CAPABILITIES.md` section 1.1.
+
+### Verified
+
+- **Planned fixes on copies of the theme (HA `2026.12.3`)**: Home Assistant's loader reported 11 themes and 0 warnings, and `Theme Static: PASSED`. The accent variants showed no change in color or text contrast in the pages compared.
+
+### Known
+
+- **Theme YAML unchanged**: the fixes are in `.notes/tasks/give_black_with_white_a_working_main_color.md` and `.notes/tasks/fix_unreadable_settings_badge_on_white_and_silver.md`.
+
+## [1.4.3-dev9] - 2026-12-22 - Test Dashboard, Tooling & Docs: View 6 Verification, Token Tasks, Bumps, and README Star Callout
+
+### Summary
+
+The View 6 setup and VDBT verification were recorded only in part (`[1.4.3-dev8]` omitted `local_todo`, `docs/DEVELOPMENT.md` lacked rebuild steps, and the `.ha/` camera path applied to `ha-beta-dev` only). Subsequent workbench syncs (`[v375]`, `[v378]`) and tool bumps also left the new `Theme: Token*` tasks, `version_matrix.json` pins, `HA-LCARS`/`LIVE_TARGET` notes in `AGENTS.md`, and the relocated `README.md` star callout undocumented. This entry records the VDBT verification, documents the setup, and reconciles the remaining uncommitted working-tree changes.
+
+### Added
+
+- **Theme token validation tasks (`.vscode/tasks.json`)**: Synced `Theme: Token Sweep` (`check_theme_token_sweep.py`), `Theme: Token Drift` (`check_theme_token_drift.py`), and `Theme: Token Preview Check` (`check_report_staleness.py --mode theme-token`) from `dev-workbench` (`[v375]`) and added all three to both validation task sequences.
+
+### Changed
+
+- **Theme UI check staleness task (`.vscode/tasks.json`)**: Updated `Theme: UI Check` to write the skip stub and pass `--file .reports/theme_ui_check.txt .reports/theme_ui_check_preview.txt` (`dev-workbench` `[v375]`).
+- **README star callout (`README.md`)**: Moved the GitHub star prompt from the footer (above the `Questions or Issues?` line) to below the intro note above the Table of Contents and reworded it to lead with `Enjoying the Very Dark Black Theme?`.
+
+### Bumps
+
+- **Validate Bump**: Update `asteroid` from `4.3.4` to `4.4.1` (`.validate/version_matrix.json`).
+- **Validate Bump**: Update `hypothesis` from `6.177.1` to `6.177.3` (`.validate/version_matrix.json`).
+- **Validate Bump**: Update `pylint` from `4.1.5` to `4.2.0` (`.validate/version_matrix.json`).
+
+### Documentation
+
+- **View 6 setup steps (`docs/DEVELOPMENT.md` 1.6.0)**: Section 7 lists the six Marketplace cards, the Bubble Card placeholder, the `met`, `local_todo`, `local_calendar` and `local_file` settings, and the `Environment` area.
+- **Theme tasks, tracked files, and review notes (`AGENTS.md`)**: Added `Theme: Static Check` and `Theme: UI Check` to the task table, `.ha/mock_camera.png` to the file tree and the `.ha/` note, `HA-LCARS` to Modern Token Migration Context, and `LIVE_TARGET` / Step 0 3-day report-gate notes for `theme_review.md` (`dev-workbench` `[v378]`).
+- **View count (`docs/CAPABILITIES.md`)**: Corrected the test dashboard from 5 to 6 views.
+- **Camera path (`.ha/mock_package.yaml`, `.ha/ui-theme-test.yaml`)**: The setup notes give the `local_file` path for both the VDBT devcontainer and `ha-beta-dev`.
+
+### Verified
+
+- **View 6 on VDBT (HA `2026.12.3`)**: All six Marketplace cards render on `/theme-test/5` with no error card, console error or HTTP error; `weather.met_no`, `camera.mock_camera`, `calendar.mock_calendar` and `todo.theme_test_to_do` are available.
+- **UI check on VDBT**: `workbench.check_theme_ui` against `very-dark-black-ha-dev` (2026-12-21) checked `14` views and `575` cards and reported `1` issue, `opaque_custom_card` on `theme-test/5:button-card`.
+- **Static check**: `Theme: Static Check` passed in `Fix and Validate All` on 2026-12-22.
+
+### Known
+
+- **`Theme: UI Check` fails on the button-card finding**: `.notes/tasks/fix_button_card_card_mod_selector.md` covers the correction.
+
+### Records
+
+- **Task closed**: `.notes/tasks/new_validation_options.md` moved to `.notes/tasks/closed/`.
+
+## [1.4.3-dev8] - 2026-12-19 - Test Dashboard & Devcontainer Setup: Area/Calendar Cards, Marketplace Parity, and Resource Cleanup
+
+### Summary
+
+VDBT's local devcontainer HA instance (`2026.12.2`, untracked `.devcontainer/.devconfig/`) lacked the six View 5 Marketplace cards, `local_file` (`camera.mock_camera`), `local_calendar` (`Mock Calendar`), the `Environment` area, Energy Dashboard preferences, and the `bubble-modules.yaml` placeholder, and carried 18 stale Lovelace resources from deleted live-system dashboards that caused 36 console 404/load errors. In addition, `.ha/ui-theme-test.yaml` did not yet include `area` or `calendar` cards. This entry records the local devcontainer setup/cleanup and adds both cards to View 5.
+
+### Added
+
+- **View 5 `area` and `calendar` cards (`.ha/ui-theme-test.yaml`)**: Added `type: area` (`area: environment`) and `type: calendar` (`calendar.mock_calendar`, `initial_view: dayGridMonth`) under `Weather & Camera Media`.
+- **Local devcontainer setup (`.devcontainer/.devconfig/`, untracked)**:
+  - Installed all 6 Marketplace cards matching `ha-beta-dev`: `apexcharts-card=v3.1.0`, `bubble-card=v3.4.3`, `button-card=v7.1.1`, `card-mod=v4.2.1`, `mini-graph-card=v0.13.0`, `mushroom=v5.4.0`.
+  - Added area `Environment` and assigned `met` to it (entity renamed back to `weather.met_no` to match `ui-theme-test.yaml`).
+  - Configured `local_file` (`camera.mock_camera` at `/workspaces/very-dark-black-ha-theme/.ha/mock_camera.png`) and `local_calendar` (`Mock Calendar`).
+  - Populated Energy Dashboard preferences (grid import/export, solar, battery charge/discharge, gas, water, EV charger, office AC) and assigned all 4 `input_number.mock_*_price` helpers.
+  - Added empty placeholder `www/bubble/bubble-modules.yaml` to prevent Bubble Card 404s.
+
+### Removed
+
+- **Stale devcontainer Lovelace resources (`.devcontainer/.devconfig/`, untracked)**: Removed ~10 legacy dashboards and deleted 18 orphaned `/local/community/...` resource entries via HA's WebSocket API (`lovelace/resources/delete`), reducing `console_errors` from `36` to `0` while keeping the 6 installed card resources.
+
+### Verified
+
+- **Static check & live UI validation**: `python -m workbench.check_theme_static --root themes/very-dark-black-ha-theme` passed (`✔  Theme Static: PASSED`), `ui-theme-test.yaml` parsed as valid YAML, and `workbench.check_theme_ui` against `ha-beta-dev` checked `14` views (including `/energy`) and `560` cards with `0` console errors (reporting only the known `theme-test/5:button-card` `opaque_custom_card` finding).
+
+## [1.4.3-dev7] - 2026-12-18 - Review and Triage Process: Maintenance Session Reference Document
+
+### Summary
+
+No document set out how a theme maintenance session uses the review prompts, the triage prompts and the `dev-workbench` preview tooling together, or in what system state each step must run. The preview environment (`ha-beta-dev`), `check_theme_ui.py`, the CSS token diff and the synced theme checks were added in `dev-workbench` v359 to v370 and recorded in `[1.4.3-dev4]`, but the order of use and the starting conditions existed only in session notes. This entry adds a cold-start reference for that process.
+
+### Documentation
+
+- **Review and triage process (`.notes/info/review_triage_process.md` 1.0.0, new)**: eleven key steps from a preview run to closing tasks; a resources table (`ha-beta-dev`, `Invoke-PreviewHaCheck.ps1`, `check_theme_ui.py`, `diff_frontend_tokens.py`, `known_issues.json`, `Theme: Static Check`, `Theme: UI Check`, `theme_review.md`); starting conditions (one HA on port 8123 at a time, cleared profile theme, View 6 setup in the VDBT devcontainer, the token file for each HA, `gh` authentication); and per-step detail with commands, including the host command that runs `check_theme_ui` against the VDBT devcontainer HA and the `hab notification list` check after configuration changes.
+
+### Known
+
+- **`theme_review.md` 2.4.0 not yet applied**: steps 2 and 9 use the `LIVE_TARGET` parameter, which `theme_review.md` 2.3.0 does not have; the document header records the dependency.
+
+### Verified
+
+- **Markdown**: `Validate: This File` on `review_triage_process.md` (`1 step(s), 0 failed`).
+
+## [1.4.3-dev6] - 2026-12-18 - Reference Sources & Docs: HA LCARS Added to Theme Review Tracker and DEVELOPMENT.md Synced
+
+### Summary
+
+`.notes/info/theme_overview.md` and `.notes/ref_themes/README.md` listed only `wessamlauf/homeassistant-frosted-glass-themes` and `TilmanGriesel/graphite` as live reference theme sources, omitting `th3jesta/ha-lcars`, and `docs/DEVELOPMENT.md` §7 still stated that only two authored files were tracked in `.ha/`. This entry adds `th3jesta/ha-lcars` to the theme review source tracker and updates `docs/DEVELOPMENT.md` §7 for `.ha/mock_camera.png`.
+
+### Changed
+
+- **Reference theme tracker (`.notes/info/theme_overview.md`, `.notes/ref_themes/README.md`)**: Added `th3jesta/ha-lcars` with baseline `2026-12-18` / `HA-LCARS-4.1.4` (`2026-12-05`) (not yet read by `theme_review.md`), and updated the live-repository list in `ref_themes/README.md` to match.
+- **Tracked `.ha/` inventory (`docs/DEVELOPMENT.md`)**: Updated §7 from two to three tracked files to include `.ha/mock_camera.png` (`local_file` `file_path` for View 6 `camera.mock_camera`).
+
+## [1.4.3-dev5] - 2026-12-18 - Test Fixtures & Dashboard: Energy Sensors, Price Helpers, and Expanded Card Coverage
+
+### Summary
+
+Following `[1.4.3-dev4]`, `.ha/mock_package.yaml` lacked `total_increasing` Energy Dashboard entities and tariff helpers to populate `/energy` history, and `.ha/ui-theme-test.yaml` did not cover Tile card `features`, `picture-glance`, `map`, `mini-graph-card`, `apexcharts-card`, or the `entity`/`template`/`light` Mushroom cards. This entry adds the Energy Dashboard mock sensors and price helpers, expands the test dashboard card coverage, and updates the `.notes/tasks/new_validation_options.md` prerequisite card list.
+
+### Added
+
+- **Energy Dashboard mock sensors (`.ha/mock_package.yaml`)**: Added 9 trigger-based `total_increasing` template sensors (5-minute `time_pattern`, `homeassistant` `start`, and `event_template_reloaded`) with time-of-day variation for grid consumption/return, solar production, battery charge/discharge, gas, water, office AC, and EV charger (`kWh` / `m³`).
+- **Energy tariff helpers (`.ha/mock_package.yaml`)**: Added 4 `input_number` price/compensation helpers (`mock_electricity_import_price`, `mock_electricity_export_price`, `mock_gas_price`, `mock_water_price` in `EUR/kWh` and `EUR/m³`).
+- **Expanded dashboard card coverage (`.ha/ui-theme-test.yaml`)**: Added Tile `features` (`light-brightness`, `cover-open-close`, `cover-position`, `target-temperature`) on View 0, plus `custom:mushroom-entity-card`, `custom:mushroom-template-card`, `custom:mushroom-light-card`, `custom:mini-graph-card`, `custom:apexcharts-card`, `picture-glance`, and `map` on View 5 (`Custom Cards & Media`).
+
+### Changed
+
+- **Follow-up task card list (`.notes/tasks/new_validation_options.md`)**: Added `mini-graph-card` and `apexcharts-card` to the VDBT devcontainer Marketplace prerequisite list.
+
+### Verified
+
+- **Static check & live UI run**: `python -m workbench.check_theme_static --root themes/very-dark-black-ha-theme` passed (`✔  Theme Static: PASSED`), `ui-theme-test.yaml` parsed as valid YAML, and `workbench.check_theme_ui` against `ha-beta-dev` checked `14` views (including `/energy`) and `553` cards with `0` console errors (reporting only the known `theme-test/5:button-card` `opaque_custom_card` finding).
+
+## [1.4.3-dev4] - 2026-12-18 - Test Dashboard & Devcontainer Validation: View 6 Custom Cards, Synced Theme Checks, and Follow-Up Task
+
+### Summary
+
+Since `[1.4.3-dev3]`, `ui-theme-test.yaml` covered only core Home Assistant cards (Views 1–5) while Marketplace custom cards targeted by Section 20 `card-mod` rules and live weather/camera feeds remained untested, and VDBT's devcontainer skipped all theme-specific static and UI validation tasks. This entry records the View 6 (`Custom Cards & Media`) dashboard and media additions, the synced `Theme: Static Check` and `Theme: UI Check` devcontainer tasks, and the queued `new_validation_options.md` task for completing in-devcontainer verification and fixing the `button-card` selector.
+
+### Added
+
+- **View 6 custom-card & media test coverage (`.ha/ui-theme-test.yaml`, `.ha/mock_camera.png`, `.ha/mock_package.yaml`)**: Added View 6 (`Custom Cards & Media`) with a prerequisites guide card and test cards for `card-mod`, `mushroom`, `bubble-card`, `button-card`, `weather.met_no` (`met`), and `camera.mock_camera` (`local_file` backed by `.ha/mock_camera.png`); updated `mock_package.yaml` header notes.
+- **Synced VDBT validation tasks (`.vscode/tasks.json`, `.workbench/check_theme_static.py`, `.workbench/check_report_staleness.py`, `.workbench/check_theme_ui.py`)**: Synced `Theme: Static Check` (validates `themes/*.yaml` variants, required tokens, `card-mod-theme` names, balanced CSS braces, and `.ha/` YAML into `.reports/theme_static.txt`) and `Theme: UI Check` (evaluates `.reports/theme_ui_check.txt` for verdict and 30d/45d staleness) into `Validate All` and `Fix and Validate All`.
+- **Follow-up task (`.notes/tasks/new_validation_options.md`)**: Queued the VDBT-side verification and fix steps: install View 6 Marketplace cards and core integrations (`met`, `local_todo`, `local_file`) in VDBT's devcontainer, confirm `Theme: Static Check` and `Theme: UI Check` in `Validate All`, run host-side `workbench.check_theme_ui` directly against VDBT's HA, re-verify `.reports/theme_ui_check.txt` timestamp/target updates, and fix `:host(custom-button-card) ha-card` (`very_dark_black_ha_theme.yaml:482`) for `<button-card>`.
+
+### Verified
+
+- **Static theme check & preview UI run**: `python -m workbench.check_theme_static --root themes/very-dark-black-ha-theme` passed (`✔  Theme Static: PASSED`), and host-side `workbench.check_theme_ui` against `ha-beta-dev` (`13` views, `544` cards, `0` console errors) wrote `.reports/theme_ui_check.txt` isolating `opaque_custom_card` on `theme-test/5:button-card` (`rgb(0, 0, 0)`).
+
+## [1.4.3-dev3] - 2026-12-16 - Test Fixture & Devcontainer Tooling: Weather Template Keys, Config Cleanup, and Ruff Skip Stubs
+
+### Summary
+
+Running the VDBT devcontainer and `Fix and Validate All` on Home Assistant `2026.12.2` surfaced a `lovelace: mode: storage` config error, a `deprecated_weather_template_options` repair in `.ha/mock_package.yaml`, and a `Suite Integrity` failure because `.vscode/tasks.json` did not write skip-stub reports for `Ruff Format Fix` and `Ruff Lint Fix` on theme repositories. Updating the test fixture, devcontainer config, and synced `.vscode/tasks.json` clears all startup repairs and brings `Fix and Validate All` to a clean pass.
+
+### Fixed
+
+- **Mock weather template keys (`.ha/mock_package.yaml`)**: Renamed the eight deprecated `*_template` options on `Mock Weather` (`condition_template` → `condition`, `temperature_template` → `temperature`, `humidity_template` → `humidity`, `pressure_template` → `pressure`, `wind_speed_template` → `wind_speed`, `wind_bearing_template` → `wind_bearing`, `visibility_template` → `visibility`, `dew_point_template` → `dew_point`), clearing the `2027.6.0` deprecation repair.
+- **Devcontainer Lovelace config (`.devcontainer/.devconfig/configuration.yaml`, untracked)**: Removed the removed `mode: storage` key under `lovelace:` so `hab system config-check` passes cleanly on Home Assistant `2026.12.2+`.
+
+### Changed
+
+- **Theme skip stubs in synced tasks (`.vscode/tasks.json`)**: Synced updated `dev-workbench` task definitions so `Ruff: Format Fix (Auto-Repair)`, `Ruff: Check Fix (Auto-Repair Lint)`, and `Pre-commit: Fix + Check All` write `.reports/` skip-stub files on theme repositories.
+
+### Verified
+
+- **Devcontainer HA and full validation suite**: `hab system config-check` (`valid=True`), `hab repairs list` (`0` repairs), `home-assistant.log` (`0` errors, `0` warnings after restart), and `Fix and Validate All` (`Suite Integrity: PASSED`, `HA Check Config: PASSED`) all passed.
+
+## [1.4.3-dev2] - 2026-12-16 - Compatibility, Docs & Tooling: HA 2026.12 Audit, README Updates, and Shared Validation Sync
+
+### Summary
+
+Since `[1.4.3-dev1]`, the repository accumulated an unrecorded Home Assistant `2026.12` frontend compatibility audit, `README.md` and social preview updates, and synced `dev-workbench` CI and validation changes. This entry reconciles all nine uncommitted working-tree files into `docs/changelog_local.md`.
+
+### Documentation
+
+- **HA `2026.12` compatibility audit (`docs/ha_compatibility.md`)**: Updated review date to `2026-12-02` and added `1.1.1` noting that frontend `2026.12` removes `mwc-list` components, `mdc-list-item-*` tokens remain for older HA versions, and new list items read `ha-color-fill-primary-quiet-resting` (already defined); no ledger change.
+- **README and social preview (`README.md`, `.github/images/vdbt_social_preview.png`)**: Split Marketplace (`2026.11+`) vs HACS (`< 2026.11`) uninstall steps, added the GitHub star prompt, added the `Other Home Assistant Projects by PlayFaster` table and TOC entry, and added the `vdbt_social_preview.png` image asset.
+
+### Changed
+
+- **Synced validation suite and schemas (`.vscode/tasks.json`, `.validate/ha_manifest_schema.json`, `.validate/schema_timestamp.txt`, `.validate/version_matrix.json`)**: Synced shared `dev-workbench` task updates (cyan skip formatting and Pylint HA check tasks), updated `connectivity` notes in `ha_manifest_schema.json` (`hacs/integration #5705`), updated `schema_timestamp.txt` from `2026-11-13` to `2026-12-08`, and added `pylint` (`4.1.5`), `asteroid` (`4.3.4`), `pylint-per-file-ignores` (`4.0.0`), and `pylint-home-assistant` (`derived`) entries to `version_matrix.json`.
+
+### Bumps
+
+- **CI Bump**: Update shared `.github/workflows/validate.yaml` from `v2.0.18` (`3fa39cf5`) to `v2.0.21` (`377ce919`).
+- **Validate Bump**: Update `ruff` from `0.17.4` to `0.17.6` (`.validate/version_matrix.json`, `.validate/pyproject_common.toml` `required-version`).
+- **Validate Bump**: Update `zizmor` from `1.32.0` to `1.33.1` (`.validate/version_matrix.json`).
+- **Validate Bump**: Update `check-jsonschema` from `0.39.0` to `0.40.0` (`.validate/version_matrix.json`).
+- **Validate Bump**: Update `hypothesis` from `6.170.15` to `6.175.0` (`.validate/version_matrix.json`).
+- **Validate Bump**: Update `mutmut` from `3.8.1` to `3.10.0` (`.validate/version_matrix.json`).
+
+## [1.4.3-dev1] - 2026-11-14 - Docs & Changelogs: Line Citations, Orange Override Note, and Screenshot Scope Aligned
+
+### Summary
+
+Applies post-release documentation review fixes across `docs/CAPABILITIES.md`, `AGENTS.md`, `CHANGELOG.md`, and `docs/changelog_local.md` so line citations, Orange variant overrides, and `[1.4.2]` screenshot and summary wording match the repository state.
+
+### Changed
+
+- **`docs/CAPABILITIES.md` line citations**: Updated the Section B variant range from `19,540-615` to `19,545-615`, the `Black with Orange` `*acc_red` override citation from `568-571` to `584-587`, and the Section 20 `card-mod` hook citation from `450+` to `466+`.
+- **`AGENTS.md` Orange override note**: Added `state-active-color` alongside `state-switch-active-color`, `state-plug-active-color`, and `state-binary_sensor-active-color` in the Section B Orange Red-override description.
+- **`CHANGELOG.md` and `docs/changelog_local.md` `[1.4.2]` wording**: Renamed the `[1.4.2]` Summary bullet from `Fix missing dropdown visibility` to `Unknown picker contrast`, removed the unreferenced `Blue` preview mention from the theme-picker screenshots `Changed` bullet (retaining Green and Violet to match `README.md`), and updated `Document Audit Status` to `1.4.3-dev1..1.0.1`.
+
 ## [1.4.2] - 2026-11-14 - Release: Unknown Picker Contrast Fix and Marketplace Docs
 
 ### Summary
 
-- **Fix missing dropdown visibility**: Fixes dropdowns and action pickers (such as a renamed or deleted automation action) that previously showed light grey text on a near-white background.
+- **Unknown picker contrast**: Fixes dropdowns and action pickers (such as a renamed or deleted automation action) that previously showed light grey text on a near-white background.
 - **Marketplace and HACS**: Updates the README for Home Assistant `2026.11` Marketplace (retaining HACS instructions for older versions) and refreshes the theme-picker screenshots for the redesigned Profile page.
 
 ### Fixed
@@ -108,7 +702,7 @@ All changes to this project will be documented in this file. This is the detaile
 ### Changed
 
 - **Marketplace installation & alert example**: Updated `README.md` to lead with **Settings > Marketplace** on Home Assistant `2026.11+` while keeping HACS instructions for `< 2026.11`, and added `from: "off"` / `from: "on"` state guards to the `Visual Alert - Theme` automation example.
-- **Theme-picker screenshots**: Updated the Blue, Green, and Violet selection previews to show the new theme picker on the redesigned Home Assistant Profile page.
+- **Theme-picker screenshots**: Updated the Green and Violet selection previews to show the new theme picker on the redesigned Home Assistant Profile page.
 
 ## [1.4.2-dev12] - 2026-11-14 - Docs, Screenshots & Test Fixture: README Fixes, Profile Picker Screenshots, and Broken-State Checker
 
@@ -1132,6 +1726,6 @@ Entry structure — headers, titles, category headings and the split between thi
 
 ## Document Audit Status
 
-- **Headers Checked (`CF-101`)**: `1.4.2-dev12..1.0.1` (Complete)
-- **Bullets Checked (`CF-202`)**: `1.4.2-dev12..1.0.1` (Complete)
-- **Lead-In Summaries (`CF-201`)**: Present on `1.4.2-dev12..1.4.2-dev6`, `1.4.1`, `1.4.0`, `1.4.0-dev9`, `1.3.8-dev9..1.3.8-dev1`, `1.3.7`, `1.3.7-dev9..1.3.7-dev7`, `1.3.7-dev4`, `1.3.6`, `1.3.3-dev13`, and `1.3.3-dev12`; earlier entries (`1.4.2-dev5..1.0.1` outside that set) retain historical pre-`CF-201` structure.
+- **Headers Checked (`CF-101`)**: `1.4.3-dev1..1.0.1` (Complete)
+- **Bullets Checked (`CF-202`)**: `1.4.3-dev1..1.0.1` (Complete)
+- **Lead-In Summaries (`CF-201`)**: Present on `1.4.3-dev1..1.4.2-dev6`, `1.4.1`, `1.4.0`, `1.4.0-dev9`, `1.3.8-dev9..1.3.8-dev1`, `1.3.7`, `1.3.7-dev9..1.3.7-dev7`, `1.3.7-dev4`, `1.3.6`, `1.3.3-dev13`, and `1.3.3-dev12`; earlier entries (`1.4.2-dev5..1.0.1` outside that set) retain historical pre-`CF-201` structure.
