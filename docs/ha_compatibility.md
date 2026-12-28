@@ -26,7 +26,7 @@ What Home Assistant versions this theme supports and the status of frontend CSS 
 | API / Feature | Deprecated in | Removed in | Theme Exposure | Status |
 | :-- | :-- | :-- | :-- | :-- |
 | `--paper-item-icon-active-color`, `--state-icon-active-color` | Unused from 2022.12 (blog 2022-12-07) | 2022.12 | Set at YAML lines 98 and 103 for 2022.11 | **Retained** under the backward-compatibility policy; no effect from 2022.12 |
-| Dynamic HSL `ha-color-neutral-*` and `ha-color-primary-*` scales (`hsl(from …)`) | None | None | Require HA 2026.4 and a modern browser (YAML line 221) | **Compliant**; fall back on older versions (README line 96) |
+| Dynamic HSL `ha-color-neutral-*` and `ha-color-primary-*` scales (`hsl(from …)`) | None | None | Require HA 2026.4 and a modern browser (YAML line 221) | **Compliant**; fall back on older versions (README, Compatibility & Requirements) |
 | Surface background tokens introduced in 2026.5 | Broader refactoring announced as future work (`docs/change_ref_ha_v2026_5.md` line 129) | None | Set for tooltips | **Watch** |
 | `--ha-split-panel-*`, `--ha-tile-info-*` (2026.8) | None | None | Not set; layout tokens | **N/A** |
 | `--md-list-item-*`, `--md-outlined-icon-button-*`, `--md-sys-color-outline`, `--md-assist-chip-*`, `--md-input-chip-*`, `--md-filter-chip-*`, `--mdc-typography-*` (2026.11) | 2026.11 | 2026.11 | Not set; the theme sets only the `-variant` outline and on-surface tokens (YAML lines 212, 213) | **N/A** |

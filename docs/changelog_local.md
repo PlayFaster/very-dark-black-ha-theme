@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev21\] - 2026-12-27 - README: Shorter Installation Steps and Review Corrections](#143-dev21---2026-12-27---readme-shorter-installation-steps-and-review-corrections)
   - [\[1.4.3-dev20\] - 2026-12-27 - Screenshots: Social Preview Created by the Script](#143-dev20---2026-12-27---screenshots-social-preview-created-by-the-script)
   - [\[1.4.3-dev19\] - 2026-12-27 - Devcontainer: Showcase Dashboard and Wider Test Coverage](#143-dev19---2026-12-27---devcontainer-showcase-dashboard-and-wider-test-coverage)
   - [\[1.4.3-dev18\] - 2026-12-26 - Changelog: Seven Version Bumps Recorded](#143-dev18---2026-12-26---changelog-seven-version-bumps-recorded)
@@ -108,6 +109,29 @@ All changes to this project will be documented in this file. This is the detaile
   - [\[1.1.1\] - 2025-12-04 - Green, Red, Fuchsia and Orange Variants](#111---2025-12-04---green-red-fuchsia-and-orange-variants)
   - [\[1.0.1\] - 2025-11-18 - Initial Release, Cyan Accent](#101---2025-11-18---initial-release-cyan-accent)
   - [Document Audit Status](#document-audit-status)
+
+---
+
+## [1.4.3-dev21] - 2026-12-27 - README: Shorter Installation Steps and Review Corrections
+
+### Summary
+
+The install steps asked every reader to check `configuration.yaml` for the `frontend: themes:` block and to restart Home Assistant. New installations have contained the block since Home Assistant 2022.11, the minimum version of the theme. Both instructions are now in one FAQ entry.
+
+### Documentation
+
+- **Installation (`README.md`)**: The block, the restart and the sub-folder warning are removed from the install steps. The first step is the optional `card-mod`, and a tip after the steps links to the FAQ entry.
+- **FAQ (`README.md`)**: "Theme does not appear in the picker" is the first entry and holds the reload, the block, the restart and the file location. "Theme fails to apply" is removed, because it repeated the same advice.
+- **Automated switching (`README.md`)**: The setup text explains that a theme chosen in a profile takes priority, and that each user needs "Use default theme" selected.
+- **Profile page (`README.md`)**: The automation setup and Removal sections name the "Theme" setting, and "User preferences" for older Home Assistant versions.
+- **Removal (`README.md`)**: Marketplace, HACS and manual removal are three separate entries.
+- **Compatibility (`README.md`)**: A short statement of the Home Assistant and browser versions replaces the list of additions per version. The additions are recorded in `docs/CAPABILITIES.md` Section 3.1.
+- **Automation examples (`README.md`)**: The advice to replace the theme names is above the examples, and bold text in two summaries is shown as bold.
+- **Known limitations (`README.md`)**: The Color Picker entry states that the "Custom colors" setting is not available, because the theme sets both colors. "Base Themes in Picker" is removed, because `Black with White` is a full variant. New entries cover the state colors left at the Home Assistant default and the accepted contrast limits.
+- **Wording and layout (`README.md`)**: "Accent colors" replaces "primary colors", links to the automation section use its title, Violet is no longer described as subtle, and a line separates all main sections.
+- **Project list (`README.md`)**: UniFi Network Monitor is removed.
+- **Theme loading (`docs/DEVELOPMENT.md` Section 2, `.notes/info/theme_loading.md`)**: Record how theme files are loaded, what `frontend.reload_themes` reads, the related Home Assistant pull requests, the tests and the instructions of 19 other themes.
+- **README decisions (`AGENTS.md`)**: The block and the restart belong in the FAQ only.
 
 ---
 

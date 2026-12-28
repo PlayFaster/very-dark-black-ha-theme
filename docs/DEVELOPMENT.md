@@ -27,6 +27,15 @@ Home Assistant's theme loader is unique and highly restrictive.
   - **The Fix**: Remove the key from the base config entirely and explicitly define it in every variant. Use a comment in the base config to document the intended default.
   - **Gotcha — variant redefining base anchor tokens**: Any token already defined in the `base_logic` block must NOT be redefined in a Section B accent variant, even with an identical value — HA will still warn. Before adding a token to any variant, grep for it in the base anchor first.
 
+### How Theme Files Are Loaded
+
+- **The block is required**: Home Assistant loads theme files only when `configuration.yaml` contains `frontend:` with `themes: !include_dir_merge_named themes`. New installations have contained it since 2022.11 ([PR 80937](https://github.com/home-assistant/core/pull/80937)). An upgrade does not add it to an older installation.
+- **`frontend.reload_themes` reads `configuration.yaml` again**: it applies the themes and no other change in that file. The block itself takes effect with a reload, tested on 2026.12.3.
+- **Sub-folders are searched**: a theme file loads from any folder below `themes`. A second copy in a sub-folder is therefore also loaded.
+- **User instructions**: ask for a restart after the block is added, because a restart is safe on every version. Keep the block and the restart in the README FAQ, not in the install steps.
+
+The history, the tests and the comparison with other themes are in `.notes/info/theme_loading.md`.
+
 ## 3. UI Accessibility & Polish
 
 Dark themes often suffer from "White-on-White" text issues or "Dead Flat" backgrounds.
@@ -297,6 +306,7 @@ See root `CLAUDE.md` → "Shared Markdown Notes" for the full replacement table 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.12.0 | 2026-12-27 | Section 2: how theme files are loaded and what `frontend.reload_themes` reads |
 | 1.11.0 | 2026-12-27 | Section 3: state colors left at the Home Assistant default, and the icon or text on the active part of a selector as a known issue. Section 7: Showcase dashboard and screenshots |
 | 1.10.0 | 2026-12-25 | Section 5: a Category B token is added only when the main color is wrong for the item |
 | 1.9.0 | 2026-12-24 | Section 3: rule for text and icons on a fill, and the list of known issues that will not be fixed |
