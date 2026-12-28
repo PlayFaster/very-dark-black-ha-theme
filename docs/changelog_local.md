@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.3-dev22\] - 2026-12-28 - Release Preparation: Theme File Header, CI Pin and Documentation](#143-dev22---2026-12-28---release-preparation-theme-file-header-ci-pin-and-documentation)
   - [\[1.4.3-dev21\] - 2026-12-27 - README: Shorter Installation Steps and Review Corrections](#143-dev21---2026-12-27---readme-shorter-installation-steps-and-review-corrections)
   - [\[1.4.3-dev20\] - 2026-12-27 - Screenshots: Social Preview Created by the Script](#143-dev20---2026-12-27---screenshots-social-preview-created-by-the-script)
   - [\[1.4.3-dev19\] - 2026-12-27 - Devcontainer: Showcase Dashboard and Wider Test Coverage](#143-dev19---2026-12-27---devcontainer-showcase-dashboard-and-wider-test-coverage)
@@ -109,6 +110,29 @@ All changes to this project will be documented in this file. This is the detaile
   - [\[1.1.1\] - 2025-12-04 - Green, Red, Fuchsia and Orange Variants](#111---2025-12-04---green-red-fuchsia-and-orange-variants)
   - [\[1.0.1\] - 2025-11-18 - Initial Release, Cyan Accent](#101---2025-11-18---initial-release-cyan-accent)
   - [Document Audit Status](#document-audit-status)
+
+---
+
+## [1.4.3-dev22] - 2026-12-28 - Release Preparation: Theme File Header, CI Pin and Documentation
+
+### Summary
+
+The theme file header named the wrong Home Assistant versions, and several documents still described the theme as it was before `1.4.3`. The header and the documents are corrected, and the public release entry is written. No theme setting changed.
+
+### Changed
+
+- **Theme file header (`themes/very_dark_black_ha_theme.yaml`)**: The supported Home Assistant versions are now "2022.11 and later", the same as `README.md` and `hacs.json`. The date is updated from 2026-07-04. Only comments changed, so the theme values are the same.
+- **CI Bump**: Update `PlayFaster/.github` from `v2.0.24` to `v2.0.25` in `.github/workflows/validate.yaml`, committed with `[1.4.3-dev19]`.
+
+### Documentation
+
+- **Public changelog (`CHANGELOG.md`)**: Added the `[1.4.3]` release entry.
+- **Capabilities (`docs/CAPABILITIES.md`)**: Updated to `1.4.3`. `button-card` is removed from the transparent cards, and the number of quoted color values is corrected from 20 to 39.
+- **Agent instructions (`AGENTS.md`)**: A theme chosen in a profile applies to the user on all of their devices since Home Assistant 2026.2, not to one device. Added the three `Theme: Token` tasks and the 2027.1 colors, and updated the last verified versions.
+- **Development reference (`docs/DEVELOPMENT.md` 1.13.0)**: Icon colors are defined once in the shared block. The text advised defining them in each variant, which logs duplicate key warnings. Added the glance card to the transparent cards and corrected the link to the emoji table.
+- **Compatibility ledger (`docs/ha_compatibility.md` 1.2.1)**: Updated the YAML line references.
+- **Project structure (`.notes/proj_structure.md` 1.0.12)**: Added the Showcase files and three notes, and corrected the main color of `Black with White` and the line-length rule.
+- **Internal notes (`.notes/`)**: `theme_setting_options.md` and `theme_loading.md` separate a theme switch, which takes effect at once, from an edit of the stored default theme file, which needs a restart. The completed `v1.4.3` build order is removed from `todo.md`.
 
 ---
 

@@ -15,7 +15,7 @@ Available accent color variants: Blue, Cyan, Emerald, Green, Indigo, Orange, Pin
 ## Project Structure
 
 ```text
-themes/very_dark_black_ha_theme.yaml          ← The entire theme (single file, ~600 lines)
+themes/very_dark_black_ha_theme.yaml          ← The entire theme (single file, ~660 lines)
 docs/CAPABILITIES.md                          ← Architectural & functional capabilities dossier
 docs/DEVELOPMENT.md                           ← Critical dev reference: pitfalls & architecture
 docs/black_with_white.md                      ← Black with White: limits & change rules (read first)
@@ -69,6 +69,9 @@ Run via **Terminal → Run Task** inside the devcontainer:
 | `Zizmor: GitHub Actions Audit` | Security audit of `.github/` workflows            |
 | `Prettier: Check (View Only)`  | Prettier format check on json, yaml (`.md` skipped via `.prettierignore`) |
 | `Theme: Static Check`          | Checks theme variants, required tokens, `card-mod-theme` names, CSS braces and `.ha/` YAML; writes `.reports/theme_static.txt` |
+| `Theme: Token Sweep`           | Runs the token sweep on the installed frontend; writes `.reports/theme_token_sweep.txt` |
+| `Theme: Token Drift`           | Runs the token drift check on the installed frontend; writes `.reports/theme_token_drift.txt` |
+| `Theme: Token Preview Check`   | Reads the two saved token reports of the preview instance; writes `.reports/theme_token_preview.txt` |
 | `Theme: UI Check`              | Reports the verdict and age of the last host-side `check_theme_ui.py` runs (`.reports/theme_ui_check.txt` and `theme_ui_check_preview.txt`), and fails when a theme value changed after the run; it does not run the UI check itself |
 | **Validate Fast (Docs & Style)** | Runs fast doc and style checks in sequence       |
 | **Fix All Fast**               | Runs all auto-fix tasks and fast checks in sequence |
@@ -153,10 +156,11 @@ A value ending in `,` is truncated. This occurred on 2026-08-02 and broke 20 tok
 | 2026.6+ | Web Awesome tokens: `ha-radio-group`, `ha-radio-option` |
 | 2026.7+ | Component behavior only — no token changes |
 | 2026.8+ | `ha-bottom-sheet-*` tokens (adaptive dialogs). `paper-item-icon-color` no longer referenced by the frontend; `state-icon-active-color` unused since 2022.12 (developer blog, 2022-12-07) |
+| 2027.1+ | `energy-heat-color` and `ha-resize-handle-active-color` |
 
 The `hsl(from ...)` relative color syntax used for the `ha-color-neutral-*` and `ha-color-primary-*` scales requires HA 2026.4+ and a modern browser.
 
-Verified against HA 2026.8.0b3 on 2026-08-02. Per-version notes are in `docs/change_ref_ha_v2026_*.md`.
+Verified against HA 2026.12.3 and the 2027.1 development version on 2026-12-27 (UI check, 0 issues on both). Per-version notes are in `docs/change_ref_ha_v2026_*.md`.
 
 ## Adding a New Accent Color Variant
 
@@ -234,7 +238,7 @@ For rapid visual iteration between restarts, trigger a theme reload without rest
 
 ### Switching themes — check the profile first
 
-`frontend.set_theme` sets the **backend default** only. An explicit theme selected in the user's HA profile **overrides it and the call is silently ignored** — the service still returns success. This is deliberate Home Assistant behavior: a backend action never overwrites a human's per-device choice. No service call clears it, and writing the value directly does not survive a reload.
+`frontend.set_theme` sets the **backend default** only. An explicit theme selected in the user's HA profile **overrides it and the call is silently ignored** — the service still returns success. This is deliberate Home Assistant behavior: a backend action never overwrites a user's own choice. Since Home Assistant 2026.2 that choice is saved to the user and applies on all of their devices; before, it applied to one browser. No service call clears it, and writing the value directly does not survive a reload.
 
 Before switching themes, check — and if a theme is set, ask the user to clear it (**Profile → Theme → X**, leaving _Use default theme_) rather than trying to work around it:
 
@@ -259,7 +263,7 @@ These are deliberate choices in `README.md`. Do not raise findings against them 
 - **`Black with White` in picker** — `Black with White` appearing in the picker alongside the accent variants is a structural consequence of HA's theme architecture (the base anchor must be a named theme entry). It is intentionally treated as a usable no-accent variant, not flagged as an error or infrastructure artifact. Do not flag its presence or description as a limitation finding.
 - **Marketplace exclusion markers** — the `<!-- ha-marketplace:exclude-start -->` and `<!-- ha-marketplace:exclude-end -->` comments around the Marketplace / HACS and Manual Installation subsections hide those steps on the Marketplace page (Home Assistant 2026.12+), which has its own install button. The Installation heading, the `card-mod` step, the picker tip and Updating stay outside the markers because they apply to Marketplace readers. Do not remove or move the markers.
 - **Themes block and restart in the FAQ only** — the `frontend: themes:` block and the restart after adding it are in the FAQ entry "Theme does not appear in the picker", not in Installation, because new installations have included the block since Home Assistant 2022.11. The restart is kept as the one instruction that is safe on every version. Do not flag it as unnecessary or propose moving the block back. The evidence is in `.notes/info/theme_loading.md`.
-- **Automate Theme Changes navigation table** — the scenario/trigger/jump-to table in the Automate Theme Changes section is intentional structure. Do not flag it as redundant or suggest removing it.
+- **Automations for Theme Changes navigation table** — the scenario/trigger/jump-to table in the Automations for Theme Changes section is intentional structure. Do not flag it as redundant or suggest removing it.
 - **card-mod documentation — deliberately omitted** — the theme lists card-mod as optional but includes no limitations section, no visual comparison, and no "without card-mod" caveats. This is intentional: the visual difference on modern HA is not perceptible. Do not flag the absence of card-mod limitation content as a missing information finding (2a), and do not flag any card-mod-adjacent wording as suggesting features are "inactive" or broken without it.
 
 ## Shared Conventions

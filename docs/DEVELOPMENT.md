@@ -82,7 +82,7 @@ The thermostat decision was first made when the lock colors were added, and was 
   - `paper-item-icon-color`: The legacy/standard variable for most icons.
   - `state-icon-color`: Controls icons in their "neutral" or "inactive" states.
   - `state-icon-active-color`: Controls icons when an entity is "On" or active.
-- **Best Practice**: Define these variables in each individual color variant theme to ensure the icons match the chosen accent (Red, Green, etc.) rather than defaulting to a single global color.
+- **Best Practice**: Define these variables once in the shared block as `var(--primary-color, #aaaaaa)`. Each variant then shows its own accent (Red, Green, etc.). Do not repeat them in a variant, because Home Assistant logs a duplicate key warning for each one.
 
 ### Single-Source Neutral Tokens (the "Neutral Ramp")
 
@@ -160,6 +160,7 @@ Global background styling for `ha-card` can cause "background stacking" issues w
   - `mushroom-title-card` / `mushroom-chips-card`
   - `.type-custom-bubble-card`
   - `hui-conditional-card`
+  - `hui-glance-card`
 - **Brittle Selectors**: Deep DOM traversal (e.g., `ha-card-picker $ ha-sub-page ...`) is extremely brittle and will break when HA updates its internal component structure. Use native CSS tokens whenever possible, and clearly document these selectors as high-maintenance items.
 
 ## 7. Devcontainer — Tracked Config Files (`.ha/`)
@@ -298,7 +299,7 @@ When writing or editing the README, always use **always-color single-codepoint e
 
 **Why**: VS16 (U+FE0F, Variation Selector-16) is an invisible byte that forces emoji rendering. GitHub's anchor generator strips it when computing heading anchors, but Markdown tooling includes it in `href` values — causing Table of Contents links to 404. The problem is completely invisible in source editors.
 
-See root `CLAUDE.md` → "Shared Markdown Notes" for the full replacement table and a detection script.
+See `.shared/dev_std/agent_conventions.md` section 5 for the full replacement table and a detection script.
 
 ---
 
@@ -306,6 +307,7 @@ See root `CLAUDE.md` → "Shared Markdown Notes" for the full replacement table 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.13.0 | 2026-12-28 | Section 4: icon colors are defined once in the shared block, not per variant. Section 6: `hui-glance-card` added to the exclusions. Section 9: link to the emoji table corrected |
 | 1.12.0 | 2026-12-27 | Section 2: how theme files are loaded and what `frontend.reload_themes` reads |
 | 1.11.0 | 2026-12-27 | Section 3: state colors left at the Home Assistant default, and the icon or text on the active part of a selector as a known issue. Section 7: Showcase dashboard and screenshots |
 | 1.10.0 | 2026-12-25 | Section 5: a Category B token is added only when the main color is wrong for the item |
