@@ -2,7 +2,7 @@
   "tools": {
     "astroid": {
       "pins": ["dockerfile"],
-      "version": "4.4.1"
+      "version": "4.4.2"
     },
     "check-jsonschema": {
       "pins": ["dockerfile", "requirements_test"],

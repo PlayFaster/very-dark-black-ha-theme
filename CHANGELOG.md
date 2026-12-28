@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file.
 
+⭐ **Enjoying the Very Dark Black Theme?** A star on [GitHub](https://github.com/PlayFaster/very-dark-black-ha-theme) is a simple way to say thanks, and it helps other Home Assistant users find it.
+
 ## [1.4.3] - 2026-12-28 - Release: Contrast Fixes, Surface Outlines, and Refreshed README
 
 ### Summary
