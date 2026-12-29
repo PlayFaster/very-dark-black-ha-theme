@@ -28,9 +28,9 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- **Installation and removal steps**: Moves the `configuration.yaml` check and the restart note into the FAQ, and separates removal instructions for Marketplace, HACS and manual installs. The install steps are hidden on the Marketplace page, which has its own install button (`ha-marketplace:exclude`).
+- **Installation and removal steps** *(refines README installation docs, verified in 1.3.1)*: Moves the `configuration.yaml` check and the restart note into the FAQ, and separates removal instructions for Marketplace, HACS and manual installs. The install steps are hidden on the Marketplace page, which has its own install button (`ha-marketplace:exclude`).
 - **README content**: Adds a **Contrast and Readability** section, shortens the compatibility section, and explains that automated theme changes need "Use default theme" in each user's profile. The monochrome variants are now labeled `Silver (Monochrome, brighter)` and `White (Monochrome, softer)`.
-- **Screenshots & social preview**: Replaces README preview images and the social preview with reproducible captures from a dedicated Showcase dashboard.
+- **Screenshots & social preview** *(refines Screenshots from 1.3.1)*: Replaces README preview images and the social preview with reproducible captures from a dedicated Showcase dashboard.
 
 ### Under the hood
 
@@ -55,8 +55,8 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- **Marketplace installation & alert example**: Updated `README.md` to lead with **Settings > Marketplace** on Home Assistant `2026.11+` while keeping HACS instructions for `< 2026.11`, and added `from: "off"` / `from: "on"` state guards to the `Visual Alert - Theme` automation example.
-- **Theme-picker screenshots**: Updated the Green and Violet selection previews to show the new theme picker on the redesigned Home Assistant Profile page.
+- **Marketplace installation & alert example** *(refines README installation docs, verified in 1.3.1)*: Updated `README.md` to lead with **Settings > Marketplace** on Home Assistant `2026.11+` while keeping HACS instructions for `< 2026.11`, and added `from: "off"` / `from: "on"` state guards to the `Visual Alert - Theme` automation example.
+- **Theme-picker screenshots** *(refines Screenshots from 1.3.1)*: Updated the Green and Violet selection previews to show the new theme picker on the redesigned Home Assistant Profile page.
 
 ## [1.4.1] - 2026-08-02 - Visible Controls on the No-Accent Theme
 

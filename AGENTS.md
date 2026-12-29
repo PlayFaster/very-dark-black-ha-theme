@@ -147,20 +147,9 @@ A value ending in `,` is truncated. This occurred on 2026-08-02 and broke 20 tok
 
 ## HA Version Compatibility
 
-| HA Version | Feature Added |
-| :-- | :-- |
-| 2022.11+ | Core dark backgrounds, cards, sidebar |
-| 2025.1+ | Inputs, dialogs, modern card layouts |
-| 2026.4+ | Dynamic HSL color scales (`hsl(from var(...) ...)`) |
-| 2026.5+ | Web Awesome tokens: `ha-switch`, `ha-checkbox`, `ha-progress-bar` |
-| 2026.6+ | Web Awesome tokens: `ha-radio-group`, `ha-radio-option` |
-| 2026.7+ | Component behavior only — no token changes |
-| 2026.8+ | `ha-bottom-sheet-*` tokens (adaptive dialogs). `paper-item-icon-color` no longer referenced by the frontend; `state-icon-active-color` unused since 2022.12 (developer blog, 2022-12-07) |
-| 2027.1+ | `energy-heat-color` and `ha-resize-handle-active-color` |
+Supported versions, the frontend features each Home Assistant version adds, and the deprecation ledger are in [`docs/ha_compatibility.md`](docs/ha_compatibility.md). Per-version notes are in `docs/change_ref_ha_v2026_*.md`.
 
 The `hsl(from ...)` relative color syntax used for the `ha-color-neutral-*` and `ha-color-primary-*` scales requires HA 2026.4+ and a modern browser.
-
-Verified against HA 2026.12.3 and the 2027.1 development version on 2026-12-27 (UI check, 0 issues on both). Per-version notes are in `docs/change_ref_ha_v2026_*.md`.
 
 ## Adding a New Accent Color Variant
 

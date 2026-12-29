@@ -18,6 +18,8 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.4-dev2\] - 2026-12-29 - Tooling \& Changelogs: Schema Timestamp, Pylint Bump, Codespell Ignore, Pre-Commit Task Fix, and Lineage Tags](#144-dev2---2026-12-29---tooling--changelogs-schema-timestamp-pylint-bump-codespell-ignore-pre-commit-task-fix-and-lineage-tags)
+  - [\[1.4.4-dev1\] - 2026-12-28 - Agent Instructions: Version Table Moved to the Compatibility Ledger](#144-dev1---2026-12-28---agent-instructions-version-table-moved-to-the-compatibility-ledger)
   - [\[1.4.3\] - 2026-12-28 - Release: Contrast Fixes, Surface Outlines, and Refreshed README](#143---2026-12-28---release-contrast-fixes-surface-outlines-and-refreshed-readme)
   - [\[1.4.3-dev22\] - 2026-12-28 - Release Preparation: Theme File Header, CI Pin and Documentation](#143-dev22---2026-12-28---release-preparation-theme-file-header-ci-pin-and-documentation)
   - [\[1.4.3-dev21\] - 2026-12-27 - README: Shorter Installation Steps and Review Corrections](#143-dev21---2026-12-27---readme-shorter-installation-steps-and-review-corrections)
@@ -113,6 +115,36 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.4-dev2] - 2026-12-29 - Tooling & Changelogs: Schema Timestamp, Pylint Bump, Codespell Ignore, Pre-Commit Task Fix, and Lineage Tags
+
+### Summary
+
+Shared tooling refreshes from `dev-workbench` (`[v396]`), a synced `Pre-commit: Fix + Check All` task update, and four optional lineage tags added to `CHANGELOG.md` left five uncommitted files outside `[1.4.4-dev1]`. This entry records those updates; the theme YAML is unchanged.
+
+### Changed
+
+- **Schema timestamp (`.validate/schema_timestamp.txt`)**: Updated from `2026-12-08` to `2026-12-28` (`dev-workbench` `[v396]`).
+- **Codespell ignore list (`pyproject.toml`)**: Added `astroid` to `[tool.codespell] ignore-words-list` (`"hass"` → `"hass,astroid"`, `dev-workbench` `[v396]`).
+- **Pre-commit task output & check (`.vscode/tasks.json`)**: Synced `Pre-commit: Fix + Check All` (integration branch) to pipe via `tee /dev/stderr | sed` and require `(Passed|Skipped)$` without `Failed|error has occurred` (skipped on theme repos).
+
+### Bumps
+
+- **Validate Bump**: Update `pylint` from `4.2.0` to `4.2.1` (`.validate/version_matrix.json`, `dev-workbench` `[v396]`).
+
+### Documentation
+
+- **`CHANGELOG.md` lineage tags**: Added lineage tags (`verified in 1.3.1` / `from 1.3.1`) to the `Installation and removal steps` and `Screenshots & social preview` bullets in `1.4.3`, and the `Marketplace installation & alert example` and `Theme-picker screenshots` bullets in `1.4.2`.
+
+## [1.4.4-dev1] - 2026-12-28 - Agent Instructions: Version Table Moved to the Compatibility Ledger
+
+### Summary
+
+`AGENTS.md` held a table of frontend features by Home Assistant version, separate from the compatibility ledger. The table is now in the ledger. The theme file did not change.
+
+### Documentation
+
+- **Version table (`docs/ha_compatibility.md`)**: All eight rows and the last verification note moved from `AGENTS.md`, which keeps a link and the `hsl(from ...)` requirement.
 
 ## [1.4.3] - 2026-12-28 - Release: Contrast Fixes, Surface Outlines, and Refreshed README
 

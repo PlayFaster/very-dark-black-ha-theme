@@ -21,6 +21,25 @@ What Home Assistant versions this theme supports and the status of frontend CSS 
 
 ---
 
+## Frontend features by Home Assistant version
+
+| HA Version | Feature Added |
+| :-- | :-- |
+| 2022.11+ | Core dark backgrounds, cards, sidebar |
+| 2025.1+ | Inputs, dialogs, modern card layouts |
+| 2026.4+ | Dynamic HSL color scales (`hsl(from var(...) ...)`) |
+| 2026.5+ | Web Awesome tokens: `ha-switch`, `ha-checkbox`, `ha-progress-bar` |
+| 2026.6+ | Web Awesome tokens: `ha-radio-group`, `ha-radio-option` |
+| 2026.7+ | Component behavior only — no token changes |
+| 2026.8+ | `ha-bottom-sheet-*` tokens (adaptive dialogs). `paper-item-icon-color` no longer referenced by the frontend; `state-icon-active-color` unused since 2022.12 (developer blog, 2022-12-07) |
+| 2027.1+ | `energy-heat-color` and `ha-resize-handle-active-color` |
+
+The `hsl(from ...)` relative color syntax used for the `ha-color-neutral-*` and `ha-color-primary-*` scales requires HA 2026.4+ and a modern browser.
+
+Verified against HA 2026.12.3 and the 2027.1 development version on 2026-12-27 (UI check, 0 issues on both). Per-version notes are in `change_ref_ha_v2026_*.md`, in this folder.
+
+---
+
 ## Deprecation & compatibility ledger
 
 | API / Feature | Deprecated in | Removed in | Theme Exposure | Status |
@@ -46,6 +65,7 @@ What Home Assistant versions this theme supports and the status of frontend CSS 
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 1.3.0 | 2026-12-28 | Frontend features by Home Assistant version moved here from `AGENTS.md`. |
 | 1.2.1 | 2026-12-28 | YAML line references updated. No ledger change. |
 | 1.2.0 | 2026-12-23 | Input edge token and the two 2027.1 color tokens added to the ledger; YAML line references updated. |
 | 1.1.1 | 2026-12-02 | Compatibility audit: frontend 2026.12 removes the `mwc-list` components; the `mdc-list-item-*` tokens are kept for older Home Assistant versions, and the new list items take their selected background from `ha-color-fill-primary-quiet-resting`, which the theme defines. No ledger change. |
