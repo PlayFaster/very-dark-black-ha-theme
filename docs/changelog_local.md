@@ -18,6 +18,7 @@ All changes to this project will be documented in this file. This is the detaile
 ---
 
 - [Internal Detailed Changelog: Very Dark Black Home Assistant Theme](#internal-detailed-changelog-very-dark-black-home-assistant-theme)
+  - [\[1.4.4-dev3\] - 2026-12-29 - Agent Instructions: Steps After a Modification Point to the Shared Conventions](#144-dev3---2026-12-29---agent-instructions-steps-after-a-modification-point-to-the-shared-conventions)
   - [\[1.4.4-dev2\] - 2026-12-29 - Tooling \& Changelogs: Schema Timestamp, Pylint Bump, Codespell Ignore, Pre-Commit Task Fix, and Lineage Tags](#144-dev2---2026-12-29---tooling--changelogs-schema-timestamp-pylint-bump-codespell-ignore-pre-commit-task-fix-and-lineage-tags)
   - [\[1.4.4-dev1\] - 2026-12-28 - Agent Instructions: Version Table Moved to the Compatibility Ledger](#144-dev1---2026-12-28---agent-instructions-version-table-moved-to-the-compatibility-ledger)
   - [\[1.4.3\] - 2026-12-28 - Release: Contrast Fixes, Surface Outlines, and Refreshed README](#143---2026-12-28---release-contrast-fixes-surface-outlines-and-refreshed-readme)
@@ -115,6 +116,16 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.4.4-dev3] - 2026-12-29 - Agent Instructions: Steps After a Modification Point to the Shared Conventions
+
+### Summary
+
+`AGENTS.md` repeated a scope table for the checks after a change, and the prompt behind that table is retired. The file now points to the steps in the shared conventions. No theme YAML changed.
+
+### Documentation
+
+- **Steps after a modification (`AGENTS.md`)**: Refers to "After any modification" in the shared conventions, §3 (`dev-workbench` v399). The matching change to `Pre-commit: Fix + Check All` is recorded in `[1.4.4-dev2]`.
 
 ## [1.4.4-dev2] - 2026-12-29 - Tooling & Changelogs: Schema Timestamp, Pylint Bump, Codespell Ignore, Pre-Commit Task Fix, and Lineage Tags
 

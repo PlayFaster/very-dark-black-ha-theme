@@ -210,16 +210,7 @@ The project uses a VS Code devcontainer running a live Home Assistant instance f
 
 Use **HAB → MCP → Script**, in that order — the full protocol (the host-side `hab` executable, its per-project credential trap, the availability pre-flight) is in shared conventions §3 (`.shared/dev_std/agent_conventions.md`). For this project the common needs are reading theme state and forcing a reload; both work over any of the three.
 
-**After any modification, follow the post-modification process** — see `.shared/prompts/post_mod_process.md`. Specify a `SCOPE` when invoking it. Python-specific steps (mypy, pytest, pre-commit, ruff) skip automatically — `project.category = theme` guards them in the shared task definitions.
-
-The SCOPE table below is **theme-specific** and replaces the integration table in the shared conventions file — the `Full` and `Complete` rows differ because there is nothing Python to run.
-
-| SCOPE      | What runs                                                              |
-| :--------- | :--------------------------------------------------------------------- |
-| `None`     | Changes only — no validation                                           |
-| `Basic`    | HA restart + error check + lint/format fixes                           |
-| `Full`     | Basic + YAML lint, Prettier, codespell, HACS manifest, markdown checks |
-| `Complete` | Full + Zizmor audit                                                    |
+**After any modification**, follow the steps in shared conventions §3, "After any modification" (`.shared/dev_std/agent_conventions.md`). Python-specific steps (mypy, pytest, pre-commit, ruff) skip automatically — `project.category = theme` guards them in the shared task definitions.
 
 For rapid visual iteration between restarts, trigger a theme reload without restarting:
 
@@ -240,7 +231,7 @@ Two related traps: `frontend.set_theme` needs `"mode": "dark"` when a dark-mode 
 
 ### Skill Prompts
 
-The shared prompt catalogue is listed in shared conventions §3 (`.shared/dev_std/agent_conventions.md`) — `devcon_run_gen.md` for arbitrary commands inside the devcontainer, `post_mod_process.md` for the SCOPE-driven validation pass. Container identity values (`CONTAINER_NAME`, `PROJECT_DIR`) are in `.devcontainer/.env`.
+The shared prompt catalogue is listed in shared conventions §3 (`.shared/dev_std/agent_conventions.md`) — `.shared/info/run_in_devcon/devcon_run_gen.md` gives the forms for arbitrary commands inside the devcontainer. Container identity values (`CONTAINER_NAME`, `PROJECT_DIR`) are in `.devcontainer/.env`.
 
 One prompt is specific to this project: `.shared/prompts/theme_review.md`, the theme review. Its `SCOPE` selects the reference-theme read, the Home Assistant frontend issue and PR read, the live measurement, or all three (the default). `LIVE_TARGET` selects the instance on port 8123: `preview` (the default, `ha-beta-dev`) or `vdbt` (this devcontainer). For `live` and `all`, Step 0 stops unless that container holds the port and each gated validation report is less than 3 days old. The live measurement reads the target's gated UI lane report and token reports, then uses Playwright to inspect component shadow DOMs, read `adoptedStyleSheets` and cross-reference the theme YAML for invalid `var()` chains, dead tokens and missing Category B overrides. Findings go to `.notes/info/theme_findings_register.md`, with source baselines in `.notes/info/theme_overview.md`, and are decided by `.shared/prompts/external_findings_triage.md`.
 
